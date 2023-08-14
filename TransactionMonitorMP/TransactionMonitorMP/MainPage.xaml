@@ -35,6 +35,12 @@
                 Clicked="OnCounterClicked"
                 HorizontalOptions="Center" />
 
+            <Label 
+                x:Name="addedLabel"
+                Text="My first MAUI test" 
+                FontSize="64"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
         </VerticalStackLayout>
     </ScrollView>
 

@@ -6,3 +6,11 @@
 /TransactionMonitorMP/.vs
 /TransactionMonitorMP/TransactionMonitorMP/.vs/ProjectEvaluation
 /TransactionMonitorMP/TransactionMonitorMP/.vs/TransactionMonitorMP.App/FileContentIndex
+/TransactionMonitorMP/TransactionMonitorMP/bin/Debug/net6.0-android
+/TransactionMonitorMP/TransactionMonitorMP/obj/.cache
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/android
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/android-arm
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/android-arm64
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/android-x64
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/android-x86
+/TransactionMonitorMP/TransactionMonitorMP/obj/Debug/net6.0-android/app_shared_libraries/x86_64
