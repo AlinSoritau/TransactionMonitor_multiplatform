@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TransactionMonitorMP.SecondAcitvity"
+             Title="SecondAcitvity">
+    <VerticalStackLayout>
+        <Label 
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Label
+            Text="This is the second view."
+            FontSize="24"/>
+        <Button
+            x:Name="BackMain"
+            Text="Back to main"
+            TextColor="DarkBlue"
+            TextTransform="None"
+            FontSize="20"
+            BorderWidth="2"
+            BorderColor="PaleVioletRed"
+            Clicked="BackMain_Clicked"
+            BackgroundColor="Aquamarine"
+            FontAutoScalingEnabled="True"
+            Scale="0.5"/>
+        <Label
+            Text="Goes back to the main activity."
+            FontSize="24"/>
+    </VerticalStackLayout>
+</ContentPage>
