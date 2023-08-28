@@ -26,5 +26,26 @@
         <Label
             Text="Goes back to the main activity."
             FontSize="24"/>
+        <Button
+            x:Name="ReadXlsx"
+            Text="Read XLSX file"
+            TextColor="DarkBlue"
+            TextTransform="None"
+            FontSize="20"
+            BorderWidth="2"
+            BorderColor="PaleVioletRed"
+            Clicked="ReadXlsx_Clicked"
+            BackgroundColor="Aquamarine"
+            FontAutoScalingEnabled="True"
+            Scale="0.5"/>
+        <Label
+            Text="Reads the hardcoded XLSX file."
+            FontSize="24"/>
+        <Label 
+            x:Name="ErrorLabel"
+            Text=""
+            TextColor="Red"
+            FontSize="18"
+            IsVisible="False"/>
     </VerticalStackLayout>
 </ContentPage>
