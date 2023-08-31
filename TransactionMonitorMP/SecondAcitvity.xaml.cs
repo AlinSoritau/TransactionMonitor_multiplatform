@@ -1,3 +1,6 @@
+using ExcelObjectMapper.Readers;
+using TransactionMonitorMP.Models;
+
 namespace TransactionMonitorMP;
 
 public partial class SecondAcitvity : ContentPage
@@ -14,23 +17,45 @@ public partial class SecondAcitvity : ContentPage
 
     private async void ReadXlsx_Clicked(object sender, EventArgs e)
     {
-        var _appFilesRoot = FileSystem.Current.AppDataDirectory;
         var _path = "Data/Samples";
-        Directory.GetDirectories(_appFilesRoot);
         try
         {
-            using var _fileStream = await FileSystem.Current.OpenAppPackageFileAsync($"{_path}/Money-Lover-Report-2023-03-09.xlsx");
-            using var _reader = new StreamReader(_fileStream);
+            using var _fileStream = await FileSystem.Current.OpenAppPackageFileAsync($"{_path}/SimpleExample.xlsx");
+            using var _memoryStream = new MemoryStream();
             {
-                var data = _reader.ReadToEnd();
+                _fileStream.CopyTo(_memoryStream);
+                var bytes = _memoryStream.ToArray();
+
+                _fileStream.Dispose();
+                _memoryStream.Dispose();
+
+                var _excelReader = new ExcelReader<Transaction>(bytes);
+                var Sheet1 = GetMapper();
+                try
+                {
+                    var transactions = _excelReader.ReadSheet(Sheet1);
+                }
+                catch (Exception ex)
+                {
+                    ErrorLabel.Text = ex.Message.ToString();
+                    ErrorLabel.IsVisible = true;
+                }
             }
-            _fileStream.Close();
-            _reader.Close();
+
         }
         catch (Exception ex)
         {
             ErrorLabel.Text = ex.Message.ToString();
             ErrorLabel.IsVisible = true;
         }
+    }
+
+    private Dictionary<string, string> GetMapper()
+    {
+        return new Dictionary<string, string>
+        {
+            { "Category", "Category" },
+            { "Amount", "Amount" }
+        };
     }
 }
