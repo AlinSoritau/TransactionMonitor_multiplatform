@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TransactionMonitorMP.MainPage">
+             x:Class="TransactionMonitorMP.MainPage"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
 
     <ScrollView>
         <VerticalStackLayout
@@ -9,45 +10,26 @@
             Padding="30,0"
             VerticalOptions="Center">
 
-            <Image
-                Source="dotnet_bot.png"
-                SemanticProperties.Description="Cute dot net bot waving hi to you!"
-                HeightRequest="200"
-                HorizontalOptions="Center" />
-
             <Label
-                Text="Hello, World!"
+                x:Name="label_welcome"
+                Text="{x:Static locale:Localization.txt_welcome}"
+                TextColor="Green"
                 SemanticProperties.HeadingLevel="Level1"
                 FontSize="32"
                 HorizontalOptions="Center" />
 
             <Label
-                Text="Welcome to .NET Multi-platform App UI"
+                x:Name="label_loadingDefaultAccount"
+                Text="{x:Static locale:Localization.txt_loadingDefault}"
                 SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
                 FontSize="18"
                 HorizontalOptions="Center" />
 
             <Button
-                x:Name="CounterBtn"
-                Text="Click me"
-                SemanticProperties.Hint="Counts the number of times you click"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Center" />
-
-            <Label 
-                x:Name="addedLabel"
-                Text="Changed - My first MAUI test" 
-                FontSize="20"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"/>
-
-            <Button
-                x:Name="SecondActivity"
-                Text="Go to 2nd page"
-                SemanticProperties.Hint="Switches to the second activity"
-                Clicked="OnClickSecond"
-                HorizontalOptions="Center" />
+                x:Name="goToNoAccounts"
+                Text="DELET_DIS"
+                Clicked="OnDeleteDisClick"
+                />
         </VerticalStackLayout>
     </ScrollView>
 
