@@ -8,7 +8,10 @@
     <DefaultDevice>genric_6_0</DefaultDevice>
   </PropertyGroup>
   <ItemGroup>
-    <MauiXaml Update="SecondAcitvity.xaml">
+    <MauiXaml Update="AccountsList.xaml">
+      <SubType>Designer</SubType>
+    </MauiXaml>
+    <MauiXaml Update="AddAccount.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
   </ItemGroup>

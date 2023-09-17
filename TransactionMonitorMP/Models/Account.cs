@@ -7,5 +7,6 @@
         public string Description { get; set; }
         public List<Transaction> Transactions { get; set; }
         protected string Path { get; private set; }
+        public double Total { get; private set; }
     }
 }

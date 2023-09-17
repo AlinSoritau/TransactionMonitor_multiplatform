@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TransactionMonitorMP.SecondAcitvity"
+             x:Class="TransactionMonitorMP.AccountsList"
              Title="SecondAcitvity"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
     <VerticalStackLayout>
@@ -14,7 +14,7 @@
             Text="{x:Static locale:Localization.btn_addAccount}"
             TextColor="DarkBlue"
             TextTransform="None"
-            FontSize="24"
+            FontSize="28"
             BorderWidth="2"
             BorderColor="PaleVioletRed"
             Clicked="btn_addAccount_Clicked"

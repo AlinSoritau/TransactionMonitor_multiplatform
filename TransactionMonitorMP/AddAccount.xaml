@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TransactionMonitorMP.AddAccount"
+             Title="Add a new account"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
+    <VerticalStackLayout
+        Padding="20">
+        <Label 
+            Text="Please fill in the required details"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Entry
+            x:Name="accName"
+            Placeholder="Account Name"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            />
+        <Entry
+            x:Name="accDescription"
+            Placeholder="Account Description. Add a description to help you manage accounts"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            />
+        <Entry
+            x:Name="accBallance"
+            Placeholder="Initial Ballance. If this is not set, the default will be 0"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            />
+        <Button
+            Text="Add"
+            TextTransform="None"
+            TextColor="DarkBlue"
+            x:Name="btn_add"
+            FontSize="32"
+            FontAutoScalingEnabled="True"
+            BorderWidth="1"
+            Scale="0.5"
+            BackgroundColor="Aquamarine"
+            Clicked="btn_add_Clicked"
+            />
+        <Label
+            x:Name="validationLabel"
+            Text="Account cannot be added due to missing information. Please fill in all the required information."
+            TextColor="Red"
+            IsVisible="false"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            />
+    </VerticalStackLayout>
+</ContentPage>

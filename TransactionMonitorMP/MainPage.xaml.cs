@@ -9,6 +9,6 @@ public partial class MainPage : ContentPage
 
     private void OnDeleteDisClick(object sender, EventArgs e)
     {
-        Navigation.PushAsync(new SecondAcitvity());
+        Navigation.PushAsync(new AccountsList());
     }
 }

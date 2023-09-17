@@ -1,4 +1,6 @@
-﻿namespace TransactionMonitorMP;
+﻿using TransactionMonitorMP.Context;
+
+namespace TransactionMonitorMP;
 
 public static class MauiProgram
 {
@@ -12,6 +14,8 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+
+		PagesContext.Initialize();
 
 		return builder.Build();
 	}

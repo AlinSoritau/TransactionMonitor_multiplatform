@@ -55,7 +55,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="SecondAcitvity.xaml">
+	  <MauiXaml Update="AccountsList.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="AddAccount.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
@@ -67,10 +70,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="AddAccount.xaml.cs">
+	    <DependentUpon>AddAccount.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Resources\Locale\Localization.Designer.cs">
 	    <DesignTime>True</DesignTime>
 	    <AutoGen>True</AutoGen>
 	    <DependentUpon>Localization.resx</DependentUpon>
+	  </Compile>
+	  <Compile Update="AccountsList.xaml.cs">
+	    <DependentUpon>AccountsList.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
