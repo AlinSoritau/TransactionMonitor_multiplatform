@@ -120,6 +120,15 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Adaugă un cont</value>
   </data>
+  <data name="txt_addAccountDescription" xml:space="preserve">
+    <value>Descrierea contului. Adăugați o descriere care sa vă ajute la gestionarea conturilor.</value>
+  </data>
+  <data name="txt_addAccountName" xml:space="preserve">
+    <value>Numele contului</value>
+  </data>
+  <data name="txt_initialTotal" xml:space="preserve">
+    <value>Suma inițială a contului. Dacă nu este setată, va fi setată automat la 0.</value>
+  </data>
   <data name="txt_loadingDefault" xml:space="preserve">
     <value>Se încarcă contul standard...</value>
   </data>

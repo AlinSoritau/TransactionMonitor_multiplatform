@@ -120,6 +120,15 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Add a new account</value>
   </data>
+  <data name="txt_addAccountDescription" xml:space="preserve">
+    <value>Account Description. Add a description to help you manage accounts</value>
+  </data>
+  <data name="txt_addAccountName" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="txt_initialTotal" xml:space="preserve">
+    <value>Initial sum of the account. If this is not set, the default will be 0</value>
+  </data>
   <data name="txt_loadingDefault" xml:space="preserve">
     <value>Loading Default Account...</value>
   </data>

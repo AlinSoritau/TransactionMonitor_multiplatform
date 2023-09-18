@@ -70,6 +70,33 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Account Description. Add a description to help you manage accounts.
+        /// </summary>
+        internal static string txt_addAccountDescription {
+            get {
+                return ResourceManager.GetString("txt_addAccountDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Account Name.
+        /// </summary>
+        internal static string txt_addAccountName {
+            get {
+                return ResourceManager.GetString("txt_addAccountName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Initial sum of the account. If this is not set, the default will be 0.
+        /// </summary>
+        internal static string txt_initialTotal {
+            get {
+                return ResourceManager.GetString("txt_initialTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loading Default Account....
         /// </summary>
         internal static string txt_loadingDefault {

@@ -12,19 +12,19 @@
             HorizontalOptions="Center" />
         <Entry
             x:Name="accName"
-            Placeholder="Account Name"
+            Placeholder="{x:Static locale:Localization.txt_addAccountName}"
             VerticalOptions="Center" 
             HorizontalOptions="Center"
             />
         <Entry
             x:Name="accDescription"
-            Placeholder="Account Description. Add a description to help you manage accounts"
+            Placeholder="{x:Static locale:Localization.txt_addAccountDescription}"
             VerticalOptions="Center" 
             HorizontalOptions="Center"
             />
         <Entry
             x:Name="accBallance"
-            Placeholder="Initial Ballance. If this is not set, the default will be 0"
+            Placeholder="{x:Static locale:Localization.txt_initialTotal}"
             VerticalOptions="Center" 
             HorizontalOptions="Center"
             />
