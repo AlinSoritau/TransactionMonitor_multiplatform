@@ -70,6 +70,24 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Accounts List.
+        /// </summary>
+        internal static string ttl_accList {
+            get {
+                return ResourceManager.GetString("ttl_accList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a new account.
+        /// </summary>
+        internal static string ttl_addAcc {
+            get {
+                return ResourceManager.GetString("ttl_addAcc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Account Description. Add a description to help you manage accounts.
         /// </summary>
         internal static string txt_addAccountDescription {

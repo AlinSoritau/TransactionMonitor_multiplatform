@@ -120,6 +120,12 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Add a new account</value>
   </data>
+  <data name="ttl_accList" xml:space="preserve">
+    <value>Accounts List</value>
+  </data>
+  <data name="ttl_addAcc" xml:space="preserve">
+    <value>Add a new account</value>
+  </data>
   <data name="txt_addAccountDescription" xml:space="preserve">
     <value>Account Description. Add a description to help you manage accounts</value>
   </data>

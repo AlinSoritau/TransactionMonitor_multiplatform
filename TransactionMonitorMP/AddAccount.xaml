@@ -2,8 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.AddAccount"
-             Title="Add a new account"
-             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             Title="{x:Static locale:Localization.ttl_addAcc}">
+
     <VerticalStackLayout
         Padding="20">
         <Label 
@@ -23,7 +24,7 @@
             HorizontalOptions="Center"
             />
         <Entry
-            x:Name="accBallance"
+            x:Name="accTotal"
             Placeholder="{x:Static locale:Localization.txt_initialTotal}"
             VerticalOptions="Center" 
             HorizontalOptions="Center"

@@ -2,9 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.AccountsList"
-             Title="SecondAcitvity"
-             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
-    <VerticalStackLayout>
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             Title="{x:Static locale:Localization.ttl_accList}">
+    <VerticalStackLayout
+        Padding="25">
         <Label
             x:Name="label_accounts"
             Text="{x:Static locale:Localization.txt_noAccountsAdded}"

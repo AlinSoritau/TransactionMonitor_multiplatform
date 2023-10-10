@@ -120,6 +120,12 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Adaugă un cont</value>
   </data>
+  <data name="ttl_accList" xml:space="preserve">
+    <value>Lista conturilor</value>
+  </data>
+  <data name="ttl_addAcc" xml:space="preserve">
+    <value>Adaugă un cont nou</value>
+  </data>
   <data name="txt_addAccountDescription" xml:space="preserve">
     <value>Descrierea contului. Adăugați o descriere care sa vă ajute la gestionarea conturilor.</value>
   </data>

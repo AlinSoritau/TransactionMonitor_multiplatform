@@ -4,20 +4,36 @@ namespace TransactionMonitorMP.Context
 {
     internal static class AccountsContext
     {
-        internal static List<Account> Accounts { get; private set; }
+        private static List<Account> Accounts { get; set; }
 
         internal static void Initialize()
         {
             Accounts = new List<Account>();
         }
 
-        internal static void UpdateAccount(Account account)
+        internal static void UpdateAccount(Account updatedAccount)
         {
-            var _account = Accounts.FirstOrDefault(a => a.Id.Equals(account.Id));
+            updatedAccount.Id ??= GetNextAccountId();
+            
+            var _account = Accounts.FirstOrDefault(a => a.Id.Equals(updatedAccount.Id));
+
             if (_account != null)
             {
                 Accounts.Remove(_account);
-                Accounts.Add(account);
+            }
+            _account = updatedAccount;
+            Accounts.Add(_account);
+        }
+
+        private static int GetNextAccountId()
+        {
+            try
+            {
+                return (int)Accounts.Select(a => a.Id).Max();
+            }
+            catch 
+            {
+                return 0;
             }
         }
     }
