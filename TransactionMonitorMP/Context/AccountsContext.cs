@@ -29,7 +29,7 @@ namespace TransactionMonitorMP.Context
         {
             try
             {
-                return (int)Accounts.Select(a => a.Id).Max();
+                return (int)Accounts.Select(a => a.Id).Max() + 1;
             }
             catch 
             {

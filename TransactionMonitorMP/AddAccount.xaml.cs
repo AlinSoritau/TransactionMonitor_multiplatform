@@ -21,7 +21,6 @@ public partial class AddAccount : ContentPage
 				Description = accDescription.Text,
 			};
 
-			// BUG - the context is overwritten each time an account is added
 			AccountsContext.UpdateAccount(_account);
             Navigation.PushAsync(new AccountsList());
 		}
