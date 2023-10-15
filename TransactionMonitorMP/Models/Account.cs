@@ -1,12 +1,62 @@
-﻿namespace TransactionMonitorMP.Models
+﻿using Newtonsoft.Json;
+using System.Text;
+
+namespace TransactionMonitorMP.Models
 {
     internal class Account
     {
-        public int? Id { get; set; }
+        [JsonProperty("name")]
         public string Name { get; set; }
+
+        [JsonProperty("id")]
+        public int? Id { get; set; }
+
+        [JsonProperty("description")]
         public string Description { get; set; }
+
+        [JsonIgnore]
         public List<Transaction> Transactions { get; set; }
+
+        [JsonProperty("transactionsCsv")]
+        private string TransactionsCsvFormated {  get; set; }
+
+        [JsonIgnore]
         protected string Path { get; private set; }
+
+        [JsonProperty("total")]
         public double Total { get; internal set; }
+
+        public Account()
+        {
+            Transactions = new List<Transaction>();
+        }
+
+        private static string ConvertTransactionsToCsvFormat(List<Transaction> transactions)
+        {
+            var csvBuilder = new StringBuilder();
+
+            // Headers
+            var headers = typeof(Transaction).GetProperties().Select(p => p.Name);
+            foreach (var header in headers)
+            {
+                csvBuilder.Append(header).Append(",");
+            }
+            csvBuilder.Remove(csvBuilder.Length-1, 1);
+            csvBuilder.Append("\n");
+
+            // Actual transactions
+            foreach (var transaction in transactions)
+            {
+                csvBuilder.Append(transaction.ToCsvFormat()).Append("\n");
+            }
+
+            return csvBuilder.ToString();
+        }
+
+        public static string ToJsonString(Account account)
+        {
+            account.TransactionsCsvFormated = ConvertTransactionsToCsvFormat(account.Transactions);
+            return JsonConvert.SerializeObject(account);
+        }
     }
 }

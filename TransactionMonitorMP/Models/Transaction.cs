@@ -7,5 +7,10 @@
         public string Note { get; set; }
         public string Currency { get; set; }
         public DateTime Date { get; set; }
+
+        public string ToCsvFormat()
+        {
+            return $"{Category},{Amount},{Note},{Currency},{Date}";
+        }
     }
 }
