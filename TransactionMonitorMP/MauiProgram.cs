@@ -15,7 +15,10 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-		AccountsContext.Initialize();
+        // Create default folder for account storage
+        Directory.CreateDirectory(ProgramSettings.AccountStorage);
+
+        AccountsContext.Initialize();
 
 		return builder.Build();
 	}
