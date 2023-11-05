@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System.Text;
+using TransactionMonitorMP.Mappers;
 
 namespace TransactionMonitorMP.Models
 {
@@ -42,12 +43,12 @@ namespace TransactionMonitorMP.Models
                 csvBuilder.Append(header).Append(",");
             }
             csvBuilder.Remove(csvBuilder.Length-1, 1);
-            csvBuilder.Append("\n");
+            csvBuilder.Append("\r\n");
 
             // Actual transactions
             foreach (var transaction in transactions)
             {
-                csvBuilder.Append(transaction.ToCsvFormat()).Append("\n");
+                csvBuilder.Append(transaction.ToCsvFormat()).Append("\r\n");
             }
 
             return csvBuilder.ToString();
@@ -57,6 +58,14 @@ namespace TransactionMonitorMP.Models
         {
             account.TransactionsCsvFormated = ConvertTransactionsToCsvFormat(account.Transactions);
             return JsonConvert.SerializeObject(account);
+        }
+
+        public static Account ParseAccountFromJson(string jsonString)
+        {
+            var account = JsonConvert.DeserializeObject<Account>(jsonString);
+            var transactionsLKVP = CsvMapper.ReadValuesFromCsvString(account.TransactionsCsvFormated);
+            // TODO add logic to map Transactions list from LKVP
+            return account;
         }
     }
 }

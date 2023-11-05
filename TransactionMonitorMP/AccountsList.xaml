@@ -6,10 +6,15 @@
              Title="{x:Static locale:Localization.ttl_accList}">
     <VerticalStackLayout
         Padding="25">
+        
         <Label
             x:Name="label_accounts"
             Text="{x:Static locale:Localization.txt_noAccountsAdded}"
             FontSize="24"/>
+        <ListView
+            x:Name="accounts_list"
+            BackgroundColor="Transparent">
+        </ListView>
         <Button
             x:Name="btn_addAccount"
             Text="{x:Static locale:Localization.btn_addAccount}"
