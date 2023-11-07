@@ -1,4 +1,6 @@
-﻿namespace TransactionMonitorMP.Models
+﻿using Serilog;
+
+namespace TransactionMonitorMP.Models
 {
     public class Transaction
     {
@@ -21,14 +23,23 @@
         /// Constructor based on KeyValuePair.
         /// </summary>
         /// <param name="pairsExtractedFromCsv">Key is the header, Value is the value in the value cell, coresponding to the header.</param>
-        public Transaction(List<KeyValuePair<string, string>> transactionKVP)
+        public Transaction(Dictionary<string, string> headersAndValues)
         {
-            foreach (var kvp in transactionKVP)
+            foreach (var hv in headersAndValues)
             {
-                var property = typeof(Transaction).GetProperties().SingleOrDefault(p => p.Name.Equals(kvp.Key));
-                if (property != null)
+                try
                 {
-                    property.SetValue(this, kvp.Value);
+                    var property = typeof(Transaction).GetProperties().Single(p => p.Name.Equals(hv.Key, StringComparison.InvariantCultureIgnoreCase));
+                    // TODO add parsing depending on property type
+                    property.SetValue(this, hv.Value);
+                }
+                catch (InvalidOperationException)
+                {
+                    Log.Logger.Warning($"No property with name {hv.Key} exists in the Transaction class. Mapping for this row is skipped.");
+                }
+                catch (Exception ex)
+                {
+                    Log.Logger.Error($"Failed to add value for property '{hv}'\n{ex}");
                 }
             }
         }

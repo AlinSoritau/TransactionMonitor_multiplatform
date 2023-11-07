@@ -93,11 +93,9 @@ namespace TransactionMonitorMP.Context
 
                         // Remove next lines after example is no longer necessary
                         var example = "NO.,CATEGORY,AMOUNT,NOTE,WALLET,CURRENCY,DATE,EVENT,EXCLUDE REPORT\r\n,,,,,,,,\r\n,Personal care,-87.97,\"Gel de dus, sampon\",Cash,RON,09-10-23,No,FALSE\r\n,Home Improvement,-2499,Lavoar si masca,Cash,RON,08-10-23,No,FALSE\r\n,Restaurants,-80.99,Lidl,Cash,RON,07-10-23,No,FALSE\r\n,Restaurants,-12.15,Lidl,Cash,RON,07-10-23,No,FALSE\r\n,Salary,9401,,Cash,RON,06-10-23,No,FALSE\r\n,Games,-27.97,Patreon - Assetto Corsa mods,Cash,RON,06-10-23,No,FALSE";
-                        var transactionsLKVP = CsvMapper.ReadValuesFromCsvString(example);
-                        List<Transaction> transactions = new List<Transaction>();
-                        var headers = transactionsLKVP.Select(h => h.Key);
+                        var transactionsFromCsv = CsvMapper.ReadValuesFromCsvString(example);
 
-                        var transactionsInCsv = transactionsLKVP.Select(v => v.Value);
+                        var firstTransaction = new Transaction(transactionsFromCsv[2]);
                     }
                     catch (Exception e)
                     {

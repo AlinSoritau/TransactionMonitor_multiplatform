@@ -9,7 +9,7 @@ namespace TransactionMonitorMP.Mappers
         /// </summary>
         /// <param name="csvString"></param>
         /// <returns>A list KeyValuePairs containing the header with its values.</returns>
-        internal static List<KeyValuePair<string, List<string>>> ReadValuesFromCsvString(string csvString)
+        internal static List<Dictionary<string, string>> ReadValuesFromCsvString(string csvString)
         {
             if (string.IsNullOrEmpty(csvString))
             {
@@ -17,24 +17,22 @@ namespace TransactionMonitorMP.Mappers
                 return null;
             }
 
-            var valuesList = new List<KeyValuePair<string, List<string>>>();
+            var valuesList = new List<Dictionary<string, string>>();
             var rows = csvString.Split("\r\n");
             var headers = rows[0].Split(',');
 
-            foreach ( var header in headers )
-            {
-                valuesList.Add(new KeyValuePair<string, List<string>>(header, new List<string>()));
-            }
-
             for (int i = 1; i < rows.Length; i++)
             {
+                var headersAndValues = new Dictionary<string, string>();
                 var rowValues = RemoveQuotesAndReplaceCommas(ReplaceCommaSeparators(rows[i])).Split('~');
                 {
                     for (int j = 0; j < rowValues.Length; j++)
                     {
-                        valuesList[j].Value.Add(rowValues[j]);
+                        headersAndValues.Add(headers[j], rowValues[j]);
                     }
                 }
+
+                valuesList.Add(headersAndValues);
             }
 
             return valuesList;

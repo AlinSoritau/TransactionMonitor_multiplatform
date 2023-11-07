@@ -63,8 +63,13 @@ namespace TransactionMonitorMP.Models
         public static Account ParseAccountFromJson(string jsonString)
         {
             var account = JsonConvert.DeserializeObject<Account>(jsonString);
-            var transactionsLKVP = CsvMapper.ReadValuesFromCsvString(account.TransactionsCsvFormated);
-            // TODO add logic to map Transactions list from LKVP
+            var transactionsInCsv = CsvMapper.ReadValuesFromCsvString(account.TransactionsCsvFormated);
+
+            foreach (var transactionKVP in transactionsInCsv)
+            {
+                account.Transactions.Add(new Transaction(transactionKVP));
+            }
+
             return account;
         }
     }
