@@ -7,12 +7,11 @@ namespace TransactionMonitorMP.Models
         public string Category { get; set; }
         public double Amount { get; set; }
         public string Note { get; set; }
-        public string Currency { get; set; }
         public DateTime Date { get; set; }
 
         public string ToCsvFormat()
         {
-            return $"{Category},{Amount},{Note},{Currency},{Date}";
+            return $"{Category},{Amount},{Note},{Date}";
         }
 
         public Transaction() 
@@ -31,7 +30,7 @@ namespace TransactionMonitorMP.Models
                 {
                     var property = typeof(Transaction).GetProperties().Single(p => p.Name.Equals(hv.Key, StringComparison.InvariantCultureIgnoreCase));
                     // TODO add parsing depending on property type
-                    property.SetValue(this, hv.Value);
+                    property.SetValue(this, ParsePropertyValue(hv.Key, hv.Value));
                 }
                 catch (InvalidOperationException)
                 {
@@ -41,6 +40,22 @@ namespace TransactionMonitorMP.Models
                 {
                     Log.Logger.Error($"Failed to add value for property '{hv}'\n{ex}");
                 }
+            }
+        }
+
+        private object ParsePropertyValue(string propertyName, string value)
+        {
+            switch (propertyName.ToUpper())
+            {
+                case "CATEGORY":
+                case "NOTE":
+                    return value;
+                case "AMOUNT":
+                    return double.Parse(value);
+                case "DATE":
+                    return DateTime.Parse(value);
+                default:
+                    throw new ArgumentException($"Property '{propertyName}' does not exist in the Transaction class.");
             }
         }
     }
