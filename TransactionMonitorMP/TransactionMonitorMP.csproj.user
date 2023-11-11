@@ -13,10 +13,13 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <MauiXaml Update="AccountsList.xaml">
+    <MauiXaml Update="AccountDetails.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="AddAccount.xaml">
+    <MauiXaml Update="AccountsListPage.xaml">
+      <SubType>Designer</SubType>
+    </MauiXaml>
+    <MauiXaml Update="AddAccountPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
   </ItemGroup>

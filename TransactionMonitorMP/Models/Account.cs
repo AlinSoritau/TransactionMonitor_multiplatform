@@ -4,7 +4,7 @@ using TransactionMonitorMP.Mappers;
 
 namespace TransactionMonitorMP.Models
 {
-    internal class Account
+    public class Account
     {
         [JsonProperty("name")]
         public string Name { get; set; }

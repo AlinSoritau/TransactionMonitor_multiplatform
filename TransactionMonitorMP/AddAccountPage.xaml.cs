@@ -3,9 +3,9 @@ using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP;
 
-public partial class AddAccount : ContentPage
+public partial class AddAccountPage : ContentPage
 {
-	public AddAccount()
+	public AddAccountPage()
 	{
 		InitializeComponent();
 	}
@@ -22,7 +22,7 @@ public partial class AddAccount : ContentPage
 			};
 
 			AccountsContext.UpdateAccount(_account);
-            Navigation.PushAsync(new AccountsList());
+            Navigation.PushAsync(new AccountsListPage());
 		}
     }
 

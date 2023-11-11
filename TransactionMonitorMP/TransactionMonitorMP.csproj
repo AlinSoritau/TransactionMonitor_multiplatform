@@ -61,25 +61,25 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="AccountsList.xaml">
+	  <MauiXaml Update="AccountDetails.xaml">
+	    <Generator></Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="AccountsListPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="AddAccount.xaml">
+	  <MauiXaml Update="AddAccountPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="AddAccount.xaml.cs">
-	    <DependentUpon>AddAccount.xaml</DependentUpon>
+	  <Compile Update="AddAccountPage.xaml.cs">
+	    <DependentUpon>AddAccountPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Resources\Locale\Localization.Designer.cs">
 	    <DesignTime>True</DesignTime>
 	    <AutoGen>True</AutoGen>
 	    <DependentUpon>Localization.resx</DependentUpon>
-	  </Compile>
-	  <Compile Update="AccountsList.xaml.cs">
-	    <DependentUpon>AccountsList.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 

@@ -1,6 +1,5 @@
 ﻿using Serilog;
 using System.Text;
-using TransactionMonitorMP.Mappers;
 using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.Context
@@ -8,7 +7,7 @@ namespace TransactionMonitorMP.Context
     internal static class AccountsContext
     {
         internal static List<Account> Accounts { get; private set; }
-
+    
         internal static void Initialize()
         {
             Log.Logger.Debug("Initializing AccountsContext");
@@ -91,11 +90,7 @@ namespace TransactionMonitorMP.Context
                     {
                         var account = Account.ParseAccountFromJson(File.ReadAllText(filePath, Encoding.UTF8));
 
-                        // Remove next lines after example is no longer necessary
-                        var example = "NO.,CATEGORY,AMOUNT,NOTE,WALLET,CURRENCY,DATE,EVENT,EXCLUDE REPORT\r\n,,,,,,,,\r\n,Personal care,-87.97,\"Gel de dus, sampon\",Cash,RON,09-10-23,No,FALSE\r\n,Home Improvement,-2499,Lavoar si masca,Cash,RON,08-10-23,No,FALSE\r\n,Restaurants,-80.99,Lidl,Cash,RON,07-10-23,No,FALSE\r\n,Restaurants,-12.15,Lidl,Cash,RON,07-10-23,No,FALSE\r\n,Salary,9401,,Cash,RON,06-10-23,No,FALSE\r\n,Games,-27.97,Patreon - Assetto Corsa mods,Cash,RON,06-10-23,No,FALSE";
-                        var transactionsFromCsv = CsvMapper.ReadValuesFromCsvString(example);
-
-                        var firstTransaction = new Transaction(transactionsFromCsv[2]);
+                        accounts.Add(account);
                     }
                     catch (Exception e)
                     {

@@ -29,7 +29,6 @@ namespace TransactionMonitorMP.Models
                 try
                 {
                     var property = typeof(Transaction).GetProperties().Single(p => p.Name.Equals(hv.Key, StringComparison.InvariantCultureIgnoreCase));
-                    // TODO add parsing depending on property type
                     property.SetValue(this, ParsePropertyValue(hv.Key, hv.Value));
                 }
                 catch (InvalidOperationException)
