@@ -17,7 +17,7 @@
         FontSize="24"
         IsVisible="false"/>
         
-        <ListView ItemsSource="{Binding Accounts}">
+        <ListView ItemsSource="{Binding Accounts}" ItemTapped="loadAccountDetailsPage">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <ViewCell>

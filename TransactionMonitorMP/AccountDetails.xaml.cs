@@ -1,9 +1,15 @@
+using TransactionMonitorMP.Models;
+
 namespace TransactionMonitorMP;
 
 public partial class AccountDetails : ContentPage
 {
-	public AccountDetails()
+	public Account Account { get; set; }
+
+	public AccountDetails(Account account)
 	{
+        Account = account;
+		BindingContext = this;
 		InitializeComponent();
 	}
 }

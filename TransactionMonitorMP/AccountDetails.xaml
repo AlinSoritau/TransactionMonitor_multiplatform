@@ -3,10 +3,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.AccountDetails"
              Title="AccountDetails">
-    <VerticalStackLayout>
+    <StackLayout>
         <Label 
-            Text="Welcome to .NET MAUI!"
+            Padding="5"
+            Text="{Binding Account.Name}"
+            FontSize="20"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
-    </VerticalStackLayout>
+        <Label 
+            Padding="5"
+            Text="{Binding Account.Description}"
+            FontSize="16"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Label 
+            Padding="5"
+            Text="{Binding Account.Total}"
+            FontSize="20"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+    </StackLayout>
 </ContentPage>

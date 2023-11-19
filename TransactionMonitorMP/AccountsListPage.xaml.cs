@@ -1,4 +1,5 @@
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP;
 
@@ -17,5 +18,10 @@ public partial class AccountsListPage : ContentPage
     private void btn_addAccount_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new AddAccountPage());
+    }
+
+    private void loadAccountDetailsPage(object sender, ItemTappedEventArgs e)
+    {
+        Navigation.PushAsync(new AccountDetails(e.Item as Account));
     }
 }
