@@ -19,9 +19,9 @@ namespace TransactionMonitorMP.Models
         }
 
         /// <summary>
-        /// Constructor based on KeyValuePair.
+        /// Constructor based on Dictionary.
         /// </summary>
-        /// <param name="pairsExtractedFromCsv">Key is the header, Value is the value in the value cell, coresponding to the header.</param>
+        /// <param name="headersAndValues">Key is the header, Value is the value in the value cell, coresponding to the header.</param>
         public Transaction(Dictionary<string, string> headersAndValues)
         {
             foreach (var hv in headersAndValues)
