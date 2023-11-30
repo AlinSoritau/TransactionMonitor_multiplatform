@@ -37,7 +37,7 @@ namespace TransactionMonitorMP.Context
 
         private static string CreateAccountFile(Account account)
         {
-            var filePath = Path.Combine(ProgramSettings.AccountStorage, account.Name);
+            var filePath = Path.Combine(ProgramSettings.AccountStorageLocation, account.Name);
 
             try
             {
@@ -73,10 +73,10 @@ namespace TransactionMonitorMP.Context
 
         private static List<Account> ReadExistingAccounts()
         {
-            Log.Information($"Reading existing accounts form {ProgramSettings.AccountStorage}");
+            Log.Information($"Reading existing accounts form {ProgramSettings.AccountStorageLocation}");
             var accounts = new List<Account>();
 
-            var files = Directory.GetFiles(ProgramSettings.AccountStorage);
+            var files = Directory.GetFiles(ProgramSettings.AccountStorageLocation);
 
             foreach (var filePath in files)
             {
