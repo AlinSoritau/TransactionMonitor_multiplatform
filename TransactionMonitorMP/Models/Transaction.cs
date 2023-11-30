@@ -8,10 +8,11 @@ namespace TransactionMonitorMP.Models
         public double Amount { get; set; }
         public string Note { get; set; }
         public DateTime Date { get; set; }
+        public long Id { get; private set; }
 
         public string ToCsvFormat()
         {
-            return $"{Category},{Amount},{Note},{Date}";
+            return $"\"{Category}\",{Amount},\"{Note}\",{Date},{Id}";
         }
 
         public Transaction() 
@@ -53,6 +54,8 @@ namespace TransactionMonitorMP.Models
                     return double.Parse(value);
                 case "DATE":
                     return DateTime.Parse(value);
+                case "ID":
+                    return long.Parse(value);
                 default:
                     throw new ArgumentException($"Property '{propertyName}' does not exist in the Transaction class.");
             }
