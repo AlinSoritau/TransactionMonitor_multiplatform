@@ -120,11 +120,26 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Adaugă un cont</value>
   </data>
+  <data name="btn_confirm" xml:space="preserve">
+    <value>Confirmați</value>
+  </data>
+  <data name="btn_selectLocation" xml:space="preserve">
+    <value>Selectați locația</value>
+  </data>
+  <data name="btn_useDefaults" xml:space="preserve">
+    <value>Folosiți folderul implicit.</value>
+  </data>
+  <data name="err_locationNotSelected" xml:space="preserve">
+    <value>Nu a fost selectată locția</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Lista conturilor</value>
   </data>
   <data name="ttl_addAcc" xml:space="preserve">
     <value>Adaugă un cont nou</value>
+  </data>
+  <data name="ttl_firstStart" xml:space="preserve">
+    <value>Prima inițializare</value>
   </data>
   <data name="txt_addAccountDescription" xml:space="preserve">
     <value>Descrierea contului. Adăugați o descriere care sa vă ajute la gestionarea conturilor.</value>
@@ -132,14 +147,26 @@
   <data name="txt_addAccountName" xml:space="preserve">
     <value>Numele contului</value>
   </data>
+  <data name="txt_currentLocation" xml:space="preserve">
+    <value>Locația curentă este:</value>
+  </data>
   <data name="txt_initialTotal" xml:space="preserve">
     <value>Suma inițială a contului. Dacă nu este setată, va fi setată automat la 0.</value>
   </data>
   <data name="txt_loadingDefault" xml:space="preserve">
     <value>Se încarcă contul standard...</value>
   </data>
+  <data name="txt_locationInformation" xml:space="preserve">
+    <value>Acesta va fi folderul rădăcină în care vor fi stocate fișierele aplicației. Este recomandat să selectați o locație personalizată, pentru a avea acces ușor la fișiere. Cu toate acestea, nu trebuie să modificați fișierele în afara aplicației, deoarece este foarte posibil să strice integrarea datelor cu aplicația.</value>
+  </data>
   <data name="txt_noAccountsAdded" xml:space="preserve">
     <value>Încă nu au fost adăugate conturi.</value>
+  </data>
+  <data name="txt_selectLocation" xml:space="preserve">
+    <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>
+  </data>
+  <data name="txt_useDefaultsInformation" xml:space="preserve">
+    <value>Acest buton va seta folderul implicit. Dacă alegeți această opțiune, este posibil ca fișierele să nu fie ușor accesibile.</value>
   </data>
   <data name="txt_welcome" xml:space="preserve">
     <value>Transaction Monitor! Bine v-am găsit!</value>

@@ -2,12 +2,83 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.Pages.FirstTimeSetupPage"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
              Title="FirstTimeSetupPage">
-    
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="15"
+            Spacing="10">
+            <Label
+                x:Name="label_welcome"
+                Text="{x:Static locale:Localization.txt_welcome}"
+                TextColor="Green"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="24"
+                HorizontalTextAlignment="Center" />
+            <Label
+                x:Name="label_title"
+                Text="{x:Static locale:Localization.ttl_firstStart}"
+                TextColor="Green"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="24"
+                HorizontalOptions="Center" />
+            <Frame>
+                <StackLayout>
+                    <Label
+                        x:Name="label_pagePurpose"
+                        Text="{x:Static locale:Localization.txt_selectLocation}"
+                        SemanticProperties.HeadingLevel="Level2"
+                        FontSize="20"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="label_information"
+                        Text="{x:Static locale:Localization.txt_locationInformation}"
+                        SemanticProperties.HeadingLevel="Level2"
+                        FontSize="15"
+                        HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+            <Frame 
+                BackgroundColor="AntiqueWhite">
+                <StackLayout>
+                <Button
+                    x:Name="btn_useDefaults"
+                    Text="{x:Static locale:Localization.btn_useDefaults}"
+                    Clicked="On_btn_useDefaults_Clicked"
+                    />
+                <Label
+                    x:Name="label_useDefaultsInformation"
+                    Text="{x:Static locale:Localization.txt_useDefaultsInformation}"
+                    SemanticProperties.HeadingLevel="Level2"
+                    FontSize="15"
+                    HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+            <Label
+                x:Name="label_currentLocation"
+                Text="{x:Static locale:Localization.txt_currentLocation}"
+                SemanticProperties.HeadingLevel="Level2"
+                FontSize="15"
+                HorizontalOptions="Center" />
+            <Button
+                x:Name="btn_pickFolder"
+                Text="{x:Static locale:Localization.btn_selectLocation}"
+                Clicked="On_btn_pickFolder_Clicked"
+                />
+                
+            <Button
+                x:Name="btn_confirm"
+                IsEnabled="False"
+                Text="{x:Static locale:Localization.btn_confirm}"
+                Clicked="On_btn_confirm_Clicked"
+                />
+            <Label
+                x:Name="label_warning"
+                IsVisible="false"
+                Text="{x:Static locale:Localization.err_locationNotSelected}"
+                TextColor="Red"
+                FontSize="15"
+                HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

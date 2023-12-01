@@ -1,4 +1,7 @@
 ﻿using Newtonsoft.Json;
+using Serilog;
+using Serilog.Core;
+using System.Text;
 
 namespace TransactionMonitorMP
 {
@@ -19,11 +22,86 @@ namespace TransactionMonitorMP
 
         internal static string LogsPath { get; private set; }
 
-        public ProgramSettings()
+        private ProgramSettings()
         {
             AppDataFolder = DefaultAppDataFolder;
             AccountStorageLocation = DefaultAccountStorageLocation;
             LogsPath = DefaultLogsPath;
+        }
+
+        internal ProgramSettings(Logger initialLogger, string rootFolder)
+        {
+            initialLogger.Information("Configuring first time settings.");
+            if (string.IsNullOrEmpty(rootFolder))
+            {
+                initialLogger.Information("No app storage specified. Using default values for folder settings.");
+                new ProgramSettings();
+            }
+            else
+            {
+                initialLogger.Information($"Selected app storage folder is {rootFolder}");
+                new ProgramSettings(rootFolder);
+            }
+        }
+
+        private ProgramSettings(string rootFolder)
+        {
+            AppDataFolder = rootFolder;
+            AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
+            LogsPath = Path.Combine(rootFolder, "Logs");
+        }
+
+        internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
+        {
+            var initialLogger = new LoggerConfiguration().WriteTo.File(loggerPath).MinimumLevel.Information().CreateLogger();
+            initialLogger.Debug("Writing settings to settings.json");
+
+            try
+            {
+                // Create file
+                initialLogger.Debug($"Creating settings.json file in {settingsFilePath}");
+                var settingsFile = File.Create(settingsFilePath);
+                initialLogger.Information("Successfully created settings file.");
+
+                // Serialize settings as JSON
+                initialLogger.Debug("Serializing current settings");
+
+                //TODO fix settings being empty string
+                var settingsToWrite = JsonConvert.SerializeObject(programSettings);
+                initialLogger.Information("Successfully serialized settings file");
+
+                // Write settings to file
+                initialLogger.Debug("Writing serialized settings to settings.json");
+                byte[] bytes = Encoding.UTF8.GetBytes(settingsToWrite);
+                settingsFile.Write(bytes);
+                settingsFile.Close();
+                settingsFile.Dispose();
+
+                initialLogger.Information("Successfully written serialized settings to settings.json");
+            }
+            catch (Exception e)
+            {
+                initialLogger.Error($"Failed to create setting.json\n{e}");
+            }
+
+            initialLogger.Dispose();
+        }
+
+        internal static ProgramSettings ReadProgramSettings(string settingsJson, string loggerPath)
+        {
+            var initialLogger = new LoggerConfiguration().WriteTo.File(loggerPath).MinimumLevel.Information().CreateLogger();
+            try
+            {
+                initialLogger.Information("Parsing settings.json");
+                initialLogger.Dispose();
+                return JsonConvert.DeserializeObject<ProgramSettings>(settingsJson);
+            }
+            catch (Exception ex)
+            {
+                initialLogger.Error($"Could not parse settings.json\n{ex}");
+                initialLogger.Dispose();
+                throw;
+            }
         }
     }
 }

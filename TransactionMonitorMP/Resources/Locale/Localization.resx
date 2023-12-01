@@ -120,11 +120,26 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Add a new account</value>
   </data>
+  <data name="btn_confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="btn_selectLocation" xml:space="preserve">
+    <value>Select location</value>
+  </data>
+  <data name="btn_useDefaults" xml:space="preserve">
+    <value>Use Default Folder</value>
+  </data>
+  <data name="err_locationNotSelected" xml:space="preserve">
+    <value>Location is not selected.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Accounts List</value>
   </data>
   <data name="ttl_addAcc" xml:space="preserve">
     <value>Add a new account</value>
+  </data>
+  <data name="ttl_firstStart" xml:space="preserve">
+    <value>First Time Setup</value>
   </data>
   <data name="txt_addAccountDescription" xml:space="preserve">
     <value>Account Description. Add a description to help you manage accounts</value>
@@ -132,14 +147,26 @@
   <data name="txt_addAccountName" xml:space="preserve">
     <value>Account Name</value>
   </data>
+  <data name="txt_currentLocation" xml:space="preserve">
+    <value>The current location is:</value>
+  </data>
   <data name="txt_initialTotal" xml:space="preserve">
     <value>Initial sum of the account. If this is not set, the default will be 0</value>
   </data>
   <data name="txt_loadingDefault" xml:space="preserve">
     <value>Loading Default Account...</value>
   </data>
+  <data name="txt_locationInformation" xml:space="preserve">
+    <value>This will be the root folder where the application files will be stored. It is recommended to select a custom location, in order to have easy access to the files. However, you should not modify the files outside of the application, as it is highly possible it will break the data integration with the application.</value>
+  </data>
   <data name="txt_noAccountsAdded" xml:space="preserve">
     <value>No accounts were added yet.</value>
+  </data>
+  <data name="txt_selectLocation" xml:space="preserve">
+    <value>Please select the location for the file storage.</value>
+  </data>
+  <data name="txt_useDefaultsInformation" xml:space="preserve">
+    <value>This will set the default location. If you choose this option, the files might not be easily accessible.</value>
   </data>
   <data name="txt_welcome" xml:space="preserve">
     <value>Welcome to Transaction Monitor!</value>

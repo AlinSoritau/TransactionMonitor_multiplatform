@@ -70,6 +70,42 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Confirm.
+        /// </summary>
+        internal static string btn_confirm {
+            get {
+                return ResourceManager.GetString("btn_confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select location.
+        /// </summary>
+        internal static string btn_selectLocation {
+            get {
+                return ResourceManager.GetString("btn_selectLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Default Folder.
+        /// </summary>
+        internal static string btn_useDefaults {
+            get {
+                return ResourceManager.GetString("btn_useDefaults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location is not selected..
+        /// </summary>
+        internal static string err_locationNotSelected {
+            get {
+                return ResourceManager.GetString("err_locationNotSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Accounts List.
         /// </summary>
         internal static string ttl_accList {
@@ -84,6 +120,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string ttl_addAcc {
             get {
                 return ResourceManager.GetString("ttl_addAcc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First Time Setup.
+        /// </summary>
+        internal static string ttl_firstStart {
+            get {
+                return ResourceManager.GetString("ttl_firstStart", resourceCulture);
             }
         }
         
@@ -106,6 +151,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The current location is:.
+        /// </summary>
+        internal static string txt_currentLocation {
+            get {
+                return ResourceManager.GetString("txt_currentLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Initial sum of the account. If this is not set, the default will be 0.
         /// </summary>
         internal static string txt_initialTotal {
@@ -124,11 +178,38 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This will be the root folder where the application files will be stored. It is recommended to select a custom location, in order to have easy access to the files. However, you should not modify the files outside of the application, as it is highly possible it will break the data integration with the application..
+        /// </summary>
+        internal static string txt_locationInformation {
+            get {
+                return ResourceManager.GetString("txt_locationInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No accounts were added yet..
         /// </summary>
         internal static string txt_noAccountsAdded {
             get {
                 return ResourceManager.GetString("txt_noAccountsAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please select the location for the file storage..
+        /// </summary>
+        internal static string txt_selectLocation {
+            get {
+                return ResourceManager.GetString("txt_selectLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This will set the default location. If you choose this option, the files might not be easily accessible..
+        /// </summary>
+        internal static string txt_useDefaultsInformation {
+            get {
+                return ResourceManager.GetString("txt_useDefaultsInformation", resourceCulture);
             }
         }
         
