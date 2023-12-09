@@ -14,12 +14,15 @@ namespace TransactionMonitorMP
         private static readonly string DefaultAccountStorageLocation = Path.Combine(DefaultAppDataFolder, "Accounts");
 
         [JsonIgnore]
-        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs");
-
+        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs", "TransactionMonitor.log");
+        
+        [JsonProperty("appDataFolder")]
         internal static string AppDataFolder { get; private set; }
 
+        [JsonProperty("accountStorageLocation")]
         internal static string AccountStorageLocation { get; private set; }
 
+        [JsonProperty("logsPath")]
         internal static string LogsPath { get; private set; }
 
         private ProgramSettings()
@@ -48,7 +51,7 @@ namespace TransactionMonitorMP
         {
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
-            LogsPath = Path.Combine(rootFolder, "Logs");
+            LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)

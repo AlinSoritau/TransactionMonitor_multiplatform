@@ -40,15 +40,14 @@ public partial class App : Application
     public void SetMainPage()
     {
         // Initializing logger
-        // TODO fix permission issue when creating directory
         Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Information().CreateLogger();
-        Log.Logger.Information("Starting TransactionMonitorMP application.");
+        Log.Information("Starting TransactionMonitorMP application.");
 
         // Create default folder for account storage
-        Log.Logger.Debug("Creating Account storage location.");
+        Log.Debug("Creating Account storage location.");
         // TODO fix permission issue when creating directory
         Directory.CreateDirectory(ProgramSettings.AccountStorageLocation);
-        Log.Logger.Debug("Account storage location created.");
+        Log.Debug("Account storage location created.");
 
         AccountsContext.Initialize();
         MainPage = new AppShell();
