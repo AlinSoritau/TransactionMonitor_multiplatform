@@ -2,25 +2,41 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.Pages.AccountDetails"
-             Title="AccountDetails">
-    <StackLayout>
-        <Label 
-            Padding="5"
-            Text="{Binding Account.Name}"
-            FontSize="20"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <Label 
-            Padding="5"
-            Text="{Binding Account.Description}"
-            FontSize="16"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <Label 
-            Padding="5"
-            Text="{Binding Account.Total}"
-            FontSize="20"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </StackLayout>
+             Title="Account Details">
+    <Grid
+        Padding="10">
+        <VerticalStackLayout>
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Name}"
+                FontSize="20"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Description}"
+                FontSize="16"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Total}"
+                FontSize="20"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+        <VerticalStackLayout
+            VerticalOptions="End"
+            Padding="10">
+            <ImageButton
+                x:Name="btn_add_transaction"
+                Clicked="On_btn_add_transaction_Clicked"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                HeightRequest="60"
+                WidthRequest="60"
+                Source="btn_add.png"
+            />
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>

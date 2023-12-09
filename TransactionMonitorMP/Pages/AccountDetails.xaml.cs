@@ -12,4 +12,10 @@ public partial class AccountDetails : ContentPage
 		BindingContext = this;
 		InitializeComponent();
 	}
+
+    private void On_btn_add_transaction_Clicked(object sender, EventArgs e)
+    {
+		// TODO add implementation
+		throw new NotImplementedException();
+    }
 }

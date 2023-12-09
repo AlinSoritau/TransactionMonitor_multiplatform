@@ -50,6 +50,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\btn_add.png" />
 	  <None Remove="Resources\Raw\Data\Samples\Money-Lover-Report-2023-03-09.xlsx" />
 	  <None Remove="Resources\Raw\Data\Samples\SimpleExample.xlsx" />
 	</ItemGroup>
