@@ -8,7 +8,7 @@
     <VerticalStackLayout
         Padding="20">
         <Label 
-            Text="Please fill in the required details"
+            Text="{x:Static locale:Localization.txt_plsFillDetails}"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
         <Entry
@@ -30,7 +30,7 @@
             HorizontalOptions="Center"
             />
         <Button
-            Text="Add"
+            Text="{x:Static locale:Localization.btn_confirm}"
             TextTransform="None"
             TextColor="DarkBlue"
             x:Name="btn_add"
@@ -43,7 +43,7 @@
             />
         <Label
             x:Name="validationLabel"
-            Text="Account cannot be added due to missing information. Please fill in all the required information."
+            Text="{x:Static locale:Localization.wrn_addAccountMissingInformation}"
             TextColor="Red"
             IsVisible="false"
             VerticalOptions="Center" 

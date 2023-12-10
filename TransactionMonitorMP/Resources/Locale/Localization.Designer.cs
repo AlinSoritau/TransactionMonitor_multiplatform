@@ -115,11 +115,29 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Account Details.
+        /// </summary>
+        internal static string ttl_accountDetails {
+            get {
+                return ResourceManager.GetString("ttl_accountDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add a new account.
         /// </summary>
         internal static string ttl_addAcc {
             get {
                 return ResourceManager.GetString("ttl_addAcc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a transaction.
+        /// </summary>
+        internal static string ttl_addTransaction {
+            get {
+                return ResourceManager.GetString("ttl_addTransaction", resourceCulture);
             }
         }
         
@@ -160,6 +178,24 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Expense.
+        /// </summary>
+        internal static string txt_expense {
+            get {
+                return ResourceManager.GetString("txt_expense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Income.
+        /// </summary>
+        internal static string txt_expense1 {
+            get {
+                return ResourceManager.GetString("txt_expense1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Initial sum of the account. If this is not set, the default will be 0.
         /// </summary>
         internal static string txt_initialTotal {
@@ -196,11 +232,29 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please fill in the required details.
+        /// </summary>
+        internal static string txt_plsFillDetails {
+            get {
+                return ResourceManager.GetString("txt_plsFillDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please select the location for the file storage..
         /// </summary>
         internal static string txt_selectLocation {
             get {
                 return ResourceManager.GetString("txt_selectLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transaction Type.
+        /// </summary>
+        internal static string txt_transactionType {
+            get {
+                return ResourceManager.GetString("txt_transactionType", resourceCulture);
             }
         }
         
@@ -219,6 +273,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_welcome {
             get {
                 return ResourceManager.GetString("txt_welcome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Account cannot be added due to missing information. Please fill in all the required information..
+        /// </summary>
+        internal static string wrn_addAccountMissingInformation {
+            get {
+                return ResourceManager.GetString("wrn_addAccountMissingInformation", resourceCulture);
             }
         }
     }

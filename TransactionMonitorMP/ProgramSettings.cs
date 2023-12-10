@@ -68,8 +68,6 @@ namespace TransactionMonitorMP
 
                 // Serialize settings as JSON
                 initialLogger.Debug("Serializing current settings");
-
-                //TODO fix settings being empty string
                 var settingsToWrite = JsonConvert.SerializeObject(programSettings);
                 initialLogger.Information("Successfully serialized settings file");
 

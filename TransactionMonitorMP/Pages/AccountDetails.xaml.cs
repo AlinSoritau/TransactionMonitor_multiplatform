@@ -15,7 +15,6 @@ public partial class AccountDetails : ContentPage
 
     private void On_btn_add_transaction_Clicked(object sender, EventArgs e)
     {
-		// TODO add implementation
-		throw new NotImplementedException();
+		Navigation.PushAsync(new AddTransactionPage(Account));
     }
 }

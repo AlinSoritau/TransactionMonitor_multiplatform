@@ -22,6 +22,9 @@
     <MauiXaml Update="Pages\AddAccountPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
+    <MauiXaml Update="Pages\AddTransactionPage.xaml">
+      <SubType>Designer</SubType>
+    </MauiXaml>
     <MauiXaml Update="Pages\FirstTimeSetupPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>

@@ -135,8 +135,14 @@
   <data name="ttl_accList" xml:space="preserve">
     <value>Lista conturilor</value>
   </data>
+  <data name="ttl_accountDetails" xml:space="preserve">
+    <value>Detaliile contului</value>
+  </data>
   <data name="ttl_addAcc" xml:space="preserve">
     <value>Adaugă un cont nou</value>
+  </data>
+  <data name="ttl_addTransaction" xml:space="preserve">
+    <value>Adăugați o tranzacție</value>
   </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>Prima inițializare</value>
@@ -150,6 +156,12 @@
   <data name="txt_currentLocation" xml:space="preserve">
     <value>Locația curentă este:</value>
   </data>
+  <data name="txt_expense" xml:space="preserve">
+    <value>Cheltuială</value>
+  </data>
+  <data name="txt_expense1" xml:space="preserve">
+    <value>Venit</value>
+  </data>
   <data name="txt_initialTotal" xml:space="preserve">
     <value>Suma inițială a contului. Dacă nu este setată, va fi setată automat la 0.</value>
   </data>
@@ -162,13 +174,22 @@
   <data name="txt_noAccountsAdded" xml:space="preserve">
     <value>Încă nu au fost adăugate conturi.</value>
   </data>
+  <data name="txt_plsFillDetails" xml:space="preserve">
+    <value>Vă rugăm să completați detaliile necesare</value>
+  </data>
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>
+  </data>
+  <data name="txt_transactionType" xml:space="preserve">
+    <value>Tipul tranzacției</value>
   </data>
   <data name="txt_useDefaultsInformation" xml:space="preserve">
     <value>Acest buton va seta folderul implicit. Dacă alegeți această opțiune, este posibil ca fișierele să nu fie ușor accesibile.</value>
   </data>
   <data name="txt_welcome" xml:space="preserve">
     <value>Transaction Monitor! Bine v-am găsit!</value>
+  </data>
+  <data name="wrn_addAccountMissingInformation" xml:space="preserve">
+    <value>Contul nu poate fi adăugat. Completați toate detaliile necesare.</value>
   </data>
 </root>
