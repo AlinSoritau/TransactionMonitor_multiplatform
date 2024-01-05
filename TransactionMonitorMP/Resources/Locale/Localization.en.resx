@@ -153,13 +153,16 @@
   <data name="txt_addAccountName" xml:space="preserve">
     <value>Account Name</value>
   </data>
+  <data name="txt_amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>The current location is:</value>
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Expense</value>
   </data>
-  <data name="txt_expense1" xml:space="preserve">
+  <data name="txt_income" xml:space="preserve">
     <value>Income</value>
   </data>
   <data name="txt_initialTotal" xml:space="preserve">

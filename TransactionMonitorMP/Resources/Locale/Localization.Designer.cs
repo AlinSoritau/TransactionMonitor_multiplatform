@@ -169,6 +169,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Amount.
+        /// </summary>
+        internal static string txt_amount {
+            get {
+                return ResourceManager.GetString("txt_amount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The current location is:.
         /// </summary>
         internal static string txt_currentLocation {
@@ -189,9 +198,9 @@ namespace TransactionMonitorMP.Resources.Locale {
         /// <summary>
         ///   Looks up a localized string similar to Income.
         /// </summary>
-        internal static string txt_expense1 {
+        internal static string txt_income {
             get {
-                return ResourceManager.GetString("txt_expense1", resourceCulture);
+                return ResourceManager.GetString("txt_income", resourceCulture);
             }
         }
         

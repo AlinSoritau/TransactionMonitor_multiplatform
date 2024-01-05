@@ -11,7 +11,7 @@
             Padding="15">
             
             <Label
-                Text="Transaction type"
+                Text="{x:Static locale:Localization.txt_transactionType}"
                 HorizontalOptions="Center"
                 Padding="5"/>
             
@@ -21,7 +21,7 @@
                 x:Name="transactionTypePicker"
                 SelectedIndexChanged="On_transactionTypeSelected"
                 HorizontalTextAlignment="Center"
-                Title="Transaction Type"
+                Title="{x:Static locale:Localization.txt_transactionType}"
                 Background="Aquamarine">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
@@ -34,7 +34,7 @@
             <!--Transaction amount-->
             <Entry
                 x:Name="transactionAmount"
-                Placeholder="{x:Static locale:Localization.txt_addAccountDescription}"
+                Placeholder="{x:Static locale:Localization.txt_amount}"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center"
                 Keyboard="Numeric"
