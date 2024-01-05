@@ -156,6 +156,9 @@
   <data name="txt_amount" xml:space="preserve">
     <value>Amount</value>
   </data>
+  <data name="txt_category" xml:space="preserve">
+    <value>Transaction category</value>
+  </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>The current location is:</value>
   </data>

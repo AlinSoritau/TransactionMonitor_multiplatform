@@ -23,12 +23,6 @@
                 HorizontalTextAlignment="Center"
                 Title="{x:Static locale:Localization.txt_transactionType}"
                 Background="Aquamarine">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Expense</x:String>
-                        <x:String>Income</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
             </Picker>
 
             <!--Transaction amount-->
@@ -45,12 +39,12 @@
                 x:Name="transactionNotePicker"
                 SelectedIndexChanged="On_transactionNoteSelected"
                 HorizontalTextAlignment="Center"
-                Title="Transaction Type"
+                Title="{x:Static locale:Localization.txt_category}"
                 Background="Aquamarine">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
-                        <x:String>Expense</x:String>
-                        <x:String>Income</x:String>
+                        <x:String>Bills</x:String>
+                        <x:String>Alimentation</x:String>
                     </x:Array>
                 </Picker.ItemsSource>
             </Picker>

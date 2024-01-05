@@ -178,6 +178,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transaction category.
+        /// </summary>
+        internal static string txt_category {
+            get {
+                return ResourceManager.GetString("txt_category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The current location is:.
         /// </summary>
         internal static string txt_currentLocation {
