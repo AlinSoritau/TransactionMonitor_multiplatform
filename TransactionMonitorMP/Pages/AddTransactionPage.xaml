@@ -8,15 +8,35 @@
         <!--Top parts layout-->
         <VerticalStackLayout
             VerticalOptions="Start"
-            Padding="15">
-            
+            Padding="15"
+            Spacing="5">
             <Label
                 Text="{x:Static locale:Localization.txt_transactionType}"
                 HorizontalOptions="Center"
                 Padding="5"/>
             
-            <!--Transaction type combobox-->
-            <!--TODO extend Picker class to allow string input-->
+            <!--Transaction category combobox-->
+            <!--TODO extract this as a custom element-->
+            <VerticalStackLayout
+                x:Name="categoryCombobox"
+                Padding="5"
+                BackgroundColor="Aquamarine"
+                >
+                <HorizontalStackLayout>
+                    <SearchBar
+                        x:Name="categorySerachBar"
+                        Placeholder="{x:Static locale:Localization.txt_category}"
+                        TextChanged="On_searchTextChanged">
+                    </SearchBar>
+                    <Button
+                        Text="Add"/>
+                </HorizontalStackLayout>
+                <ListView
+                    x:Name="categoryListView"
+                    IsVisible="false">
+                </ListView>
+            </VerticalStackLayout>
+            
             <Picker
                 x:Name="transactionTypePicker"
                 SelectedIndexChanged="On_transactionTypeSelected"
