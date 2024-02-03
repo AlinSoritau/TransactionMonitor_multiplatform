@@ -1,6 +1,6 @@
 ﻿using Serilog;
 using TransactionMonitorMP.Context;
-using TransactionMonitorMP.Pages;
+using TransactionMonitorMP.UI.Pages;
 
 namespace TransactionMonitorMP;
 

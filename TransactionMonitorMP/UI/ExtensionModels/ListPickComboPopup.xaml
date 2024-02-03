@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+ <!--TODO rename all asociated files to something more generaly ussable-->
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TransactionMonitorMP.UI.ExtensionModels.ListPickComboPopup"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
+    <VerticalStackLayout>
+        <SearchBar
+            x:Name="categorySearchBar"
+            Placeholder="Category"
+            TextChanged="On_TextChanged">
+        </SearchBar>
+        <ListView
+            x:Name="categoryListView"
+            IsVisible="false"
+            ItemSelected="On_ItemSelected">
+        </ListView>
+        <Label 
+            x:Name="txt_result"
+            Text="Change this to a list view."
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Button
+            x:Name="btn_Confirm"
+            Text="{x:Static locale:Localization.btn_confirm}"
+            Clicked="On_ConfirmClicked"/>
+    </VerticalStackLayout>
+</toolkit:Popup>

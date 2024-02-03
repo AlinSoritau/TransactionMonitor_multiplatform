@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TransactionMonitorMP.Pages.AddTransactionPage"
+             x:Class="TransactionMonitorMP.UI.Pages.AddTransactionPage"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              Title="{x:Static locale:Localization.ttl_addTransaction}">
     <Grid Padding="15">
         <!--Top parts layout-->
@@ -23,18 +24,10 @@
                 BackgroundColor="Aquamarine"
                 >
                 <HorizontalStackLayout>
-                    <SearchBar
-                        x:Name="categorySerachBar"
-                        Placeholder="{x:Static locale:Localization.txt_category}"
-                        TextChanged="On_searchTextChanged">
-                    </SearchBar>
                     <Button
-                        Text="Add"/>
+                        Clicked="DisplayPopup"
+                        Text="DisplayPopup"/>
                 </HorizontalStackLayout>
-                <ListView
-                    x:Name="categoryListView"
-                    IsVisible="false">
-                </ListView>
             </VerticalStackLayout>
             
             <Picker

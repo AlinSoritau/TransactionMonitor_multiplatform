@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
-             x:Class="TransactionMonitorMP.Pages.AccountDetails"
+             x:Class="TransactionMonitorMP.UI.Pages.AccountDetails"
              Title="{x:Static locale:Localization.ttl_accountDetails}">
     <Grid
         Padding="10">

@@ -2,7 +2,7 @@ using CommunityToolkit.Maui.Storage;
 using Serilog;
 using Serilog.Core;
 
-namespace TransactionMonitorMP.Pages;
+namespace TransactionMonitorMP.UI.Pages;
 
 public partial class FirstTimeSetupPage : ContentPage
 {

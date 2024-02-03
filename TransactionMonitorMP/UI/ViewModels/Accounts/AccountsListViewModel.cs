@@ -1,7 +1,7 @@
 ﻿using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
 
-namespace TransactionMonitorMP.ViewModels.Accounts
+namespace TransactionMonitorMP.UI.ViewModels.Accounts
 {
     public class AccountsListViewModel : BindableObject
     {

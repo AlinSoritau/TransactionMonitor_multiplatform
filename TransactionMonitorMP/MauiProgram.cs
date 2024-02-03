@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Maui;
+using TransactionMonitorMP.UI.ExtensionModels;
+using TransactionMonitorMP.UI.ViewModels;
 
 namespace TransactionMonitorMP;
 
@@ -9,12 +11,14 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-			.UseMauiCommunityToolkit()
+            .UseMauiCommunityToolkit()
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+
+		builder.Services.AddTransientPopup<ListPickComboPopup, PopupViewModel>();
 
 		return builder.Build();
 	}

@@ -1,6 +1,6 @@
 using TransactionMonitorMP.Models;
 
-namespace TransactionMonitorMP.Pages;
+namespace TransactionMonitorMP.UI.Pages;
 
 public partial class AccountDetails : ContentPage
 {

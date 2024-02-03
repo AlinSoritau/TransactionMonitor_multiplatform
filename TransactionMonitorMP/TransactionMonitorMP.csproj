@@ -64,25 +64,31 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Pages\AccountDetails.xaml">
+	  <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="UI\Pages\AccountDetails.xaml">
 	    <Generator></Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\AccountsListPage.xaml">
+	  <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\AddAccountPage.xaml">
+	  <MauiXaml Update="UI\Pages\AddAccountPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\AddTransactionPage.xaml">
+	  <MauiXaml Update="UI\Pages\AddTransactionPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\FirstTimeSetupPage.xaml">
+	  <MauiXaml Update="UI\Pages\FirstTimeSetupPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Pages\AddAccountPage.xaml.cs">
+	  <Compile Update="UI\ExtensionModels\ListPickComboPopup.xaml.cs">
+	    <DependentUpon>ListPickComboPopup.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="UI\Pages\AddAccountPage.xaml.cs">
 	    <DependentUpon>AddAccountPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Resources\Locale\Localization.Designer.cs">
@@ -110,10 +116,6 @@
 
 	<ItemGroup>
 	  <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.6" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="ExtensionModels\" />
 	</ItemGroup>
 
 </Project>

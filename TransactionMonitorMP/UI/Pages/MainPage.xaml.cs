@@ -1,6 +1,6 @@
 ﻿using Serilog;
 
-namespace TransactionMonitorMP.Pages;
+namespace TransactionMonitorMP.UI.Pages;
 
 public partial class MainPage : ContentPage
 {
