@@ -17,19 +17,23 @@
                 Padding="5"/>
             
             <!--Transaction category combobox-->
-            <!--TODO extract this as a custom element-->
-            <VerticalStackLayout
-                x:Name="categoryCombobox"
+            <HorizontalStackLayout
                 Padding="5"
-                BackgroundColor="Aquamarine"
-                >
-                <HorizontalStackLayout>
-                    <Button
-                        Clicked="DisplayPopup"
-                        Text="DisplayPopup"/>
-                </HorizontalStackLayout>
-            </VerticalStackLayout>
+                Spacing="3"
+                HorizontalOptions="CenterAndExpand">
+                <Entry
+                    x:Name="categoryEntry"
+                    Placeholder="{x:Static locale:Localization.txt_category}"
+                    BackgroundColor="Aquamarine">
+                </Entry>
+                <Button
+                    x:Name="btn_changeCategory"
+                    Text="{x:Static locale:Localization.btn_select}"
+                    Clicked="On_changeCategoryClicked">
+                </Button>
+            </HorizontalStackLayout>
             
+            <!--Transaction type picker (expense or income)-->
             <Picker
                 x:Name="transactionTypePicker"
                 SelectedIndexChanged="On_transactionTypeSelected"

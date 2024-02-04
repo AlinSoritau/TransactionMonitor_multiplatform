@@ -79,6 +79,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select.
+        /// </summary>
+        internal static string btn_select {
+            get {
+                return ResourceManager.GetString("btn_select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select location.
         /// </summary>
         internal static string btn_selectLocation {

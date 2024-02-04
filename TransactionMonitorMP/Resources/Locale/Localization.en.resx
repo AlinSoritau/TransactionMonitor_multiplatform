@@ -123,6 +123,9 @@
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirm</value>
   </data>
+  <data name="btn_select" xml:space="preserve">
+    <value>Select</value>
+  </data>
   <data name="btn_selectLocation" xml:space="preserve">
     <value>Select location</value>
   </data>

@@ -5,25 +5,22 @@
              x:Class="TransactionMonitorMP.UI.ExtensionModels.ListPickComboPopup"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale">
-    <VerticalStackLayout>
+    <VerticalStackLayout
+        Padding="10"
+        Spacing="10">
         <SearchBar
-            x:Name="categorySearchBar"
-            Placeholder="Category"
+            x:Name="filter_searchbar"
             TextChanged="On_TextChanged">
         </SearchBar>
         <ListView
-            x:Name="categoryListView"
+            x:Name="searchResultsListView"
             IsVisible="false"
             ItemSelected="On_ItemSelected">
         </ListView>
-        <Label 
-            x:Name="txt_result"
-            Text="Change this to a list view."
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
         <Button
             x:Name="btn_Confirm"
             Text="{x:Static locale:Localization.btn_confirm}"
-            Clicked="On_ConfirmClicked"/>
+            Clicked="On_ConfirmClicked"
+            IsEnabled="False"/>
     </VerticalStackLayout>
 </toolkit:Popup>

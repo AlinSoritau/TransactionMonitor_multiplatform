@@ -4,46 +4,67 @@ namespace TransactionMonitorMP.UI.ExtensionModels;
 
 public partial class ListPickComboPopup : Popup
 {
-    private List<string> examples;
+    private TaskCompletionSource<string> _taskCompletionSource;
+    internal Task<string> _resultTask => _taskCompletionSource.Task;
+    
+    private List<string> SearchList;
 
-    // TODO add a custom class that extends searchbar. Find a way to display the listview when the item is clicked or focused
     // TODO add logic to store transaction categories and notes
-    // TODO add listview popup element, complementary to the custom searchbar
-    public ListPickComboPopup()
+    public ListPickComboPopup(string searchPlaceholder, List<string> searchList)
 	{
-        examples = new List<string>()
-        {
-            "Bills", "Power", "Car", "Food", "Electronics", "Water", "Drinks", "Wood"
-        };
+        SearchList = searchList;
         InitializeComponent();
+        filter_searchbar.Placeholder = searchPlaceholder;
+        _taskCompletionSource = new TaskCompletionSource<string>();
 	}
 
     private void On_ConfirmClicked(object sender, EventArgs e)
     {
-        Close();
-    }
+        if (btn_Confirm.IsEnabled)
+        {
+            _taskCompletionSource.SetResult(filter_searchbar.Text);
+            Close();
+        }
 
-    private IEnumerable<string> SearchItems(string textPart)
-    {
-        return examples.Where(e => e.Contains(textPart, StringComparison.OrdinalIgnoreCase));
     }
 
     private void On_TextChanged(object sender, TextChangedEventArgs e)
     {
-        var toSearch = categorySearchBar.Text;
+        var toSearch = filter_searchbar.Text;
 
         if (toSearch != string.Empty)
         {
-            categoryListView.IsVisible = true;
-            categoryListView.ItemsSource = SearchItems(toSearch);
+            searchResultsListView.IsVisible = true;
+            searchResultsListView.ItemsSource = SearchItems(toSearch);
         }
+
+        btn_Confirm.IsEnabled = ValidateReturnDataAndSetTaskResult();
     }
 
-    // TODO return selected item as string, to list in the combo that triggers the popup
     private void On_ItemSelected(object sender, SelectedItemChangedEventArgs e)
     {
-        categorySearchBar.Text = string.Empty;
-        categorySearchBar.Placeholder = e.SelectedItem as string; 
-        categoryListView.IsVisible = false;
+        filter_searchbar.Text = e.SelectedItem as string; 
+        searchResultsListView.IsVisible = false;
+        btn_Confirm.IsEnabled = ValidateReturnDataAndSetTaskResult();
+    }
+
+    private bool ValidateReturnDataAndSetTaskResult()
+    {
+        if (filter_searchbar.Text != string.Empty)
+        {
+            // Check if value is already present in the input list
+            if (!SearchList.Any(s => s.Equals(filter_searchbar.Text, StringComparison.InvariantCulture)))
+            {
+                SearchList.Add(filter_searchbar.Text);
+            }
+
+            return true;
+        }
+        return false;
+    }
+
+    private IEnumerable<string> SearchItems(string textPart)
+    {
+        return SearchList.Where(e => e.Contains(textPart, StringComparison.OrdinalIgnoreCase));
     }
 }
