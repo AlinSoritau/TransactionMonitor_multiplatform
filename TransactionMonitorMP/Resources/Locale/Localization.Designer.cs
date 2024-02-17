@@ -277,6 +277,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transaction Details.
+        /// </summary>
+        internal static string txt_transactionDetails {
+            get {
+                return ResourceManager.GetString("txt_transactionDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transaction Type.
         /// </summary>
         internal static string txt_transactionType {
@@ -304,11 +313,11 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Account cannot be added due to missing information. Please fill in all the required information..
+        ///   Looks up a localized string similar to Some information is missing (marked with red). Please fill in all the required information..
         /// </summary>
-        internal static string wrn_addAccountMissingInformation {
+        internal static string wrn_missingInformation {
             get {
-                return ResourceManager.GetString("wrn_addAccountMissingInformation", resourceCulture);
+                return ResourceManager.GetString("wrn_missingInformation", resourceCulture);
             }
         }
     }

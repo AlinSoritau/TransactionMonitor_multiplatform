@@ -43,7 +43,7 @@
             />
         <Label
             x:Name="validationLabel"
-            Text="{x:Static locale:Localization.wrn_addAccountMissingInformation}"
+            Text="{x:Static locale:Localization.wrn_missingInformation}"
             TextColor="Red"
             IsVisible="false"
             VerticalOptions="Center" 

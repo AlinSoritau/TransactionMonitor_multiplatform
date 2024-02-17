@@ -189,6 +189,9 @@
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Please select the location for the file storage.</value>
   </data>
+  <data name="txt_transactionDetails" xml:space="preserve">
+    <value>Transaction Details</value>
+  </data>
   <data name="txt_transactionType" xml:space="preserve">
     <value>Transaction Type</value>
   </data>
@@ -198,7 +201,7 @@
   <data name="txt_welcome" xml:space="preserve">
     <value>Welcome to Transaction Monitor!</value>
   </data>
-  <data name="wrn_addAccountMissingInformation" xml:space="preserve">
-    <value>Account cannot be added due to missing information. Please fill in all the required information.</value>
+  <data name="wrn_missingInformation" xml:space="preserve">
+    <value>Some information is missing (marked with red). Please fill in all the required information.</value>
   </data>
 </root>

@@ -7,24 +7,29 @@
              Title="{x:Static locale:Localization.ttl_addTransaction}">
     <Grid Padding="15">
         <!--Top parts layout-->
+        <!--TODO replace this layour with a grid with 2 rows, for alignment purposes-->
         <VerticalStackLayout
             VerticalOptions="Start"
             Padding="15"
             Spacing="5">
-            <Label
-                Text="{x:Static locale:Localization.txt_transactionType}"
-                HorizontalOptions="Center"
-                Padding="5"/>
             
+            <!--Date picker-->
+            <DatePicker
+                HorizontalOptions="Center"
+                x:Name="datePicker"
+                PropertyChanged="On_dateChanged"
+                />
+
             <!--Transaction category combobox-->
             <HorizontalStackLayout
-                Padding="5"
-                Spacing="3"
-                HorizontalOptions="CenterAndExpand">
+                Spacing="10"
+                HorizontalOptions="Center">
                 <Entry
                     x:Name="categoryEntry"
                     Placeholder="{x:Static locale:Localization.txt_category}"
-                    BackgroundColor="Aquamarine">
+                    BackgroundColor="Aquamarine"
+                    MaximumWidthRequest="250"
+                    MinimumWidthRequest="250">
                 </Entry>
                 <Button
                     x:Name="btn_changeCategory"
@@ -37,6 +42,7 @@
             <Picker
                 x:Name="transactionTypePicker"
                 SelectedIndexChanged="On_transactionTypeSelected"
+                MaximumWidthRequest="150"
                 HorizontalTextAlignment="Center"
                 Title="{x:Static locale:Localization.txt_transactionType}"
                 Background="Aquamarine">
@@ -49,36 +55,46 @@
                 VerticalOptions="Center" 
                 HorizontalOptions="Center"
                 Keyboard="Numeric"
+                TextChanged="On_amountChanged"
+                HorizontalTextAlignment="Center"
                 />
 
             <!--Transaction note combobox-->
-            <Picker
-                x:Name="transactionNotePicker"
-                SelectedIndexChanged="On_transactionNoteSelected"
-                HorizontalTextAlignment="Center"
-                Title="{x:Static locale:Localization.txt_category}"
-                Background="Aquamarine">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Bills</x:String>
-                        <x:String>Alimentation</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
-            <DatePicker
-                x:Name="transaction_date"
+            <HorizontalStackLayout
+                Spacing="10"
                 HorizontalOptions="Center">
-            </DatePicker>
+                <Entry
+                    x:Name="detailsEntry"
+                    Placeholder="{x:Static locale:Localization.txt_transactionDetails}"
+                    BackgroundColor="Aquamarine"
+                    MaximumWidthRequest="250"
+                    MinimumWidthRequest="250">
+                </Entry>
+                <Button
+                    x:Name="btn_changeDetails"
+                    Text="{x:Static locale:Localization.btn_select}"
+                    Clicked="On_changeDetalisClicked">
+                </Button>
+            </HorizontalStackLayout>
         </VerticalStackLayout>
 
         <!--Button layout-->
         <VerticalStackLayout
-            VerticalOptions="End">
+            VerticalOptions="End"
+            Spacing="20"
+            Padding="10">
+            <Label
+                x:Name="label_infoRequired"
+                Text="{x:Static locale:Localization.wrn_missingInformation}"
+                IsVisible="false"
+                TextColor="Red"
+            />
             <Button
                 x:Name="btn_add"
                 Text="{x:Static locale:Localization.btn_confirm}"
                 HeightRequest="40"
-                WidthRequest="160">
+                WidthRequest="160"
+                Clicked="On_btn_addClicked">
             </Button>
         </VerticalStackLayout>
     </Grid>
