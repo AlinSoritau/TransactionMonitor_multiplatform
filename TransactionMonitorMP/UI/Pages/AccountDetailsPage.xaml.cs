@@ -17,4 +17,14 @@ public partial class AccountDetailsPage : ContentPage
     {
 		Navigation.PushAsync(new AddTransactionPage(Account));
     }
+
+    private void On_btn_export_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new ExportAccountPage(Account));
+    }
+
+    private void On_btn_import_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new ImportIntoAccountPage(Account));
+    }
 }

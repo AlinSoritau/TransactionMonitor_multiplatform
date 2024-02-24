@@ -50,7 +50,7 @@ namespace TransactionMonitorMP.Context
                 var accountFile = File.Create($"{account.Path}");
 
                 // Write account details to file
-                byte[] bytes = Encoding.UTF8.GetBytes(Account.ToJsonString(account));
+                byte[] bytes = Encoding.UTF8.GetBytes(account.ToJsonString());
                 accountFile.Write(bytes);
                 accountFile.Close();
                 accountFile.Dispose();
@@ -67,7 +67,7 @@ namespace TransactionMonitorMP.Context
             Log.Logger.Debug($"Updating account file JSON. Acount name: {account.Name}");
 
             // Overwrite account details to file
-            File.WriteAllTextAsync(account.Path, Account.ToJsonString(account));
+            await File.WriteAllTextAsync(account.Path, account.ToJsonString());
         }
 
         private static int GetNextAccountId()

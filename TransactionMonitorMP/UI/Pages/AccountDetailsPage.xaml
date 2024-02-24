@@ -28,7 +28,18 @@
         </VerticalStackLayout>
         <VerticalStackLayout
             VerticalOptions="End"
-            Padding="10">
+            Padding="10"
+            Spacing="20">
+            <Button
+                x:Name="btn_import"
+                Text="{x:Static locale:Localization.btn_importIntoAccount}"
+                WidthRequest="200"
+                Clicked="On_btn_import_Clicked" />
+            <Button
+                x:Name="btn_export"
+                Text="{x:Static locale:Localization.btn_exportAccount}"
+                WidthRequest="200"
+                Clicked="On_btn_export_Clicked" />
             <ImageButton
                 x:Name="btn_add_transaction"
                 Clicked="On_btn_add_transaction_Clicked"
@@ -36,8 +47,7 @@
                 VerticalOptions="End"
                 HeightRequest="60"
                 WidthRequest="60"
-                Source="btn_add.png"
-            />
+                Source="btn_add.png" />
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

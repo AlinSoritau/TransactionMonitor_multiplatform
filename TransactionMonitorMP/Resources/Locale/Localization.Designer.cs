@@ -79,6 +79,24 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export Account.
+        /// </summary>
+        internal static string btn_exportAccount {
+            get {
+                return ResourceManager.GetString("btn_exportAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import Into Account.
+        /// </summary>
+        internal static string btn_importIntoAccount {
+            get {
+                return ResourceManager.GetString("btn_importIntoAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select.
         /// </summary>
         internal static string btn_select {
@@ -187,6 +205,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Append date to the export filename.
+        /// </summary>
+        internal static string txt_appendDateToExport {
+            get {
+                return ResourceManager.GetString("txt_appendDateToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transaction category.
         /// </summary>
         internal static string txt_category {
@@ -210,6 +237,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_expense {
             get {
                 return ResourceManager.GetString("txt_expense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current account will be exported as a .CSV file to the selected folder..
+        /// </summary>
+        internal static string txt_exportInfo {
+            get {
+                return ResourceManager.GetString("txt_exportInfo", resourceCulture);
             }
         }
         

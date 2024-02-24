@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TransactionMonitorMP.UI.Pages.ExportAccountPage"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             Title="{x:Static locale:Localization.btn_exportAccount}">
+    <VerticalStackLayout
+        Spacing="20"
+        Padding="20">
+        <Label 
+            x:Name="label_exportInfo"
+            Text="{x:Static locale:Localization.txt_exportInfo}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"/>
+        <Button
+            x:Name="btn_pickExportFolder"
+            Text="{x:Static locale:Localization.btn_selectLocation}"
+            WidthRequest="200"
+            Clicked="On_btn_pickExportFolder_Clicked"/>
+        <Label
+            x:Name="label_targetFolder"
+            Text="{x:Static locale:Localization.txt_currentLocation}"/>
+        <Label
+            x:Name="label_warning"
+            IsVisible="false"
+            Text="{x:Static locale:Localization.err_locationNotSelected}"
+            TextColor="Red"
+            FontSize="15"
+            HorizontalTextAlignment="Center"/>
+        <HorizontalStackLayout>
+            <CheckBox
+                x:Name="checkbox_appendDate"
+                IsChecked="False"
+                CheckedChanged="On_checkbox_stateChange"
+                />
+            <Label
+                x:Name="label_appendDate"
+                Text="{x:Static locale:Localization.txt_appendDateToExport}"
+                />
+        </HorizontalStackLayout>
+        <Button
+            x:Name="btn_confirmExport"
+            Text="{x:Static locale:Localization.btn_confirm}"
+            WidthRequest="200"
+            IsEnabled="False"
+            Clicked="On_btn_confirmExport_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

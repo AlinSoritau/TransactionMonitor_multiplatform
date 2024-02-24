@@ -123,6 +123,12 @@
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirmați</value>
   </data>
+  <data name="btn_exportAccount" xml:space="preserve">
+    <value>Exportați Contul</value>
+  </data>
+  <data name="btn_importIntoAccount" xml:space="preserve">
+    <value>Importați în cont</value>
+  </data>
   <data name="btn_select" xml:space="preserve">
     <value>Selectați</value>
   </data>
@@ -159,6 +165,9 @@
   <data name="txt_amount" xml:space="preserve">
     <value>Suma</value>
   </data>
+  <data name="txt_appendDateToExport" xml:space="preserve">
+    <value>Includeți data în numele fișierului exportat</value>
+  </data>
   <data name="txt_category" xml:space="preserve">
     <value>Categoria tranzacției</value>
   </data>
@@ -167,6 +176,9 @@
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Cheltuială</value>
+  </data>
+  <data name="txt_exportInfo" xml:space="preserve">
+    <value>Contul curent va fi exportat sub forma unui fișier de tip .CSV în folderul selectat.</value>
   </data>
   <data name="txt_income" xml:space="preserve">
     <value>Venit</value>

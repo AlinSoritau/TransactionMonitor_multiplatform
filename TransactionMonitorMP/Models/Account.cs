@@ -6,6 +6,9 @@ namespace TransactionMonitorMP.Models
 {
     public class Account
     {
+        [JsonProperty("nextId")]
+        private long NextTransactionId { get; set; } = 0;
+
         [JsonProperty("name")]
         public string Name { get; set; }
 
@@ -19,13 +22,16 @@ namespace TransactionMonitorMP.Models
         private List<Transaction> Transactions { get; set; }
 
         [JsonProperty("transactionsCsv")]
-        private string TransactionsCsvFormated {  get; set; }
+        internal string TransactionsCsvFormated {  get; set; }
 
         [JsonIgnore]
         public string Path { get; set; }
 
         [JsonProperty("total")]
         public double Total { get; internal set; }
+
+        //TODO add categories list
+        //TODO add notes list
 
         public Account()
         {
@@ -56,14 +62,17 @@ namespace TransactionMonitorMP.Models
 
         public void AddTransaction(Transaction transaction)
         {
+            transaction.Id = NextTransactionId;
+            NextTransactionId++;
             Transactions.Add(transaction);
+            TransactionsCsvFormated = ConvertTransactionsToCsvFormat(Transactions);
             Total += transaction.Amount;
         }
 
-        public static string ToJsonString(Account account)
+        public string ToJsonString()
         {
-            account.TransactionsCsvFormated = ConvertTransactionsToCsvFormat(account.Transactions);
-            return JsonConvert.SerializeObject(account);
+            TransactionsCsvFormated = ConvertTransactionsToCsvFormat(Transactions);
+            return JsonConvert.SerializeObject(this);
         }
 
         public static Account ParseAccountFromJson(string jsonString)

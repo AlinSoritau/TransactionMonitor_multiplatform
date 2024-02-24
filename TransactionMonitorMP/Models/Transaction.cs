@@ -8,7 +8,7 @@ namespace TransactionMonitorMP.Models
         public double Amount { get; set; }
         public string Note { get; set; }
         public DateTime Date { get; set; }
-        public Guid Id { get; private set; }
+        public long Id { get; internal set; }
 
         public string ToCsvFormat()
         {
@@ -17,7 +17,7 @@ namespace TransactionMonitorMP.Models
 
         public Transaction() 
         {
-            Id = new Guid();
+
         }
 
         /// <summary>
