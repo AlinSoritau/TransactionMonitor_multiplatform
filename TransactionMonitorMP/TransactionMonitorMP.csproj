@@ -60,14 +60,14 @@
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 	  <PackageReference Include="Serilog" Version="3.1.1" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.6" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.7" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="UI\Pages\AccountDetails.xaml">
+	  <MauiXaml Update="UI\Pages\AccountDetailsPage.xaml">
 	    <Generator></Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
@@ -87,6 +87,9 @@
 	<ItemGroup>
 	  <Compile Update="UI\ExtensionModels\ListPickComboPopup.xaml.cs">
 	    <DependentUpon>ListPickComboPopup.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="UI\Pages\AccountDetailsPage.xaml.cs">
+	    <DependentUpon>AccountDetailsPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="UI\Pages\AddAccountPage.xaml.cs">
 	    <DependentUpon>AddAccountPage.xaml</DependentUpon>
@@ -115,7 +118,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.6" />
+	  <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.7" />
 	</ItemGroup>
 
 </Project>

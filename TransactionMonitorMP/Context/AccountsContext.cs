@@ -31,18 +31,23 @@ namespace TransactionMonitorMP.Context
             Accounts.Add(_account);
             if (!accountExists)
             {
-                var path = CreateAccountFile(updatedAccount);
+                CreateAccountFile(updatedAccount);
+            }
+            else
+            {
+                UpdateAccountFile(updatedAccount);
             }
         }
 
-        private static string CreateAccountFile(Account account)
+        private static void CreateAccountFile(Account account)
         {
-            var filePath = Path.Combine(ProgramSettings.AccountStorageLocation, account.Name);
+            account.Path = Path.Combine(ProgramSettings.AccountStorageLocation, $"{account.Name}.json");
 
             try
             {
+                Log.Logger.Information($"Creating account file JSON. Acount name: {account.Name}");
                 // Create account file
-                var accountFile = File.Create($"{filePath}.json");
+                var accountFile = File.Create($"{account.Path}");
 
                 // Write account details to file
                 byte[] bytes = Encoding.UTF8.GetBytes(Account.ToJsonString(account));
@@ -52,10 +57,17 @@ namespace TransactionMonitorMP.Context
             }
             catch (Exception ex)
             {
-                var exc = ex.ToString();
+                Log.Logger.Error($"Could not create account file: {ex.Message}", ex.StackTrace);
+                throw;
             }
+        }
 
-            return filePath;
+        private static async Task UpdateAccountFile(Account account)
+        {
+            Log.Logger.Debug($"Updating account file JSON. Acount name: {account.Name}");
+
+            // Overwrite account details to file
+            File.WriteAllTextAsync(account.Path, Account.ToJsonString(account));
         }
 
         private static int GetNextAccountId()

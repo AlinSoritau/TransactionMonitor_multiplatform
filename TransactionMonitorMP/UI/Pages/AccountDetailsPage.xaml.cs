@@ -2,11 +2,11 @@ using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages;
 
-public partial class AccountDetails : ContentPage
+public partial class AccountDetailsPage : ContentPage
 {
 	public Account Account { get; set; }
 
-	public AccountDetails(Account account)
+	public AccountDetailsPage(Account account)
 	{
         Account = account;
 		BindingContext = this;

@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui.Views;
+using Serilog;
 using System.Resources;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
@@ -23,6 +24,7 @@ public partial class AddTransactionPage : ContentPage
 
     public AddTransactionPage(Account account)
 	{
+        Log.Logger.Debug($"Initializing AddTransactionPage for account named: {account.Name}");
         Account = account;
         InitializeComponent();
         transactionTypePicker.ItemsSource = ResxLogic.GetStringsFromResxFile(resourceManager, "txt_expense", "txt_income");
@@ -91,7 +93,18 @@ public partial class AddTransactionPage : ContentPage
                 TransactionToAdd.Amount = Math.Abs(TransactionToAdd.Amount);
             }
 
-            // TODO add the transaction to the account
+            try
+            {
+                TransactionToAdd.Note = detailsEntry.Text;
+                Account.AddTransaction(TransactionToAdd);
+                AccountsContext.UpdateAccount(Account);
+                Navigation.PushAsync(new AccountDetailsPage(Account));
+                Log.Logger.Debug("Successfully added transaction.");
+            }
+            catch (Exception ex)
+            {
+                Log.Logger.Error($"Error while adding transaction: {ex.Message}", ex.StackTrace);
+            }
         }
     }
 

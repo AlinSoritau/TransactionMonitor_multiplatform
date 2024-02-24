@@ -16,7 +16,7 @@
     <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AccountDetails.xaml">
+    <MauiXaml Update="UI\Pages\AccountDetailsPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
     <MauiXaml Update="UI\Pages\AccountsListPage.xaml">

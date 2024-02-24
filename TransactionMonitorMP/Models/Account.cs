@@ -16,13 +16,13 @@ namespace TransactionMonitorMP.Models
         public string Description { get; set; }
 
         [JsonIgnore]
-        public List<Transaction> Transactions { get; set; }
+        private List<Transaction> Transactions { get; set; }
 
         [JsonProperty("transactionsCsv")]
         private string TransactionsCsvFormated {  get; set; }
 
         [JsonIgnore]
-        protected string Path { get; private set; }
+        public string Path { get; set; }
 
         [JsonProperty("total")]
         public double Total { get; internal set; }
@@ -52,6 +52,12 @@ namespace TransactionMonitorMP.Models
             }
 
             return csvBuilder.ToString();
+        }
+
+        public void AddTransaction(Transaction transaction)
+        {
+            Transactions.Add(transaction);
+            Total += transaction.Amount;
         }
 
         public static string ToJsonString(Account account)

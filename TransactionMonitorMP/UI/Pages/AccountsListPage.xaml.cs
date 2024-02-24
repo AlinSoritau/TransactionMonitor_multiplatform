@@ -22,6 +22,6 @@ public partial class AccountsListPage : ContentPage
 
     private void loadAccountDetailsPage(object sender, ItemTappedEventArgs e)
     {
-        Navigation.PushAsync(new AccountDetails(e.Item as Account));
+        Navigation.PushAsync(new AccountDetailsPage(e.Item as Account));
     }
 }
