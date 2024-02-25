@@ -65,14 +65,19 @@ namespace TransactionMonitorMP.Models
 
         public void AddTransaction(Transaction transaction)
         {
+            if (string.IsNullOrWhiteSpace(transaction.Category))
+            {
+                return;
+            }
+            
             // Add category if not already in list
-            if (!Categories.Any(s => !string.IsNullOrEmpty(s) && s.Equals(transaction.Category, StringComparison.InvariantCulture)))
+            if (!Categories.Any(s => s.Equals(transaction.Category, StringComparison.InvariantCulture)))
             {
                 Categories.Add(transaction.Category);
             }
 
             // Add note if not already in list
-            if (!Notes.Any(s => !string.IsNullOrEmpty(s) && s.Equals(transaction.Note, StringComparison.InvariantCulture)))
+            if (!string.IsNullOrWhiteSpace(transaction.Note) && !Notes.Any(s => s.Equals(transaction.Note, StringComparison.InvariantCulture)))
             {
                 Notes.Add(transaction.Note);
             }
