@@ -4,7 +4,70 @@
              x:Class="TransactionMonitorMP.UI.Pages.ImportIntoAccountPage"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
              Title="{x:Static locale:Localization.btn_exportAccount}">
-    <VerticalStackLayout>
-        <!--TODO add necessary elements and logic for importing CSV files into accounts-->
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="20">
+        <!--File selection and info-->
+        <Button
+            x:Name="btn_selectFile"
+            Text="{x:Static locale:Localization.btn_select}"
+            WidthRequest="200"
+            Clicked="On_btn_selectFile_Clicked"/>
+        <HorizontalStackLayout
+            Spacing="10"
+            HorizontalOptions="Center">
+            <Label
+                x:Name="label_selectedFile"
+                Text="{x:Static locale:Localization.txt_selectedFile}"/>
+            <Label
+                x:Name="label_selectedFilePath"/>
+        </HorizontalStackLayout>
+        <Label
+            x:Name="label_wrnInvalidFile"
+            IsVisible="False"
+            BackgroundColor="Red"
+            HorizontalOptions="Center"
+            Text="{x:Static locale:Localization.wrn_fileIssue}"/>
+        <Label
+            x:Name="label_importInfo"
+            Text="{x:Static locale:Localization.txt_importIntoAccountInfo}"
+            HorizontalOptions="Center"/>
+        
+        <!--File content analysis-->
+        <HorizontalStackLayout
+            Spacing="10"
+            HorizontalOptions="Center"
+            IsVisible="False"
+            x:Name="section_fileContentAnalysis">
+            <Label
+                x:Name="label_selectedFileRowCount"
+                Text="{x:Static locale:Localization.txt_selecteFileRowCount}"/>
+            <Label
+                x:Name="label_selectedFileCount"/>
+        </HorizontalStackLayout>
+
+        <!--Confirmation-->
+        <Button
+            x:Name="btn_confirmImport"
+            Text="{x:Static locale:Localization.btn_confirm}"
+            WidthRequest="200"
+            IsEnabled="False"
+            Clicked="On_btn_confirmImport_Clicked"/>
+        
+        <!--Import progress-->
+        <VerticalStackLayout
+            Spacing="25"
+            Padding="25"
+            IsVisible="False"
+            x:Name="section_progress">
+            <Label 
+                Text="{x:Static locale:Localization.txt_importInProgress}"
+                HorizontalOptions="Center"/>
+            <ProgressBar
+                x:Name="progressBar_import"
+                IsVisible="True"
+                ProgressColor="LightSeaGreen"
+                ScaleY="5"/>
+        </VerticalStackLayout>
     </VerticalStackLayout>
 </ContentPage>

@@ -15,13 +15,6 @@ public partial class AddTransactionPage : ContentPage
     private bool positiveTransaction = false;
     private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
-    // TODO persist lists with categories and notes
-    // Delete this after
-    List<string> examples = new()
-        {
-            "Bills", "Power", "Car", "Food", "Electronics", "Water", "Drinks", "Wood"
-        };
-
     public AddTransactionPage(Account account)
 	{
         Log.Logger.Debug($"Initializing AddTransactionPage for account named: {account.Name}");
@@ -59,7 +52,7 @@ public partial class AddTransactionPage : ContentPage
     // Category selected
     private async void On_changeCategoryClicked(object sender, EventArgs e)
     {
-        var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_category"), examples);
+        var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_category"), Account.Categories);
         this.ShowPopup(pop);
         categoryEntry.Text = await pop._resultTask;
         categoryEntry.BackgroundColor = Colors.Aquamarine;
@@ -69,7 +62,7 @@ public partial class AddTransactionPage : ContentPage
     // Note selected
     private async void On_changeDetalisClicked(object sender, EventArgs e)
     {
-        var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionDetails"), examples);
+        var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionDetails"), Account.Notes);
         this.ShowPopup(pop);
         detailsEntry.Text = await pop._resultTask;
         TransactionToAdd.Note = detailsEntry.Text;

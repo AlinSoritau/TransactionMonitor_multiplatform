@@ -141,6 +141,15 @@
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Nu a fost selectată locția</value>
   </data>
+  <data name="toast_exportFinished" xml:space="preserve">
+    <value>Exportul pentru contul: &lt;Account.Name&gt; a fost finalizat.</value>
+  </data>
+  <data name="toast_exportStarted" xml:space="preserve">
+    <value>Exportul pentru contul: &lt;Account.Name&gt; a început. O notificare va fi afișată la finalizare.</value>
+  </data>
+  <data name="toast_importFinished" xml:space="preserve">
+    <value>Operațiunea de import a tranzacțiilor a fost finalizată.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Lista conturilor</value>
   </data>
@@ -180,6 +189,12 @@
   <data name="txt_exportInfo" xml:space="preserve">
     <value>Contul curent va fi exportat sub forma unui fișier de tip .CSV în folderul selectat.</value>
   </data>
+  <data name="txt_importInProgress" xml:space="preserve">
+    <value>Importul tranzacțiilor este în progress:</value>
+  </data>
+  <data name="txt_importIntoAccountInfo" xml:space="preserve">
+    <value>Datele din fișierul selectat vor fi importate în contul curent. Orice categorie sau notă de tranzacție nouă va fi adăugată la lista de sugestii. Unele tranzacții pot fi duplicate dacă există deja în cont.</value>
+  </data>
   <data name="txt_income" xml:space="preserve">
     <value>Venit</value>
   </data>
@@ -198,6 +213,12 @@
   <data name="txt_plsFillDetails" xml:space="preserve">
     <value>Vă rugăm să completați detaliile necesare</value>
   </data>
+  <data name="txt_selectedFile" xml:space="preserve">
+    <value>Fișierul selectat:</value>
+  </data>
+  <data name="txt_selecteFileRowCount" xml:space="preserve">
+    <value>Fișierul selectat are următorul număr de rânduri (posibile tranzacții):</value>
+  </data>
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>
   </data>
@@ -213,7 +234,10 @@
   <data name="txt_welcome" xml:space="preserve">
     <value>Transaction Monitor! Bine v-am găsit!</value>
   </data>
+  <data name="wrn_fileIssue" xml:space="preserve">
+    <value>Fișierul selectat nu este valid. Vă rugăm selectați alt fișier.</value>
+  </data>
   <data name="wrn_missingInformation" xml:space="preserve">
-    <value>Lipsesc informașii (marcate cu roșu). Completați toate detaliile necesare.</value>
+    <value>Lipsesc informații (marcate cu roșu). Completați toate detaliile necesare.</value>
   </data>
 </root>

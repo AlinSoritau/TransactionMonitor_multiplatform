@@ -1,13 +1,17 @@
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Storage;
 using Serilog;
+using System.Resources;
+using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
+using TransactionMonitorMP.Resources.Locale;
 
 namespace TransactionMonitorMP.UI.Pages;
 
 public partial class ExportAccountPage : ContentPage
 {
-	private Account Account { get; set; }
+    private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
+    private Account Account { get; set; }
     private string ExportFolder = null;
 	bool AppendDate = false;
 
@@ -50,14 +54,16 @@ public partial class ExportAccountPage : ContentPage
 			var exportFilePath = Path.Combine(ExportFolder, fileName);
 			Log.Logger.Information($"Staring account data export for account: {Account.Name} at target folder: {ExportFolder}");
             CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-            var toast = Toast.Make($"Export for account: {Account.Name} started. A notification will be displayed upon completion.", CommunityToolkit.Maui.Core.ToastDuration.Long);
+			var exportStartedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_exportStarted").Replace("<Account.Name>", Account.Name);
+            var toast = Toast.Make(exportStartedStr, CommunityToolkit.Maui.Core.ToastDuration.Long);
 			await toast.Show(cancellationTokenSource.Token);
 			var exportTask = File.WriteAllTextAsync(exportFilePath, Account.TransactionsCsvFormated).GetAwaiter();
 			Navigation.PushAsync(new AccountDetailsPage(Account));
 
 			exportTask.GetResult();
 			Log.Logger.Information($"Export for account: {Account.Name} finished.");
-            toast = Toast.Make($"Export for account: {Account.Name} finished.", CommunityToolkit.Maui.Core.ToastDuration.Long);
+			var exportFinishedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_exportFinished").Replace("<Account.Name>", Account.Name);
+            toast = Toast.Make(exportFinishedStr, CommunityToolkit.Maui.Core.ToastDuration.Long);
 			await toast.Show(cancellationTokenSource.Token);
 		}
 		catch (Exception ex)

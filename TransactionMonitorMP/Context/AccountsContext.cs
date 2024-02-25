@@ -62,12 +62,12 @@ namespace TransactionMonitorMP.Context
             }
         }
 
-        private static async Task UpdateAccountFile(Account account)
+        private static void UpdateAccountFile(Account account)
         {
             Log.Logger.Debug($"Updating account file JSON. Acount name: {account.Name}");
 
             // Overwrite account details to file
-            await File.WriteAllTextAsync(account.Path, account.ToJsonString());
+            File.WriteAllText(account.Path, account.ToJsonString());
         }
 
         private static int GetNextAccountId()
@@ -101,6 +101,7 @@ namespace TransactionMonitorMP.Context
                     try
                     {
                         var account = Account.ParseAccountFromJson(File.ReadAllText(filePath, Encoding.UTF8));
+                        account.Path = filePath;
 
                         accounts.Add(account);
                     }

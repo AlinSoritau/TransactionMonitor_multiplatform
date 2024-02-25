@@ -19,7 +19,7 @@ namespace TransactionMonitorMP.Mappers
 
             var valuesList = new List<Dictionary<string, string>>();
             var rows = csvString.Split("\r\n");
-            var headers = rows[0].Split(',');
+            var headers = RemoveQuotesAndReplaceCommas(ReplaceCommaSeparators(rows[0])).Split('~');
 
             for (int i = 1; i < rows.Length; i++)
             {

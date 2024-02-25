@@ -133,6 +133,33 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export for account: &lt;Account.Name&gt; finished..
+        /// </summary>
+        internal static string toast_exportFinished {
+            get {
+                return ResourceManager.GetString("toast_exportFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export for account: &lt;Account.Name&gt; started. A notification will be displayed upon completion..
+        /// </summary>
+        internal static string toast_exportStarted {
+            get {
+                return ResourceManager.GetString("toast_exportStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Importing transactions operation is completed..
+        /// </summary>
+        internal static string toast_importFinished {
+            get {
+                return ResourceManager.GetString("toast_importFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Accounts List.
         /// </summary>
         internal static string ttl_accList {
@@ -250,6 +277,24 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Importing transactions in progress:.
+        /// </summary>
+        internal static string txt_importInProgress {
+            get {
+                return ResourceManager.GetString("txt_importInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The data from the selected file will be imported into the current account. Any new transaction category or note will be added to the suggestions list. Some transactions could be duplicated if they already exist in the account..
+        /// </summary>
+        internal static string txt_importIntoAccountInfo {
+            get {
+                return ResourceManager.GetString("txt_importIntoAccountInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Income.
         /// </summary>
         internal static string txt_income {
@@ -304,6 +349,24 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selected File:.
+        /// </summary>
+        internal static string txt_selectedFile {
+            get {
+                return ResourceManager.GetString("txt_selectedFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file you selected has the following number of rows (possbile transactions):.
+        /// </summary>
+        internal static string txt_selecteFileRowCount {
+            get {
+                return ResourceManager.GetString("txt_selecteFileRowCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please select the location for the file storage..
         /// </summary>
         internal static string txt_selectLocation {
@@ -345,6 +408,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_welcome {
             get {
                 return ResourceManager.GetString("txt_welcome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected file is not valid. Please select another file..
+        /// </summary>
+        internal static string wrn_fileIssue {
+            get {
+                return ResourceManager.GetString("wrn_fileIssue", resourceCulture);
             }
         }
         

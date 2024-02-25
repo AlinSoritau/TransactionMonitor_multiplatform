@@ -22,11 +22,6 @@ public partial class ListPickComboPopup : Popup
     {
         if (btn_Confirm.IsEnabled)
         {
-            // Check if value is already present in the input list
-            if (!SearchList.Any(s => s.Equals(filter_searchbar.Text, StringComparison.InvariantCulture)))
-            {
-                SearchList.Add(filter_searchbar.Text);
-            }
             _taskCompletionSource.SetResult(filter_searchbar.Text);
             Close();
         }

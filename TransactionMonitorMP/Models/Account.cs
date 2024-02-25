@@ -30,8 +30,11 @@ namespace TransactionMonitorMP.Models
         [JsonProperty("total")]
         public double Total { get; internal set; }
 
-        //TODO add categories list
-        //TODO add notes list
+        [JsonProperty("categories")]
+        internal List<string> Categories { get; set; } = new List<string>();
+
+        [JsonProperty("notes")]
+        internal List<string> Notes { get; set; } = new List<string>();
 
         public Account()
         {
@@ -62,6 +65,18 @@ namespace TransactionMonitorMP.Models
 
         public void AddTransaction(Transaction transaction)
         {
+            // Add category if not already in list
+            if (!Categories.Any(s => !string.IsNullOrEmpty(s) && s.Equals(transaction.Category, StringComparison.InvariantCulture)))
+            {
+                Categories.Add(transaction.Category);
+            }
+
+            // Add note if not already in list
+            if (!Notes.Any(s => !string.IsNullOrEmpty(s) && s.Equals(transaction.Note, StringComparison.InvariantCulture)))
+            {
+                Notes.Add(transaction.Note);
+            }
+
             transaction.Id = NextTransactionId;
             NextTransactionId++;
             Transactions.Add(transaction);
