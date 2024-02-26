@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using System.Text;
-using TransactionMonitorMP.Mappers;
 
 namespace TransactionMonitorMP.Models
 {
@@ -18,11 +17,8 @@ namespace TransactionMonitorMP.Models
         [JsonProperty("description")]
         public string Description { get; set; }
 
-        [JsonIgnore]
-        private List<Transaction> Transactions { get; set; }
-
-        [JsonProperty("transactionsCsv")]
-        internal string TransactionsCsvFormated {  get; set; }
+        [JsonProperty("transactions")]
+        internal List<Transaction> Transactions { get; set; }
 
         [JsonIgnore]
         public string Path { get; set; }
@@ -41,28 +37,10 @@ namespace TransactionMonitorMP.Models
             Transactions = new List<Transaction>();
         }
 
-        private static string ConvertTransactionsToCsvFormat(List<Transaction> transactions)
-        {
-            var csvBuilder = new StringBuilder();
-
-            // Headers
-            var headers = typeof(Transaction).GetProperties().Select(p => p.Name);
-            foreach (var header in headers)
-            {
-                csvBuilder.Append(header).Append(",");
-            }
-            csvBuilder.Remove(csvBuilder.Length-1, 1);
-            csvBuilder.Append("\r\n");
-
-            // Actual transactions
-            foreach (var transaction in transactions)
-            {
-                csvBuilder.Append(transaction.ToCsvFormat()).Append("\r\n");
-            }
-
-            return csvBuilder.ToString();
-        }
-
+        /// <summary>
+        /// Adds a transaction to the account. Aditionally, the Category and Note will be added to the list if they do not exist yet.
+        /// </summary>
+        /// <param name="transaction">The transaction to be added.</param>
         public void AddTransaction(Transaction transaction)
         {
             if (string.IsNullOrWhiteSpace(transaction.Category))
@@ -85,27 +63,27 @@ namespace TransactionMonitorMP.Models
             transaction.Id = NextTransactionId;
             NextTransactionId++;
             Transactions.Add(transaction);
-            TransactionsCsvFormated = ConvertTransactionsToCsvFormat(Transactions);
             Total += transaction.Amount;
         }
 
+        /// <summary>
+        /// Converts the current account to a JSON string.
+        /// </summary>
+        /// <returns></returns>
         public string ToJsonString()
         {
-            TransactionsCsvFormated = ConvertTransactionsToCsvFormat(Transactions);
             return JsonConvert.SerializeObject(this);
         }
 
+        /// <summary>
+        /// Parses a string to account object.
+        /// </summary>
+        /// <param name="jsonString">The string to be parsed.</param>
+        /// <returns></returns>
         public static Account ParseAccountFromJson(string jsonString)
         {
-            var account = JsonConvert.DeserializeObject<Account>(jsonString);
-            var transactionsInCsv = CsvMapper.ReadValuesFromCsvString(account.TransactionsCsvFormated);
-
-            foreach (var transactionKVP in transactionsInCsv)
-            {
-                account.Transactions.Add(new Transaction(transactionKVP));
-            }
-
-            return account;
+            return JsonConvert.DeserializeObject<Account>(jsonString);
+            
         }
     }
 }

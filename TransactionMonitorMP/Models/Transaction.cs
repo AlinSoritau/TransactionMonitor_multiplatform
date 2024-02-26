@@ -1,13 +1,23 @@
-﻿using Serilog;
+﻿using Newtonsoft.Json;
+using Serilog;
 
 namespace TransactionMonitorMP.Models
 {
     public class Transaction
     {
+        [JsonProperty("category")]
         public string Category { get; set; }
+
+        [JsonProperty("amount")]
         public double Amount { get; set; }
+
+        [JsonProperty("note")]
         public string Note { get; set; }
+
+        [JsonProperty("date")]
         public DateTime Date { get; set; }
+
+        [JsonProperty("id")]
         public long Id { get; internal set; }
 
         public string ToCsvFormat()

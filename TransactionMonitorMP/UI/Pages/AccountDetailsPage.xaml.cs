@@ -11,6 +11,7 @@ public partial class AccountDetailsPage : ContentPage
         Account = account;
 		BindingContext = this;
 		InitializeComponent();
+        label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
 	}
 
     private void On_btn_add_transaction_Clicked(object sender, EventArgs e)

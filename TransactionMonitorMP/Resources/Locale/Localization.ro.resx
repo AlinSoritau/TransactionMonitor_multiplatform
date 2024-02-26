@@ -138,6 +138,9 @@
   <data name="btn_useDefaults" xml:space="preserve">
     <value>Folosiți folderul implicit.</value>
   </data>
+  <data name="err_exportError" xml:space="preserve">
+    <value>Eroare la exportarea contului. Mai multe detalii pot fi găsite în loguri.</value>
+  </data>
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Nu a fost selectată locția</value>
   </data>
@@ -217,7 +220,7 @@
     <value>Fișierul selectat:</value>
   </data>
   <data name="txt_selecteFileRowCount" xml:space="preserve">
-    <value>Fișierul selectat are următorul număr de rânduri (posibile tranzacții):</value>
+    <value>Fișierul selectat are următorul număr de rânduri (posibile tranzacții): &lt;rows&gt;</value>
   </data>
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>

@@ -56,7 +56,6 @@ public partial class AddTransactionPage : ContentPage
         this.ShowPopup(pop);
         categoryEntry.Text = await pop._resultTask;
         categoryEntry.BackgroundColor = Colors.Aquamarine;
-        TransactionToAdd.Category = categoryEntry.Text;
     }
 
     // Note selected
@@ -65,7 +64,6 @@ public partial class AddTransactionPage : ContentPage
         var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionDetails"), Account.Notes);
         this.ShowPopup(pop);
         detailsEntry.Text = await pop._resultTask;
-        TransactionToAdd.Note = detailsEntry.Text;
     }
 
     // Confirmation button - validate and add transaction
@@ -88,6 +86,7 @@ public partial class AddTransactionPage : ContentPage
 
             try
             {
+                TransactionToAdd.Category = categoryEntry.Text;
                 TransactionToAdd.Note = detailsEntry.Text;
                 Account.AddTransaction(TransactionToAdd);
                 AccountsContext.UpdateAccount(Account);
@@ -106,7 +105,7 @@ public partial class AddTransactionPage : ContentPage
         var validationResult = true;
 
         // Category validation
-        if (string.IsNullOrEmpty(categoryEntry.Text))
+        if (string.IsNullOrWhiteSpace(categoryEntry.Text))
         {
             categoryEntry.BackgroundColor = Colors.Red;
             validationResult = false;

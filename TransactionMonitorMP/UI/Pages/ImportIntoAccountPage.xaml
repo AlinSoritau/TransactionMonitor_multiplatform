@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.UI.Pages.ImportIntoAccountPage"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
-             Title="{x:Static locale:Localization.btn_exportAccount}">
+             Title="{x:Static locale:Localization.btn_importIntoAccount}">
     <VerticalStackLayout
         Padding="20"
         Spacing="20">
@@ -34,17 +34,12 @@
             HorizontalOptions="Center"/>
         
         <!--File content analysis-->
-        <HorizontalStackLayout
-            Spacing="10"
+        <Label
+            x:Name="label_selectedFileRowCount"
+            Text="{x:Static locale:Localization.txt_selecteFileRowCount}"
             HorizontalOptions="Center"
-            IsVisible="False"
-            x:Name="section_fileContentAnalysis">
-            <Label
-                x:Name="label_selectedFileRowCount"
-                Text="{x:Static locale:Localization.txt_selecteFileRowCount}"/>
-            <Label
-                x:Name="label_selectedFileCount"/>
-        </HorizontalStackLayout>
+            VerticalOptions="CenterAndExpand"
+            IsVisible="False"/>
 
         <!--Confirmation-->
         <Button

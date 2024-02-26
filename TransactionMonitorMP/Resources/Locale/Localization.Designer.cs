@@ -124,6 +124,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error exporting account. See application logs for more details..
+        /// </summary>
+        internal static string err_exportError {
+            get {
+                return ResourceManager.GetString("err_exportError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location is not selected..
         /// </summary>
         internal static string err_locationNotSelected {
@@ -358,7 +367,7 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file you selected has the following number of rows (possbile transactions):.
+        ///   Looks up a localized string similar to The file you selected has the following number of rows (possbile transactions): &lt;rows&gt;.
         /// </summary>
         internal static string txt_selecteFileRowCount {
             get {

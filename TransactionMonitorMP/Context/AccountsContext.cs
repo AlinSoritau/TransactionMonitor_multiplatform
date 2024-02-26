@@ -16,7 +16,7 @@ namespace TransactionMonitorMP.Context
 
         internal static void UpdateAccount(Account updatedAccount)
         {
-            Log.Logger.Information($"Update account starting. Acount name: {updatedAccount.Name}");
+            Log.Logger.Debug($"Update account starting. Acount name: {updatedAccount.Name}");
             updatedAccount.Id ??= GetNextAccountId();
             
             var _account = Accounts.FirstOrDefault(a => a.Id.Equals(updatedAccount.Id));

@@ -138,6 +138,9 @@
   <data name="btn_useDefaults" xml:space="preserve">
     <value>Use Default Folder</value>
   </data>
+  <data name="err_exportError" xml:space="preserve">
+    <value>Error exporting account. See application logs for more details.</value>
+  </data>
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Location is not selected.</value>
   </data>
@@ -217,7 +220,7 @@
     <value>Selected File:</value>
   </data>
   <data name="txt_selecteFileRowCount" xml:space="preserve">
-    <value>The file you selected has the following number of rows (possbile transactions):</value>
+    <value>The file you selected has the following number of rows (possbile transactions): &lt;rows&gt;</value>
   </data>
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Please select the location for the file storage.</value>

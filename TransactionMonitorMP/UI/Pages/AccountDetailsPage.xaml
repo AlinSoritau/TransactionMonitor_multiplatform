@@ -25,6 +25,11 @@
                 FontSize="20"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center" />
+            <!--TODO remove this label when implementing transaction view-->
+            <Label
+                x:Name="label_transactionCount"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"/>
         </VerticalStackLayout>
         <VerticalStackLayout
             VerticalOptions="End"

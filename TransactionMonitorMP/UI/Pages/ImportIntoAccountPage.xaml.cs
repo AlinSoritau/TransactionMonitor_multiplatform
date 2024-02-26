@@ -35,12 +35,13 @@ public partial class ImportIntoAccountPage : ContentPage
             {
                 btn_confirmImport.IsEnabled = true;
                 label_wrnInvalidFile.IsVisible = false;
-                section_fileContentAnalysis.IsVisible = true;
+                label_selectedFileRowCount.IsVisible = true;
             }
             else
             {
                 label_wrnInvalidFile.IsVisible = true;
-                section_fileContentAnalysis.IsVisible = false;
+                label_selectedFileRowCount.IsVisible = false;
+                btn_confirmImport.IsEnabled = false;
             }
         }
         catch (Exception ex)
@@ -75,9 +76,15 @@ public partial class ImportIntoAccountPage : ContentPage
 
 		FileText = File.ReadAllText(FilePath);
 
-		// Count without headers
-		var rows = new Regex(Regex.Escape("\r\n")).Matches(FileText).Count -1;
-        label_selectedFileCount.Text = rows.ToString();
+        // Count without headers
+        var rows = new Regex(Regex.Escape("\r\n")).Matches(FileText).Count - 1;
+
+        if (rows < 0)
+        {
+            return false; 
+        }
+
+        label_selectedFileRowCount.Text = label_selectedFileRowCount.Text.Replace("<rows>", rows.ToString());
 
         return true;
 	}

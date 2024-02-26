@@ -17,9 +17,16 @@
             Text="{x:Static locale:Localization.btn_selectLocation}"
             WidthRequest="200"
             Clicked="On_btn_pickExportFolder_Clicked"/>
-        <Label
-            x:Name="label_targetFolder"
-            Text="{x:Static locale:Localization.txt_currentLocation}"/>
+        <VerticalStackLayout
+            Spacing="5"
+            HorizontalOptions="Center">
+            <Label
+                x:Name="label_targetFolder"
+                Text="{x:Static locale:Localization.txt_currentLocation}"/>
+            <Label
+                x:Name="label_folderPath"
+                />
+        </VerticalStackLayout>
         <Label
             x:Name="label_warning"
             IsVisible="false"
@@ -27,7 +34,8 @@
             TextColor="Red"
             FontSize="15"
             HorizontalTextAlignment="Center"/>
-        <HorizontalStackLayout>
+        <HorizontalStackLayout
+            HorizontalOptions="Center">
             <CheckBox
                 x:Name="checkbox_appendDate"
                 IsChecked="False"
