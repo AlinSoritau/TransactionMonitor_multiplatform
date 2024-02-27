@@ -2,8 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             xmlns:vm="clr-namespace:TransactionMonitorMP.UI.ViewModels.Accounts"
              x:Class="TransactionMonitorMP.UI.Pages.AccountDetailsPage"
              Title="{x:Static locale:Localization.ttl_accountDetails}">
+    <ContentPage.BindingContext>
+        <vm:TransactionsListViewModel/>
+    </ContentPage.BindingContext>
     <Grid
         Padding="10">
         <VerticalStackLayout>
@@ -30,6 +34,26 @@
                 x:Name="label_transactionCount"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center"/>
+            <ListView 
+                      HorizontalOptions="Center"
+                      x:Name="listView_transactions">
+                <!--TODO implement transaction tapped event-->
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <HorizontalStackLayout
+                                Spacing="5"
+                                Padding="10"
+                                HorizontalOptions="Center">
+                                <Label Text="{Binding Category}"/>
+                                <Label Text="{Binding Amount}"/>
+                                <Label Text="{Binding Note}" />
+                                <Label Text="{Binding Date}" />
+                            </HorizontalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
         </VerticalStackLayout>
         <VerticalStackLayout
             VerticalOptions="End"
