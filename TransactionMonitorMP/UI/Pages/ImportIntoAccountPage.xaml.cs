@@ -15,6 +15,7 @@ public partial class ImportIntoAccountPage : ContentPage
     private Account Account { get; set; }
 	private string FilePath {  get; set; }
 	private string FileText { get; set; }
+    private string LineSeparator { get; set; }
 
 	public ImportIntoAccountPage(Account account)
 	{
@@ -53,13 +54,13 @@ public partial class ImportIntoAccountPage : ContentPage
     private async void On_btn_confirmImport_Clicked(object sender, EventArgs e)
     {
         section_progress.IsVisible = true;
-        var transactionsToImport = CsvMapper.ReadValuesFromCsvString(FileText);
+        var transactionsToImport = CsvMapper.ReadValuesFromCsvString(FileText, LineSeparator);
         
         await ImportTransactions(Account, transactionsToImport);
         await ShowFinishToast();
         Thread.Sleep(1000);
 
-        AccountsContext.UpdateAccount(Account);
+        AccountsContext.UpdateAccount(Account, true);
         Navigation.PushAsync(new AccountDetailsPage(Account));
     }
 
@@ -77,11 +78,17 @@ public partial class ImportIntoAccountPage : ContentPage
 		FileText = File.ReadAllText(FilePath);
 
         // Count without headers
+        LineSeparator = "\r\n";
         var rows = new Regex(Regex.Escape("\r\n")).Matches(FileText).Count - 1;
 
-        if (rows < 0)
+        if (rows <= 0)
         {
-            return false; 
+            rows = new Regex(Regex.Escape("\n")).Matches(FileText).Count - 1;
+            if (rows < 0)
+            {
+                return false;
+            }
+            LineSeparator = "\n";
         }
 
         label_selectedFileRowCount.Text = label_selectedFileRowCount.Text.Replace("<rows>", rows.ToString());

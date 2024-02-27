@@ -26,7 +26,7 @@ public partial class ExportAccountPage : ContentPage
 	{
 		var folder = await FolderPicker.PickAsync(default);
 		ExportFolder = folder.Folder.Path.ToString();
-		if (!ValidateExportPath())
+		if (!Directory.Exists(ExportFolder))
 		{
 			label_warning.IsVisible = true;
 			btn_confirmExport.IsEnabled = false;
@@ -57,7 +57,7 @@ public partial class ExportAccountPage : ContentPage
 		{
 			// Create file
 			var exportFilePath = Path.Combine(ExportFolder, fileName);
-			Log.Logger.Information($"Staring account data export for account: {Account.Name} at target folder: {ExportFolder}");
+			Log.Logger.Information($"Staring account data export for account: {Account.Name} at target file: {exportFilePath}");
 			var exportStartedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_exportStarted").Replace("<Account.Name>", Account.Name);
 			await MakeToast(exportStartedStr);
 
@@ -96,9 +96,8 @@ public partial class ExportAccountPage : ContentPage
             csvBuilder.Append(header).Append(",");
         }
         csvBuilder.Remove(csvBuilder.Length - 1, 1);
-        csvBuilder.Append("\r\n");
 
-		File.WriteAllText(exportFilePath, csvBuilder.ToString());
+		File.AppendAllLines(exportFilePath, new string[] { csvBuilder.ToString() });
 
 		// Actual transactions
 		var transactionsCsvFormated = new List<string>();
@@ -117,11 +116,6 @@ public partial class ExportAccountPage : ContentPage
         var toast = Toast.Make(toastMessage, CommunityToolkit.Maui.Core.ToastDuration.Long);
         await toast.Show(cancellationTokenSource.Token);
     }
-
-    private bool ValidateExportPath()
-	{
-		return Directory.Exists(ExportFolder);
-	}
 
     private void On_checkbox_stateChange(object sender, CheckedChangedEventArgs e)
     {

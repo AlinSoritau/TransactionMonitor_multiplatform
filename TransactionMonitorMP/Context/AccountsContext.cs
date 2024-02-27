@@ -14,7 +14,7 @@ namespace TransactionMonitorMP.Context
             Accounts = ReadExistingAccounts();
         }
 
-        internal static void UpdateAccount(Account updatedAccount)
+        internal static void UpdateAccount(Account updatedAccount, bool sortTransactions = false)
         {
             Log.Logger.Debug($"Update account starting. Acount name: {updatedAccount.Name}");
             updatedAccount.Id ??= GetNextAccountId();
@@ -35,6 +35,10 @@ namespace TransactionMonitorMP.Context
             }
             else
             {
+                if (sortTransactions)
+                {
+                    updatedAccount.Transactions = updatedAccount.Transactions.OrderBy(t => t.Date).ToList();
+                }
                 UpdateAccountFile(updatedAccount);
             }
         }
