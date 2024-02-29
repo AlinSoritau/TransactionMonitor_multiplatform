@@ -12,6 +12,7 @@ public partial class AccountDetailsPage : ContentPage
         try
         {
             Account = account;
+            BindingContext = this;
             InitializeComponent();
             var source = SelectLatestTransactions();
             listView_transactions.ItemsSource = source;
