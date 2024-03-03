@@ -111,7 +111,7 @@ namespace TransactionMonitorMP.Context
                     }
                     catch (Exception e)
                     {
-                        Log.Error($"Could not parse file {filePath}.\n{e.ToString}");
+                        Log.Error($"Could not parse file {filePath}.\n{e.Message}", e.StackTrace);
                     }
                 }
             }
