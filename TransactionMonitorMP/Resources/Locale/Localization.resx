@@ -165,6 +165,9 @@
   <data name="ttl_addTransaction" xml:space="preserve">
     <value>Add a transaction</value>
   </data>
+  <data name="ttl_appSettings" xml:space="preserve">
+    <value>Application Settings</value>
+  </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>First Time Setup</value>
   </data>
@@ -185,6 +188,9 @@
   </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>The current location is:</value>
+  </data>
+  <data name="txt_currentLoggingLevel" xml:space="preserve">
+    <value>Current logging Level:</value>
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Expense</value>
@@ -242,5 +248,8 @@
   </data>
   <data name="wrn_missingInformation" xml:space="preserve">
     <value>Some information is missing (marked with red). Please fill in all the required information.</value>
+  </data>
+  <data name="wrn_settingsChanged" xml:space="preserve">
+    <value>Some settings will only take effect after the application is restarted. It is recommended to restart as soon as possible.</value>
   </data>
 </root>

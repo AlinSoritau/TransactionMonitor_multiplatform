@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TransactionMonitorMP.UI.Pages"
+    xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
     Shell.FlyoutBehavior="Flyout"
     Shell.TabBarIsVisible="False">
 
@@ -11,13 +12,17 @@
         Title="Pages"
         FlyoutDisplayOptions='AsMultipleItems'>
         <ShellContent
-            Title="Home"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
-        <ShellContent
-            Title="Accounts"
+            Title="{x:Static locale:Localization.ttl_accList}"
             ContentTemplate="{DataTemplate local:AccountsListPage}"
             Route="AccountsListPage" />
+        <ShellContent
+            Title="{x:Static locale:Localization.ttl_appSettings}"
+            ContentTemplate="{DataTemplate local:AppSettingsPage}"
+            Route="AppSettingsPage" />
+        <ShellContent
+            Title="MainPage"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
     </FlyoutItem>
     
 </Shell>

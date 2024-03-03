@@ -205,6 +205,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Application Settings.
+        /// </summary>
+        internal static string ttl_appSettings {
+            get {
+                return ResourceManager.GetString("ttl_appSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to First Time Setup.
         /// </summary>
         internal static string ttl_firstStart {
@@ -264,6 +273,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_currentLocation {
             get {
                 return ResourceManager.GetString("txt_currentLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current logging Level:.
+        /// </summary>
+        internal static string txt_currentLoggingLevel {
+            get {
+                return ResourceManager.GetString("txt_currentLoggingLevel", resourceCulture);
             }
         }
         
@@ -435,6 +453,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string wrn_missingInformation {
             get {
                 return ResourceManager.GetString("wrn_missingInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some settings will only take effect after the application is restarted. It is recommended to restart as soon as possible..
+        /// </summary>
+        internal static string wrn_settingsChanged {
+            get {
+                return ResourceManager.GetString("wrn_settingsChanged", resourceCulture);
             }
         }
     }

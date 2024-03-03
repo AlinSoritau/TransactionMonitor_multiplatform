@@ -2,6 +2,7 @@
 using Serilog;
 using Serilog.Core;
 using System.Text;
+using TransactionMonitorMP.Enums;
 
 namespace TransactionMonitorMP
 {
@@ -25,11 +26,15 @@ namespace TransactionMonitorMP
         [JsonProperty("logsPath")]
         internal static string LogsPath { get; private set; }
 
+        [JsonProperty("loggingLevel")]
+        internal static LoggingLevel LoggingLevel { get; set; }
+
         private ProgramSettings()
         {
             AppDataFolder = DefaultAppDataFolder;
             AccountStorageLocation = DefaultAccountStorageLocation;
             LogsPath = DefaultLogsPath;
+            LoggingLevel = LoggingLevel.Warning;
         }
 
         internal ProgramSettings(Logger initialLogger, string rootFolder)
@@ -52,6 +57,7 @@ namespace TransactionMonitorMP
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
             LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
+            LoggingLevel = LoggingLevel.Warning;
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
@@ -82,7 +88,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception e)
             {
-                initialLogger.Error($"Failed to create setting.json\n{e}");
+                initialLogger.Error($"Failed to create setting.json\n{e}", e.StackTrace);
             }
 
             initialLogger.Dispose();
@@ -99,7 +105,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception ex)
             {
-                initialLogger.Error($"Could not parse settings.json\n{ex}");
+                initialLogger.Error($"Could not parse settings.json\n{ex}", ex.StackTrace);
                 initialLogger.Dispose();
                 throw;
             }

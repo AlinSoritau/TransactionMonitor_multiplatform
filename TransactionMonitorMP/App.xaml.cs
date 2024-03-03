@@ -40,7 +40,7 @@ public partial class App : Application
     public void SetMainPage()
     {
         // Initializing logger
-        Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Information().CreateLogger();
+        InitializeLogger();
         Log.Information("Starting TransactionMonitorMP application.");
 
         // Create default folder for account storage
@@ -61,5 +61,25 @@ public partial class App : Application
     internal string GetSettingsPath()
     {
         return settingsPath;
+    }
+
+    private static void InitializeLogger()
+    {
+        switch (ProgramSettings.LoggingLevel)
+        {
+            case Enums.LoggingLevel.Debug:
+                Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Debug().CreateLogger();
+                break;
+            case Enums.LoggingLevel.Warning:
+                Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Information().CreateLogger();
+                break;
+            case Enums.LoggingLevel.Error:
+                Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Error().CreateLogger();
+                break;
+            default:
+                Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Warning().CreateLogger();
+                break;
+
+        }
     }
 }
