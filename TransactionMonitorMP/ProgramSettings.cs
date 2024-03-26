@@ -31,9 +31,18 @@ namespace TransactionMonitorMP
 
         private ProgramSettings()
         {
+#if ANDROID
+            var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
+            AppDataFolder = filesDir.AbsolutePath;
+            AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
+            LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
+            
+#else
             AppDataFolder = DefaultAppDataFolder;
             AccountStorageLocation = DefaultAccountStorageLocation;
             LogsPath = DefaultLogsPath;
+            #endif
+
             LoggingLevel = LoggingLevel.Warning;
         }
 
