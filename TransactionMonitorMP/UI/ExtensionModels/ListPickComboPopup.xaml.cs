@@ -9,7 +9,6 @@ public partial class ListPickComboPopup : Popup
     
     private List<string> SearchList;
 
-    // TODO add logic to store transaction categories and notes
     public ListPickComboPopup(string searchPlaceholder, List<string> searchList)
 	{
         SearchList = searchList;

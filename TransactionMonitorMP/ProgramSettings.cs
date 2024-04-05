@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Serilog;
 using Serilog.Core;
+using System.Runtime.CompilerServices;
 using System.Text;
 using TransactionMonitorMP.Enums;
 
@@ -27,20 +28,20 @@ namespace TransactionMonitorMP
         internal static string LogsPath { get; private set; }
 
         [JsonProperty("loggingLevel")]
-        internal static LoggingLevel LoggingLevel { get; set; }
+        internal LoggingLevel LoggingLevel { get; set; }
 
         private ProgramSettings()
         {
-#if ANDROID
-            var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
-            AppDataFolder = filesDir.AbsolutePath;
-            AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
-            LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
+            #if ANDROID
+                var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
+                AppDataFolder = filesDir.AbsolutePath;
+                AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
+                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
             
-#else
-            AppDataFolder = DefaultAppDataFolder;
-            AccountStorageLocation = DefaultAccountStorageLocation;
-            LogsPath = DefaultLogsPath;
+            #else
+                AppDataFolder = DefaultAppDataFolder;
+                AccountStorageLocation = DefaultAccountStorageLocation;
+                LogsPath = DefaultLogsPath;
             #endif
 
             LoggingLevel = LoggingLevel.Warning;
@@ -67,6 +68,11 @@ namespace TransactionMonitorMP
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
             LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
             LoggingLevel = LoggingLevel.Warning;
+        }
+
+        internal static ProgramSettings GetCurrentSettings()
+        {
+            return new ProgramSettings(rootFolder: AppDataFolder);
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)

@@ -1,21 +1,32 @@
+using TransactionMonitorMP.Enums;
+
 namespace TransactionMonitorMP.UI.Pages;
 
 public partial class AppSettingsPage : ContentPage
 {
+    private int? initialIndex;
+
+    private ProgramSettings CurrentSettings;
+
 	public AppSettingsPage()
 	{
 		InitializeComponent();
-        btn_loggingLevel.Text = ProgramSettings.LoggingLevel.ToString();
-    }
-
-    private void btn_loggingLevel_Clicked(object sender, EventArgs e)
-    {
-        
+        picker_logLevel.ItemsSource = Enum.GetValues(typeof (LoggingLevel)).Cast<LoggingLevel>().ToList();
+        CurrentSettings = ProgramSettings.GetCurrentSettings();
+        initialIndex = (int)CurrentSettings.LoggingLevel;
+        picker_logLevel.SelectedIndex = (int)initialIndex;
     }
 
     private void on_logLevelChanged(object sender, EventArgs e)
     {
-        var selectedItem = sender as MenuFlyoutItem;
-        var logLevel = selectedItem.Text;
+        int currentIndex = picker_logLevel.SelectedIndex;
+
+        if (currentIndex != initialIndex)
+        {
+            label_logLevelChangedWarn.IsVisible = true;
+            CurrentSettings.LoggingLevel = (LoggingLevel)currentIndex;
+        }
     }
+
+    // TODO add logic to write edited settings
 }

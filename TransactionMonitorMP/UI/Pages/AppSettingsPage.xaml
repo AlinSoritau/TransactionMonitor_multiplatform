@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.UI.Pages.AppSettingsPage"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             xmlns:logLevels="clr-namespace:TransactionMonitorMP.Enums"
              Title="{x:Static locale:Localization.ttl_appSettings}">
     <VerticalStackLayout>
         <HorizontalStackLayout
@@ -13,37 +14,22 @@
             <Label
                 Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
                 FontSize="20"/>
-            <Button
-                x:Name="btn_loggingLevel"
-                Text="Info"
-                Clicked="btn_loggingLevel_Clicked"
-                HeightRequest="36">
-                <FlyoutBase.ContextFlyout>
-                    <MenuFlyout>
-                        <MenuFlyoutItem
-                            x:Name="menuItem_debug"
-                            Text="Debug"
-                            Clicked="on_logLevelChanged"/>
-                        <MenuFlyoutItem
-                            x:Name="menuItem_info"
-                            Text="Information"
-                            Clicked="on_logLevelChanged"/>
-                        <MenuFlyoutItem
-                            x:Name="menuItem_warn"
-                            Text="Warning"
-                            Clicked="on_logLevelChanged"/>
-                        <MenuFlyoutItem
-                            x:Name="menuItem_error"
-                            Text="Error"
-                            Clicked="on_logLevelChanged"/>
-                    </MenuFlyout>
-                </FlyoutBase.ContextFlyout> 
-            </Button>
+            <Picker
+                SelectedIndexChanged="on_logLevelChanged"
+                x:Name="picker_logLevel">
+            </Picker>
         </HorizontalStackLayout>
+        
+        <!-- TODO add option to change account storage folder -->
+        
         <Label
             x:Name="label_logLevelChangedWarn"
-            Text="wrn_settingsChanged"
+            Text="{x:Static locale:Localization.wrn_settingsChanged}"
+            HorizontalTextAlignment="Center"
             TextColor="PaleVioletRed"
             IsVisible="False"/>
     </VerticalStackLayout>
+
+    <!-- TODO add Confirm button -->
+    <!-- TODO add Cancel button -->
 </ContentPage>

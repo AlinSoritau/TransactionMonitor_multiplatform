@@ -48,7 +48,6 @@ public partial class App : Application
 
             // Create default folder for account storage
             Log.Debug("Creating Account storage location.");
-            // TODO fix permission issue when creating directory on external storage - implement check that platform is Android
             Directory.CreateDirectory(ProgramSettings.AccountStorageLocation);
             Log.Debug("Account storage location created.");
 
@@ -74,7 +73,7 @@ public partial class App : Application
 
     private static void InitializeLogger()
     {
-        switch (ProgramSettings.LoggingLevel)
+        switch (ProgramSettings.GetCurrentSettings().LoggingLevel)
         {
             case Enums.LoggingLevel.Debug:
                 Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Debug().CreateLogger();

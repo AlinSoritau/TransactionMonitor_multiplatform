@@ -35,12 +35,7 @@ public partial class FirstTimeSetupPage : ContentPage
         try
         {
             initialLogger.Debug("btn_pickFolder Clicked. Opening folder browser dialog.");
-            var folder = await FolderPicker.PickAsync(default);
-
-            if (folder == null)
-            {
-                throw new Exception("Folder was null after using FolderPicker.");
-            }
+            var folder = await FolderPicker.PickAsync(default) ?? throw new Exception("Folder was null after using FolderPicker.");
 
             var rootFolder = folder.Folder.Path.ToString();
             initialLogger.Debug("Folder selected. Configuring ProgramSettings.");

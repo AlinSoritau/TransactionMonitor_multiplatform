@@ -25,9 +25,11 @@ namespace TransactionMonitorMP.Models
         [JsonProperty("total")]
         public double Total { get; internal set; }
 
+        // TODO add logic to manage categories
         [JsonProperty("categories")]
         internal List<string> Categories { get; set; } = new List<string>();
 
+        // TODO add logic to manage notes
         [JsonProperty("notes")]
         internal List<string> Notes { get; set; } = new List<string>();
 

@@ -120,6 +120,9 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Adaugă un cont</value>
   </data>
+  <data name="btn_cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirmați</value>
   </data>
