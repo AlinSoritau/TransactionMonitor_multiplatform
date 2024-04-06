@@ -5,31 +5,48 @@
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
              xmlns:logLevels="clr-namespace:TransactionMonitorMP.Enums"
              Title="{x:Static locale:Localization.ttl_appSettings}">
-    <VerticalStackLayout>
-        <HorizontalStackLayout
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Spacing="10"
-            Padding="10">
+    <Grid
+        Padding="10">
+        <VerticalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Spacing="10"
+                Padding="10">
+                <Label
+                    Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
+                    FontSize="20"/>
+                <Picker
+                    SelectedIndexChanged="on_logLevelChanged"
+                    x:Name="picker_logLevel">
+                </Picker>
+            </HorizontalStackLayout>
+        
+        
             <Label
-                Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
-                FontSize="20"/>
-            <Picker
-                SelectedIndexChanged="on_logLevelChanged"
-                x:Name="picker_logLevel">
-            </Picker>
-        </HorizontalStackLayout>
-        
-        <!-- TODO add option to change account storage folder -->
-        
-        <Label
-            x:Name="label_logLevelChangedWarn"
-            Text="{x:Static locale:Localization.wrn_settingsChanged}"
-            HorizontalTextAlignment="Center"
-            TextColor="PaleVioletRed"
-            IsVisible="False"/>
-    </VerticalStackLayout>
+                x:Name="label_logLevelChangedWarn"
+                Text="{x:Static locale:Localization.wrn_settingsChanged}"
+                HorizontalTextAlignment="Center"
+                TextColor="PaleVioletRed"
+                IsVisible="False"/>
 
-    <!-- TODO add Confirm button -->
-    <!-- TODO add Cancel button -->
+            
+        </VerticalStackLayout>
+        <HorizontalStackLayout
+            Spacing="20"
+            HorizontalOptions="Center"
+            VerticalOptions="End">
+            <Button 
+                x:Name="btn_Cancel"
+                Text="{x:Static locale:Localization.btn_cancel}"
+                Clicked="on_btn_Cancel_clicked"
+                BackgroundColor="DeepPink"/>
+
+            <Button 
+                x:Name="btn_Confirm"
+                Text="{x:Static locale:Localization.btn_confirm}"
+                Clicked="on_btn_Confirm_clicked"
+                BackgroundColor="LimeGreen"/>
+        </HorizontalStackLayout>
+    </Grid>
 </ContentPage>

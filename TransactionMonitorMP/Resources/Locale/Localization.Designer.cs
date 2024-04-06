@@ -178,6 +178,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings were changed. It is highly recommended to restart the application..
+        /// </summary>
+        internal static string toast_settingsChanged {
+            get {
+                return ResourceManager.GetString("toast_settingsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Accounts List.
         /// </summary>
         internal static string ttl_accList {

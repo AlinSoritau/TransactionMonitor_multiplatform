@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Serilog;
+using System.Globalization;
 
 namespace TransactionMonitorMP.Models
 {
@@ -22,7 +23,8 @@ namespace TransactionMonitorMP.Models
 
         public string ToCsvFormat()
         {
-            return $"\"{Category}\",{Amount},\"{Note}\",{Date},{Id}";
+            var amountStr = Amount.ToString().Replace(",", ".");
+            return $"\"{Category}\",{amountStr},\"{Note}\",{Date},{Id}";
         }
 
         public Transaction() 
@@ -62,7 +64,7 @@ namespace TransactionMonitorMP.Models
                 case "NOTE":
                     return value;
                 case "AMOUNT":
-                    return double.Parse(value);
+                    return double.Parse(value, new CultureInfo("en-uk"));
                 case "DATE":
                     return DateTime.Parse(value);
                 case "ID":

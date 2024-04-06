@@ -156,6 +156,9 @@
   <data name="toast_importFinished" xml:space="preserve">
     <value>Importing transactions operation is completed.</value>
   </data>
+  <data name="toast_settingsChanged" xml:space="preserve">
+    <value>The settings were changed. It is highly recommended to restart the application.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Accounts List</value>
   </data>

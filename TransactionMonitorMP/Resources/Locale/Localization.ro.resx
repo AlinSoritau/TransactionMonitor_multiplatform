@@ -156,6 +156,9 @@
   <data name="toast_importFinished" xml:space="preserve">
     <value>Operațiunea de import a tranzacțiilor a fost finalizată.</value>
   </data>
+  <data name="toast_settingsChanged" xml:space="preserve">
+    <value>Setările au fost modificate. Este recomandat să reporniți aplicația.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Lista conturilor</value>
   </data>

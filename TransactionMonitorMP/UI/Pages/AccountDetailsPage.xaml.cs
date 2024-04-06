@@ -3,6 +3,14 @@ using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages;
 
+//TODO implement box view, for swiping left and right to change the transactions viewing date
+//TODO remove this label when implementing transaction view
+//TODO implement transaction tapped event
+//TODO refactor: move import and export buttons under an account management view
+//TODO add possibility to adjust account sum
+//TODO add possibility to edit existing transactions
+//TODO add possibility to delete transactions
+
 public partial class AccountDetailsPage : ContentPage
 {
 	public Account Account { get; set; }
@@ -46,7 +54,8 @@ public partial class AccountDetailsPage : ContentPage
             return new List<Transaction>();
         }
 
-        var lastTransaction = Account.Transactions.LastOrDefault();
-        return Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).ToList();
+        var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
+        var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
+        return transactionsForLatestDate;
     }
 }

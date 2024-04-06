@@ -106,7 +106,6 @@ public partial class ExportAccountPage : ContentPage
 			transactionsCsvFormated.Add($"{transaction.ToCsvFormat()}");
         }
 
-		// TODO fix issue on Android where new lines are only \n nor \r\n
 		File.AppendAllLinesAsync(exportFilePath, transactionsCsvFormated);
     }
 

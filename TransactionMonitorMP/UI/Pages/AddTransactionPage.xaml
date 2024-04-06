@@ -7,7 +7,6 @@
              Title="{x:Static locale:Localization.ttl_addTransaction}">
     <Grid Padding="15">
         <!--Top parts layout-->
-        <!--TODO replace this layour with a grid with 2 rows, for alignment purposes-->
         <VerticalStackLayout
             VerticalOptions="Start"
             Padding="15"
@@ -16,9 +15,8 @@
             <!--Date picker-->
             <DatePicker
                 HorizontalOptions="Center"
-                x:Name="datePicker"
-                PropertyChanged="On_dateChanged"
-                />
+                x:Name="datePicker"/>
+            <!--PropertyChanged="On_dateChanged"-->
 
             <!--Transaction category combobox-->
             <HorizontalStackLayout

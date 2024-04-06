@@ -73,7 +73,7 @@ public partial class App : Application
 
     private static void InitializeLogger()
     {
-        switch (ProgramSettings.GetCurrentSettings().LoggingLevel)
+        switch (ProgramSettings.LoggingLevel)
         {
             case Enums.LoggingLevel.Debug:
                 Log.Logger = new LoggerConfiguration().WriteTo.File(ProgramSettings.LogsPath).MinimumLevel.Debug().CreateLogger();

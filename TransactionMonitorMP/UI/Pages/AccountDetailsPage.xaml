@@ -6,41 +6,40 @@
              Title="{x:Static locale:Localization.ttl_accountDetails}">
     <Grid
         Padding="10">
+
         <VerticalStackLayout>
             <Label 
                 Padding="5"
                 Text="{Binding Account.Name}"
                 FontSize="20"
-                VerticalOptions="Center" 
                 HorizontalOptions="Center" />
             <Label 
                 Padding="5"
                 Text="{Binding Account.Description}"
                 FontSize="16"
-                VerticalOptions="Center" 
                 HorizontalOptions="Center" />
             <Label 
                 Padding="5"
                 Text="{Binding Account.Total}"
                 FontSize="20"
-                VerticalOptions="Center" 
                 HorizontalOptions="Center" />
-            <!--TODO remove this label when implementing transaction view-->
             <Label
                 x:Name="label_transactionCount"
-                VerticalOptions="Center" 
                 HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+        <ScrollView
+            HeightRequest="250">
             <ListView 
-                      HorizontalOptions="Center"
-                      x:Name="listView_transactions">
-                <!--TODO implement transaction tapped event-->
+                HorizontalOptions="Center"
+                x:Name="listView_transactions">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
                             <HorizontalStackLayout
-                                Spacing="5"
-                                Padding="10"
-                                HorizontalOptions="Center">
+                            Spacing="5"
+                            Padding="10"
+                            HorizontalOptions="Center">
                                 <Label Text="{Binding Category}"/>
                                 <Label Text="{Binding Amount}"/>
                                 <Label Text="{Binding Note}" />
@@ -50,7 +49,8 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-        </VerticalStackLayout>
+        </ScrollView>
+        
         <VerticalStackLayout
             VerticalOptions="End"
             Padding="10"

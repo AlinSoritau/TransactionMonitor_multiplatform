@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Serilog;
 using Serilog.Core;
-using System.Runtime.CompilerServices;
 using System.Text;
 using TransactionMonitorMP.Enums;
 
@@ -28,7 +27,7 @@ namespace TransactionMonitorMP
         internal static string LogsPath { get; private set; }
 
         [JsonProperty("loggingLevel")]
-        internal LoggingLevel LoggingLevel { get; set; }
+        internal static LoggingLevel LoggingLevel { get; set; }
 
         private ProgramSettings()
         {
@@ -43,8 +42,6 @@ namespace TransactionMonitorMP
                 AccountStorageLocation = DefaultAccountStorageLocation;
                 LogsPath = DefaultLogsPath;
             #endif
-
-            LoggingLevel = LoggingLevel.Warning;
         }
 
         internal ProgramSettings(Logger initialLogger, string rootFolder)
@@ -62,17 +59,17 @@ namespace TransactionMonitorMP
             }
         }
 
-        private ProgramSettings(string rootFolder)
+        private ProgramSettings(string rootFolder, LoggingLevel? loggingLevel = null)
         {
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
             LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
-            LoggingLevel = LoggingLevel.Warning;
+            LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
         }
 
         internal static ProgramSettings GetCurrentSettings()
         {
-            return new ProgramSettings(rootFolder: AppDataFolder);
+            return new ProgramSettings(AppDataFolder, LoggingLevel);
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
