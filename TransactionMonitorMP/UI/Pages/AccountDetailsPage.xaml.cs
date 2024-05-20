@@ -19,18 +19,32 @@ public partial class AccountDetailsPage : ContentPage
 	{
         try
         {
+            Log.Logger.Debug($"Creating AccountDetailsPage for account named: {account.Name}");
             Account = account;
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error($"Error when trying to create AccountDetailsPage for: {account.Name}, {ex}", ex.StackTrace);
+        }
+	}
+
+    protected override void OnAppearing()
+    {
+        try
+        {
+            Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
             BindingContext = this;
             InitializeComponent();
             var source = SelectLatestTransactions();
             listView_transactions.ItemsSource = source;
             label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
+            ShowItems();
         }
         catch (Exception ex)
         {
-            Log.Logger.Error($"Error when trying to display account details for: {Account.Name}, {ex}", ex.StackTrace);
+            Log.Logger.Error($"Error when trying to display account details for: {Account.Name}, {ex.Message}", ex.StackTrace);
         }
-	}
+    }
 
     private void On_btn_add_transaction_Clicked(object sender, EventArgs e)
     {
@@ -57,5 +71,11 @@ public partial class AccountDetailsPage : ContentPage
         var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
         var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
         return transactionsForLatestDate;
+    }
+
+    private void ShowItems()
+    {
+        scrollView_transactions.IsVisible = true;
+        listView_transactions.IsVisible = true;
     }
 }
