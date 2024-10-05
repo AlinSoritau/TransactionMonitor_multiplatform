@@ -13,6 +13,10 @@ public partial class ButtonsPopup : Popup
 
     internal Task<string> ResultTask => _taskCompletionSource.Task;
 
+    /// <summary>
+    /// Creates an instance of the Buttons popup. Returns the id of the slected button text from the Localization.resx
+    /// </summary>
+    /// <param name="buttons">The button text ids as can be found in Localization.resx</param>
     public ButtonsPopup(IEnumerable<string> buttons)
 	{
         var container_buttons = new VerticalStackLayout

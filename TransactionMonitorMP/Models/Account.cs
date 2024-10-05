@@ -30,6 +30,7 @@ namespace TransactionMonitorMP.Models
         internal List<string> Categories { get; set; } = new List<string>();
 
         // TODO add logic to manage notes
+        // TODO tie notes to a specific category, to reduce time it takes to search for a note
         [JsonProperty("notes")]
         internal List<string> Notes { get; set; } = new List<string>();
 

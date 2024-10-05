@@ -5,6 +5,7 @@ using TransactionMonitorMP.UI.ExtensionModels;
 
 namespace TransactionMonitorMP.UI.Pages;
 
+//TODO IMPORTANT extend ContentPage to add logic to remove current page from the navigation stack
 //TODO implement box view, for swiping left and right to change the transactions viewing date
 //TODO remove this label when implementing transaction view
 //TODO implement transaction tapped event
@@ -62,11 +63,14 @@ public partial class AccountDetailsPage : ContentPage
     {
         try
         {
+            // Display the buttons popup
             var pop = new ButtonsPopup([btn_editAccount, btn_exportAccount, btn_importIntoAccount, btn_cancel]);
             this.ShowPopup(pop);
 
+            // Get result for clicked button
             var action = await pop.ResultTask;
 
+            // Handle the action for the clicked button
             switch (action)
             {
                 case btn_editAccount:
