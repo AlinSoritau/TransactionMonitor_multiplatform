@@ -10,9 +10,9 @@ namespace TransactionMonitorMP.UI.Pages;
 //TODO add option to change account storage folder
 public partial class AppSettingsPage : ContentPage
 {
-    private int? initialIndex;
-    private ResourceManager resourceManager;
-    private ProgramSettings CurrentSettings;
+    private readonly int? initialIndex;
+    private readonly ResourceManager resourceManager;
+    private readonly ProgramSettings CurrentSettings;
     
 	public AppSettingsPage()
 	{

@@ -24,7 +24,6 @@ public partial class ListPickComboPopup : Popup
             _taskCompletionSource.SetResult(filter_searchbar.Text);
             Close();
         }
-
     }
 
     private void On_TextChanged(object sender, TextChangedEventArgs e)

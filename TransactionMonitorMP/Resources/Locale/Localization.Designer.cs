@@ -88,6 +88,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit Account.
+        /// </summary>
+        internal static string btn_editAccount {
+            get {
+                return ResourceManager.GetString("btn_editAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export Account.
         /// </summary>
         internal static string btn_exportAccount {

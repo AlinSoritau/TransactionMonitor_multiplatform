@@ -13,7 +13,7 @@ public partial class AddTransactionPage : ContentPage
 	private Account Account { get; set; }
     private Transaction TransactionToAdd { get; set; }
     private bool positiveTransaction = false;
-    private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
+    private readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
     public AddTransactionPage(Account account)     
 	{

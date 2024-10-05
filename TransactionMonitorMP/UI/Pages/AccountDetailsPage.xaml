@@ -51,28 +51,29 @@
             </ListView>
         </ScrollView>
         
-        <VerticalStackLayout
+        <HorizontalStackLayout
             VerticalOptions="End"
+            HorizontalOptions="Center"
             Padding="10"
             Spacing="20">
-            <Button
-                x:Name="btn_import"
-                Text="{x:Static locale:Localization.btn_importIntoAccount}"
-                WidthRequest="200"
-                Clicked="On_btn_import_Clicked" />
-            <Button
-                x:Name="btn_export"
-                Text="{x:Static locale:Localization.btn_exportAccount}"
-                WidthRequest="200"
-                Clicked="On_btn_export_Clicked" />
+            
             <ImageButton
                 x:Name="btn_add_transaction"
                 Clicked="On_btn_add_transaction_Clicked"
                 HorizontalOptions="Center"
                 VerticalOptions="End"
                 HeightRequest="60"
-                WidthRequest="60"
+                WidthRequest="60" 
                 Source="btn_add.png" />
-        </VerticalStackLayout>
+            <ImageButton
+                x:Name="btn_manage_account"
+                Clicked="On_btn_manage_account_clicked"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                HeightRequest="60"
+                WidthRequest="60"
+                Source="btn_three_dots.png" >
+            </ImageButton>
+        </HorizontalStackLayout>
     </Grid>
 </ContentPage>

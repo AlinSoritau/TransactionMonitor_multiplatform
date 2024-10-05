@@ -1,5 +1,7 @@
+using CommunityToolkit.Maui.Views;
 using Serilog;
 using TransactionMonitorMP.Models;
+using TransactionMonitorMP.UI.ExtensionModels;
 
 namespace TransactionMonitorMP.UI.Pages;
 
@@ -13,7 +15,12 @@ namespace TransactionMonitorMP.UI.Pages;
 
 public partial class AccountDetailsPage : ContentPage
 {
-	public Account Account { get; set; }
+    private const string btn_editAccount = "btn_editAccount";
+    private const string btn_importIntoAccount = "btn_importIntoAccount";
+    private const string btn_exportAccount = "btn_exportAccount";
+    private const string btn_cancel = "btn_cancel";
+
+    public Account Account { get; set; }
 
 	public AccountDetailsPage(Account account)
 	{
@@ -35,10 +42,10 @@ public partial class AccountDetailsPage : ContentPage
             Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
             BindingContext = this;
             InitializeComponent();
+            listView_transactions.IsVisible = true;
             var source = SelectLatestTransactions();
             listView_transactions.ItemsSource = source;
             label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
-            ShowItems();
         }
         catch (Exception ex)
         {
@@ -49,6 +56,33 @@ public partial class AccountDetailsPage : ContentPage
     private void On_btn_add_transaction_Clicked(object sender, EventArgs e)
     {
 		Navigation.PushAsync(new AddTransactionPage(Account));
+    }
+
+    private async void On_btn_manage_account_clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            var pop = new ButtonsPopup([btn_editAccount, btn_exportAccount, btn_importIntoAccount, btn_cancel]);
+            this.ShowPopup(pop);
+
+            var action = await pop.ResultTask;
+
+            switch (action)
+            {
+                case btn_editAccount:
+                    throw new NotImplementedException("Edit account action is not supported yet.");
+                case btn_exportAccount:
+                    On_btn_export_Clicked(sender, e);
+                    break;
+                case btn_importIntoAccount:
+                    On_btn_export_Clicked(sender, e);
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error($"Error when trying to display account details for: {Account.Name}, {ex.Message}", ex.StackTrace);
+        }
     }
 
     private void On_btn_export_Clicked(object sender, EventArgs e)
@@ -65,17 +99,11 @@ public partial class AccountDetailsPage : ContentPage
     {
         if (Account.Transactions.Count < 1)
         {
-            return new List<Transaction>();
+            return [];
         }
 
         var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
         var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
         return transactionsForLatestDate;
-    }
-
-    private void ShowItems()
-    {
-        scrollView_transactions.IsVisible = true;
-        listView_transactions.IsVisible = true;
     }
 }
