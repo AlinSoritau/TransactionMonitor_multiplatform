@@ -51,6 +51,12 @@
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="UI\Pages\AddAccountPage.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <MauiXaml Remove="UI\Pages\AddAccountPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
     <None Remove="Resources\Images\btn_add.png" />
     <None Remove="Resources\Raw\Data\Samples\Money-Lover-Report-2023-03-09.xlsx" />
     <None Remove="Resources\Raw\Data\Samples\SimpleExample.xlsx" />
@@ -76,9 +82,6 @@
     <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AddAccountPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </MauiXaml>
     <MauiXaml Update="UI\Pages\AddTransactionPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
@@ -101,9 +104,6 @@
     </Compile>
     <Compile Update="UI\Pages\AccountDetailsPage.xaml.cs">
       <DependentUpon>AccountDetailsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="UI\Pages\AddAccountPage.xaml.cs">
-      <DependentUpon>AddAccountPage.xaml</DependentUpon>
     </Compile>
     <Compile Update="Resources\Locale\Localization.Designer.cs">
       <DesignTime>True</DesignTime>

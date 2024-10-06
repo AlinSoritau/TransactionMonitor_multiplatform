@@ -74,7 +74,8 @@ public partial class AccountDetailsPage : ContentPage
             switch (action)
             {
                 case btn_editAccount:
-                    throw new NotImplementedException("Edit account action is not supported yet.");
+                    On_btn_editAccount_Clicked(sender, e);
+                    break;
                 case btn_exportAccount:
                     On_btn_export_Clicked(sender, e);
                     break;
@@ -97,6 +98,11 @@ public partial class AccountDetailsPage : ContentPage
     private void On_btn_import_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new ImportIntoAccountPage(Account));
+    }
+
+    private void On_btn_editAccount_Clicked(object sender, EventArgs e)
+    {
+        throw new NotImplementedException("Edit account action is not supported yet.");
     }
 
     private List<Transaction> SelectLatestTransactions()

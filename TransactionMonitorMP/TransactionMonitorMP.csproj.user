@@ -34,9 +34,6 @@
     <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AddAccountPage.xaml">
-      <SubType>Designer</SubType>
-    </MauiXaml>
     <MauiXaml Update="UI\Pages\AddTransactionPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
