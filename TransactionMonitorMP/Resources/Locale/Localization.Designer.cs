@@ -88,6 +88,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete Account.
+        /// </summary>
+        internal static string btn_deleteAccount {
+            get {
+                return ResourceManager.GetString("btn_deleteAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Account.
         /// </summary>
         internal static string btn_editAccount {

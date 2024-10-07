@@ -126,6 +126,9 @@
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirm</value>
   </data>
+  <data name="btn_deleteAccount" xml:space="preserve">
+    <value>Delete Account</value>
+  </data>
   <data name="btn_editAccount" xml:space="preserve">
     <value>Edit Account</value>
   </data>

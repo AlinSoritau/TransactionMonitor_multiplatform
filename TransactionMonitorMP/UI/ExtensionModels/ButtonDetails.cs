@@ -1,0 +1,16 @@
+﻿namespace TransactionMonitorMP.UI.ExtensionModels
+{
+    public class ButtonDetails
+    {
+        public string ButtonAction;
+        public Color BackgroundColor;
+        public Color TextColor;
+
+        public ButtonDetails(string buttonAction, Color backgroundColor, Color textColor) 
+        {
+            ButtonAction = buttonAction;
+            BackgroundColor = backgroundColor;
+            TextColor = textColor;
+        }
+    }
+}

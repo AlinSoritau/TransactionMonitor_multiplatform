@@ -9,14 +9,14 @@ public abstract class AbstractAddEditAccountPage : ContentPage
 {
     private readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
-    VerticalStackLayout pageLayout;
-    Label fillDetails;
-    Entry accName;
-    Entry accDescription;
-    Entry accTotal;
-    Button btn_confirm;
-    Button btn_cancel;
-    Label validationLabel;
+    internal VerticalStackLayout pageLayout;
+    internal Label fillDetails;
+    internal Entry accName;
+    internal Entry accDescription;
+    internal Entry accTotal;
+    internal Button btn_confirm;
+    internal Button btn_cancel;
+    internal Label validationLabel;
 
     public AbstractAddEditAccountPage()
     {
@@ -122,7 +122,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         this.Content = layout;
     }
 
-    private void btn_confirm_Clicked(object sender, EventArgs e)
+    internal virtual void btn_confirm_Clicked(object sender, EventArgs e)
     {
         if (ValidateAccountName())
         {
@@ -138,12 +138,12 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         }
     }
 
-    private void btn_cancel_Clicked(object sender, EventArgs e)
+    internal void btn_cancel_Clicked(object sender, EventArgs e)
     {
         Navigation.PopAsync();
     }
 
-    private bool ValidateAccountName()
+    internal bool ValidateAccountName()
     {
         if (string.IsNullOrEmpty(accName.Text))
         {
@@ -155,7 +155,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         return true;
     }
 
-    private double ValidateTotal()
+    internal double ValidateTotal()
     {
         if (string.IsNullOrEmpty(accTotal.Text))
         {
