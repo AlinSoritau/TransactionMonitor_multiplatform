@@ -27,7 +27,8 @@
                     Placeholder="{x:Static locale:Localization.txt_category}"
                     BackgroundColor="Aquamarine"
                     MaximumWidthRequest="250"
-                    MinimumWidthRequest="250">
+                    MinimumWidthRequest="250"
+                    Focused="categoryFocused">
                 </Entry>
                 <Button
                     x:Name="btn_changeCategory"
@@ -66,7 +67,8 @@
                     Placeholder="{x:Static locale:Localization.txt_transactionDetails}"
                     BackgroundColor="Aquamarine"
                     MaximumWidthRequest="250"
-                    MinimumWidthRequest="250">
+                    MinimumWidthRequest="250"
+                    Focused="noteFocused">
                 </Entry>
                 <Button
                     x:Name="btn_changeDetails"

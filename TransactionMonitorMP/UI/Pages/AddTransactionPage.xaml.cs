@@ -122,4 +122,14 @@ public partial class AddTransactionPage : ContentPage
 
         return validationResult;
     }
+
+    private void categoryFocused(object sender, FocusEventArgs e)
+    {
+        On_changeCategoryClicked(sender, e);
+    }
+
+    private void noteFocused(object sender, FocusEventArgs e)
+    {
+        On_changeDetalisClicked(sender, e);
+    }
 }

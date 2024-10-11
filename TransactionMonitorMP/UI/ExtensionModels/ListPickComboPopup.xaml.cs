@@ -4,10 +4,10 @@ namespace TransactionMonitorMP.UI.ExtensionModels;
 
 public partial class ListPickComboPopup : Popup
 {
-    private TaskCompletionSource<string> _taskCompletionSource;
+    private readonly TaskCompletionSource<string> _taskCompletionSource;
     internal Task<string> _resultTask => _taskCompletionSource.Task;
     
-    private List<string> SearchList;
+    private readonly List<string> SearchList;
 
     public ListPickComboPopup(string searchPlaceholder, List<string> searchList)
 	{

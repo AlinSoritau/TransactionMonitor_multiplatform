@@ -7,7 +7,6 @@ using TransactionMonitorMP.Resources.Locale;
 
 namespace TransactionMonitorMP.UI.Pages;
 
-//TODO add option to change account storage folder
 public partial class AppSettingsPage : ContentPage
 {
     private readonly int? initialIndex;

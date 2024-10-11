@@ -37,8 +37,6 @@ public partial class App : Application
         initialLogger.Dispose();
     }
 
-    //TODO fix this piece of shit - no permission to create files/folders
-    //TODO fix navigation when selecting Accounts List from navigation shell
     public async void SetMainPage()
     {
         try

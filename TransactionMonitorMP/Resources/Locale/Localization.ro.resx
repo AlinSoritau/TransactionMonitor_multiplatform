@@ -129,8 +129,17 @@
   <data name="btn_deleteAccount" xml:space="preserve">
     <value>Ștergeți contul</value>
   </data>
+  <data name="btn_deleteTransaction" xml:space="preserve">
+    <value>Ștergeți tranzacția</value>
+  </data>
+  <data name="btn_duplicate" xml:space="preserve">
+    <value>Duplicați</value>
+  </data>
   <data name="btn_editAccount" xml:space="preserve">
     <value>Editați Contul</value>
+  </data>
+  <data name="btn_editTransaction" xml:space="preserve">
+    <value>Editați tranzacția</value>
   </data>
   <data name="btn_exportAccount" xml:space="preserve">
     <value>Exportați Contul</value>
@@ -197,6 +206,9 @@
   </data>
   <data name="txt_category" xml:space="preserve">
     <value>Categoria tranzacției</value>
+  </data>
+  <data name="txt_confirmDeletion" xml:space="preserve">
+    <value>Confirmați ștergerea? Această acțiune este ireversibilă.</value>
   </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>Locația curentă este:</value>

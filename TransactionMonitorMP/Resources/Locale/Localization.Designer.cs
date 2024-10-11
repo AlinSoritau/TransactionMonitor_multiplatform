@@ -97,11 +97,38 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete Transaction.
+        /// </summary>
+        internal static string btn_deleteTransaction {
+            get {
+                return ResourceManager.GetString("btn_deleteTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate.
+        /// </summary>
+        internal static string btn_duplicate {
+            get {
+                return ResourceManager.GetString("btn_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Account.
         /// </summary>
         internal static string btn_editAccount {
             get {
                 return ResourceManager.GetString("btn_editAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Transaction.
+        /// </summary>
+        internal static string btn_editTransaction {
+            get {
+                return ResourceManager.GetString("btn_editTransaction", resourceCulture);
             }
         }
         
@@ -300,6 +327,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_category {
             get {
                 return ResourceManager.GetString("txt_category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm deletion? This acction cannot be undone..
+        /// </summary>
+        internal static string txt_confirmDeletion {
+            get {
+                return ResourceManager.GetString("txt_confirmDeletion", resourceCulture);
             }
         }
         

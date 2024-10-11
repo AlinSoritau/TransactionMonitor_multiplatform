@@ -37,13 +37,19 @@
                     <DataTemplate>
                         <ViewCell>
                             <HorizontalStackLayout
-                            Spacing="5"
-                            Padding="10"
-                            HorizontalOptions="Center">
+                                Spacing="5"
+                                Padding="10"
+                                HorizontalOptions="Center">
                                 <Label Text="{Binding Category}"/>
                                 <Label Text="{Binding Amount}"/>
                                 <Label Text="{Binding Note}" />
                                 <Label Text="{Binding Date}" />
+                                <ImageButton
+                                    AutomationId="{Binding Id}"
+                                    Clicked="On_TransactionOptions_Clicked"
+                                    HeightRequest="20"
+                                    WidthRequest="20"
+                                    Source="btn_three_dots.png" />
                             </HorizontalStackLayout>
                         </ViewCell>
                     </DataTemplate>
@@ -72,8 +78,7 @@
                 VerticalOptions="End"
                 HeightRequest="60"
                 WidthRequest="60"
-                Source="btn_three_dots.png" >
-            </ImageButton>
+                Source="btn_three_dots.png" />
         </HorizontalStackLayout>
     </Grid>
 </ContentPage>

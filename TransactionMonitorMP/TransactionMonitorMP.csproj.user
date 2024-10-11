@@ -22,9 +22,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <MauiXaml Update="UI\ExtensionModels\ButtonsPopup.xaml">
-      <SubType>Designer</SubType>
-    </MauiXaml>
     <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
