@@ -1,22 +1,21 @@
 ﻿using System.Resources;
 using TransactionMonitorMP.Context;
-using TransactionMonitorMP.Models;
 using TransactionMonitorMP.Resources.Locale;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public abstract class AbstractAddEditAccountPage : ContentPage
 {
-    private readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
+    protected readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
-    internal VerticalStackLayout pageLayout;
-    internal Label fillDetails;
-    internal Entry accName;
-    internal Entry accDescription;
-    internal Entry accTotal;
-    internal Button btn_confirm;
-    internal Button btn_cancel;
-    internal Label validationLabel;
+    protected VerticalStackLayout pageLayout;
+    protected Label fillDetails;
+    protected Entry accName;
+    protected Entry accDescription;
+    protected Entry accTotal;
+    protected Button btn_confirm;
+    protected Button btn_cancel;
+    protected Label validationLabel;
 
     public AbstractAddEditAccountPage()
     {
@@ -32,7 +31,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         SetPageContent(pageLayout);
     }
 
-    internal void ConfigureElements()
+    protected void ConfigureElements()
     {
         // Require fields label
         fillDetails = new Label
@@ -79,7 +78,6 @@ public abstract class AbstractAddEditAccountPage : ContentPage
             Scale = 0.5,
             BackgroundColor = Colors.Aquamarine
         };
-        btn_confirm.Clicked += btn_confirm_Clicked;
 
         // Cancel button
         btn_cancel = new Button
@@ -106,7 +104,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         };
     }
 
-    internal void AddElementsToLayout(Layout layout)
+    protected void AddElementsToLayout(Layout layout)
     {
         layout.Children.Add(fillDetails);
         layout.Children.Add(accName);
@@ -117,33 +115,17 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         layout.Children.Add(validationLabel);
     }
 
-    internal void SetPageContent(Layout layout)
+    protected void SetPageContent(Layout layout)
     {
         this.Content = layout;
     }
 
-    internal virtual void btn_confirm_Clicked(object sender, EventArgs e)
-    {
-        if (ValidateAccountName())
-        {
-            var _account = new Account
-            {
-                Name = accName.Text,
-                Total = ValidateTotal(),
-                Description = accDescription.Text,
-            };
-
-            AccountsContext.UpdateAccount(_account);
-            Navigation.PushAsync(new AccountsListPage());
-        }
-    }
-
-    internal void btn_cancel_Clicked(object sender, EventArgs e)
+    protected void btn_cancel_Clicked(object sender, EventArgs e)
     {
         Navigation.PopAsync();
     }
 
-    internal bool ValidateAccountName()
+    protected bool ValidateAccountName()
     {
         if (string.IsNullOrEmpty(accName.Text))
         {
@@ -155,7 +137,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         return true;
     }
 
-    internal double ValidateTotal()
+    protected double ValidateTotal()
     {
         if (string.IsNullOrEmpty(accTotal.Text))
         {

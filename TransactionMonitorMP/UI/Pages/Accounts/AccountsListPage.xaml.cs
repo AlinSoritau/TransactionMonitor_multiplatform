@@ -1,7 +1,7 @@
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class AccountsListPage : ContentPage
 {

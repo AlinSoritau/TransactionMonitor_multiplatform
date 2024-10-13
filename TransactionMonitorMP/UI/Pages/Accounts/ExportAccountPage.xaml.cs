@@ -7,11 +7,11 @@ using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.Resources.Locale;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class ExportAccountPage : ContentPage
 {
-	private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
+	private readonly ResourceManager resourceManager = new ("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 	private Account Account { get; set; }
 	private string ExportFolder = null;
 	bool AppendDate = false;

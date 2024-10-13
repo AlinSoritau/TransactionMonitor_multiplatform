@@ -13,7 +13,7 @@
         FlyoutDisplayOptions='AsMultipleItems'>
         <ShellContent
             Title="{x:Static locale:Localization.ttl_accList}"
-            ContentTemplate="{DataTemplate local:AccountsListPage}"
+            ContentTemplate="{DataTemplate local:Accounts.AccountsListPage}"
             Route="AccountsListPage" />
         <ShellContent
             Title="{x:Static locale:Localization.ttl_appSettings}"

@@ -4,6 +4,7 @@
 //TODO fix this piece of shit - no permission to create files/folders
 //TODO fix navigation when selecting Accounts List from navigation shell
 //TODO add a generic popup for displaying errors - implement at base class level - extend Content Page
+//TODO change ResxLogic class to no longer need "ResourceManager" as a parameter
 
 #endregion
 

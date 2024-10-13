@@ -52,9 +52,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="UI\Pages\AddAccountPage.xaml.cs" />
+    <Compile Remove="UI\Pages\AddTransactionPage.xaml.cs" />
   </ItemGroup>
   <ItemGroup>
     <MauiXaml Remove="UI\Pages\AddAccountPage.xaml" />
+    <MauiXaml Remove="UI\Pages\AddTransactionPage.xaml" />
   </ItemGroup>
   <ItemGroup>
     <None Remove="Resources\Images\btn_add.png" />
@@ -72,26 +74,23 @@
     <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AccountDetailsPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\AccountDetailsPage.xaml">
       <Generator>
       </Generator>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </MauiXaml>
-    <MauiXaml Update="UI\Pages\AddTransactionPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\AccountsListPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
     <MauiXaml Update="UI\Pages\AppSettingsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\ExportAccountPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\ExportAccountPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
     <MauiXaml Update="UI\Pages\FirstTimeSetupPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\ImportIntoAccountPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\ImportIntoAccountPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
   </ItemGroup>
@@ -99,7 +98,7 @@
     <Compile Update="UI\ExtensionModels\ListPickComboPopup.xaml.cs">
       <DependentUpon>ListPickComboPopup.xaml</DependentUpon>
     </Compile>
-    <Compile Update="UI\Pages\AccountDetailsPage.xaml.cs">
+    <Compile Update="UI\Pages\Accounts\AccountDetailsPage.xaml.cs">
       <DependentUpon>AccountDetailsPage.xaml</DependentUpon>
     </Compile>
     <Compile Update="Resources\Locale\Localization.Designer.cs">

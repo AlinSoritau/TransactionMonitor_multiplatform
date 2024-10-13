@@ -1,7 +1,7 @@
 ﻿using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
 
-namespace TransactionMonitorMP.UI.Pages
+namespace TransactionMonitorMP.UI.Pages.Accounts
 {
     public class EditAccountPage : AddAccountPage
     {
@@ -17,8 +17,6 @@ namespace TransactionMonitorMP.UI.Pages
             accDescription.Text = accountToEdit.Description;
             accTotal.Text = accountToEdit.Total.ToString();
 
-            // Change confirm button clicked action
-            btn_confirm.Clicked -= btn_confirm_Clicked;
             btn_confirm.Clicked += btn_confirmEdit_Clicked;
         }
 

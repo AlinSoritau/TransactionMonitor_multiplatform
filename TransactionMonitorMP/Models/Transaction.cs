@@ -33,6 +33,19 @@ namespace TransactionMonitorMP.Models
         }
 
         /// <summary>
+        /// Constructor used to edit transactions. Creates a copy of the transaction being edited.
+        /// </summary>
+        /// <param name="transactionToEdit">The original transaction that needs to be edited.</param>
+        public Transaction(Transaction transactionToEdit)
+        {
+            Category = transactionToEdit.Category;
+            Amount = transactionToEdit.Amount;
+            Note = transactionToEdit.Note;
+            Date = transactionToEdit.Date;
+            Id = transactionToEdit.Id;
+        }
+
+        /// <summary>
         /// Constructor based on Dictionary.
         /// </summary>
         /// <param name="headersAndValues">Key is the header, Value is the value in the value cell, coresponding to the header.</param>

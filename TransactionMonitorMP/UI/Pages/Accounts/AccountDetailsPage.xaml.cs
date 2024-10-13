@@ -2,8 +2,9 @@ using CommunityToolkit.Maui.Views;
 using Serilog;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.UI.ExtensionModels;
+using TransactionMonitorMP.UI.Pages.Transactions;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class AccountDetailsPage : ContentPage
 {
@@ -137,7 +138,7 @@ public partial class AccountDetailsPage : ContentPage
     private void On_btn_editTransaction_Clicked(object sender, EventArgs e, int transactionId)
     {
         var transaction = Account.Transactions.Single(t => t.Id == transactionId);
-        throw new NotImplementedException();
+        Navigation.PushAsync(new EditTransactionPage(Account, transaction));
     }
 
     private void On_btn_duplicateTransaction_Clicked(object sender, EventArgs e, int transactionId)

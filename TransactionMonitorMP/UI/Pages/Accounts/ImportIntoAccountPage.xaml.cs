@@ -7,7 +7,7 @@ using TransactionMonitorMP.Mappers;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.Resources.Locale;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class ImportIntoAccountPage : ContentPage
 {

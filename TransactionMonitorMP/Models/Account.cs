@@ -66,6 +66,38 @@ namespace TransactionMonitorMP.Models
         }
 
         /// <summary>
+        /// Edits a transaction to the account. Aditionally, the Category and Note will be added to the list if they do not exist yet.
+        /// </summary>
+        /// <param name="editedTransaction"></param>
+        public void EditTransaction(Transaction editedTransaction)
+        {
+            if (string.IsNullOrWhiteSpace(editedTransaction.Category))
+            {
+                return;
+            }
+
+            // Add category if not already in list
+            if (!Categories.Any(s => s.Equals(editedTransaction.Category, StringComparison.InvariantCulture)))
+            {
+                Categories.Add(editedTransaction.Category);
+            }
+
+            // Add note if not already in list
+            if (!string.IsNullOrWhiteSpace(editedTransaction.Note) && !Notes.Any(s => s.Equals(editedTransaction.Note, StringComparison.InvariantCulture)))
+            {
+                Notes.Add(editedTransaction.Note);
+            }
+
+            var originalTransaction = Transactions.Single(t => t.Id.Equals(editedTransaction.Id));
+            var index = Transactions.FindIndex(t => t.Id.Equals(editedTransaction.Id));
+
+            Transactions[index] = editedTransaction;
+
+            Total -= originalTransaction.Amount;
+            Total += editedTransaction.Amount;
+        }
+
+        /// <summary>
         /// Converts the current account to a JSON string.
         /// </summary>
         /// <returns></returns>
