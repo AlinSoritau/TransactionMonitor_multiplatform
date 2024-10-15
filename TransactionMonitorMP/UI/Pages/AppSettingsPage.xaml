@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TransactionMonitorMP.UI.Pages.AppSettingsPage"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             xmlns:logLevels="clr-namespace:TransactionMonitorMP.Enums"
+             Title="{x:Static locale:Localization.ttl_appSettings}">
+    <Grid
+        Padding="10">
+        <VerticalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Spacing="10"
+                Padding="10">
+                <Label
+                    Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
+                    FontSize="20"/>
+                <Picker
+                    SelectedIndexChanged="on_logLevelChanged"
+                    x:Name="picker_logLevel">
+                </Picker>
+            </HorizontalStackLayout>
+        
+        
+            <Label
+                x:Name="label_logLevelChangedWarn"
+                Text="{x:Static locale:Localization.wrn_settingsChanged}"
+                HorizontalTextAlignment="Center"
+                TextColor="PaleVioletRed"
+                IsVisible="False"/>
+
+            
+        </VerticalStackLayout>
+        <HorizontalStackLayout
+            Spacing="20"
+            HorizontalOptions="Center"
+            VerticalOptions="End">
+            <Button 
+                x:Name="btn_Cancel"
+                Text="{x:Static locale:Localization.btn_cancel}"
+                Clicked="on_btn_Cancel_clicked"
+                BackgroundColor="DeepPink"/>
+
+            <Button 
+                x:Name="btn_Confirm"
+                Text="{x:Static locale:Localization.btn_confirm}"
+                Clicked="on_btn_Confirm_clicked"
+                BackgroundColor="LimeGreen"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

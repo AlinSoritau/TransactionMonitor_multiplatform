@@ -1,17 +1,14 @@
 using CommunityToolkit.Maui.Alerts;
 using Serilog;
-using System.Resources;
 using System.Text.RegularExpressions;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Mappers;
 using TransactionMonitorMP.Models;
-using TransactionMonitorMP.Resources.Locale;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class ImportIntoAccountPage : ContentPage
 {
-    private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
     private Account Account { get; set; }
 	private string FilePath {  get; set; }
 	private string FileText { get; set; }
@@ -110,7 +107,7 @@ public partial class ImportIntoAccountPage : ContentPage
     private async Task ShowFinishToast()
     {
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        var importFinishedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_importFinished");
+        var importFinishedStr = ResxLogic.GetStringFromResxFile("toast_importFinished");
         var toast = Toast.Make(importFinishedStr, CommunityToolkit.Maui.Core.ToastDuration.Long);
         await toast.Show(cancellationTokenSource.Token);
     }

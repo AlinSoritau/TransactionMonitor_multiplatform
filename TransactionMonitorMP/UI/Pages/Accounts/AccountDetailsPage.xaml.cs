@@ -1,0 +1,226 @@
+using CommunityToolkit.Maui.Views;
+using Serilog;
+using TransactionMonitorMP.Context;
+using TransactionMonitorMP.Models;
+using TransactionMonitorMP.UI.ExtensionModels;
+using TransactionMonitorMP.UI.Pages.Transactions;
+
+namespace TransactionMonitorMP.UI.Pages.Accounts;
+
+public partial class AccountDetailsPage : ContentPage
+{
+    // Account buttons
+    private const string btn_editAccount = "btn_editAccount";
+    private const string btn_importIntoAccount = "btn_importIntoAccount";
+    private const string btn_exportAccount = "btn_exportAccount";
+    private const string btn_cancel = "btn_cancel";
+    private const string btn_deleteAccount = "btn_deleteAccount";
+
+    // Transaction buttons
+    private const string btn_deleteTransaction = "btn_deleteTransaction";
+    private const string btn_editTransaction = "btn_editTransaction";
+    private const string btn_duplicate = "btn_duplicate";
+
+    public Account Account { get; set; }
+
+	public AccountDetailsPage(Account account)
+	{
+        try
+        {
+            Log.Logger.Debug($"Creating AccountDetailsPage for account named: {account.Name}");
+            Account = account;
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error($"Error when trying to create AccountDetailsPage for: {account.Name}, {ex}", ex.StackTrace);
+        }
+	}
+
+    protected override void OnAppearing()
+    {
+        try
+        {
+            Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
+            BindingContext = this;
+            InitializeComponent();
+            listView_transactions.IsVisible = true;
+            var source = SelectLatestTransactions();
+            listView_transactions.ItemsSource = source;
+            label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error($"Error when trying to display account details for: {Account.Name}, {ex.Message}", ex.StackTrace);
+        }
+    }
+
+    private void On_btn_add_transaction_Clicked(object sender, EventArgs e)
+    {
+		Navigation.PushAsync(new AddTransactionPage(Account));
+    }
+
+    private async void On_btn_manage_account_clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            // Display the manage account buttons popup
+            var pop = new ButtonsPopup(CreateManageAccountPopupButtonsList(), alignToBottom: true);
+            this.ShowPopup(pop);
+
+            // Get result for clicked button
+            var action = await pop.ResultTask;
+
+            // Handle the action for the clicked button
+            switch (action)
+            {
+                case btn_editAccount:
+                    On_btn_editAccount_Clicked(sender, e);
+                    break;
+                case btn_exportAccount:
+                    On_btn_export_Clicked(sender, e);
+                    break;
+                case btn_importIntoAccount:
+                    On_btn_export_Clicked(sender, e);
+                    break;
+                case btn_deleteAccount:
+                    throw new NotImplementedException();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error(ex.Message, ex.StackTrace);
+        }
+    }
+
+    private static List<ButtonDetails> CreateManageAccountPopupButtonsList()
+    {
+        var buttonsList = new List<ButtonDetails>();
+        {
+            buttonsList.Add(new(btn_editAccount, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_exportAccount, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_importIntoAccount, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_deleteAccount, Colors.PaleVioletRed, Colors.DarkBlue));
+            buttonsList.Add(new(btn_cancel, Colors.Gray, Colors.DarkBlue));
+        };
+
+        return buttonsList; 
+    }
+
+    private static List<ButtonDetails> CreateEditTransactionButtonsPopupList()
+    {
+        var buttonsList = new List<ButtonDetails>();
+        {
+            buttonsList.Add(new(btn_editTransaction, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_duplicate, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_deleteTransaction, Colors.PaleVioletRed, Colors.DarkBlue));
+            buttonsList.Add(new(btn_cancel, Colors.Gray, Colors.DarkBlue));
+        };
+
+        return buttonsList;
+    }
+
+    private void On_btn_export_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new ExportAccountPage(Account));
+    }
+
+    private void On_btn_import_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new ImportIntoAccountPage(Account));
+    }
+
+    private void On_btn_editAccount_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new EditAccountPage(Account));
+    }
+
+    private void On_btn_editTransaction_Clicked(object sender, EventArgs e, int transactionId)
+    {
+        var transaction = Account.Transactions.Single(t => t.Id == transactionId);
+        Navigation.PushAsync(new EditTransactionPage(Account, transaction));
+    }
+
+    private void On_btn_duplicateTransaction_Clicked(object sender, EventArgs e, int transactionId)
+    {
+        var transaction = Account.Transactions.Single(t => t.Id == transactionId);
+        var newTransaction = new Transaction(transaction);
+
+        Account.AddTransaction(newTransaction);
+        AccountsContext.UpdateAccount(Account);
+        Navigation.PushAsync(new AccountDetailsPage(Account));
+    }
+
+    private async void On_btn_deleteTransaction_Clicked(object sender, EventArgs e, int transactionId)
+    {
+        try
+        {
+            var transaction = Account.Transactions.Single(t => t.Id == transactionId);
+
+            // Display the delete transaction warning popup
+            var pop = new WarningPopup(
+                title: ResxLogic.GetStringFromResxFile("ttl_deleteTransaction"),
+                warningText: ResxLogic.GetStringFromResxFile("wrn_delete"));
+            this.ShowPopup(pop);
+
+            // Get result for clicked button
+            var deletionConfirmed = await pop.ResultTask;
+
+            if (deletionConfirmed)
+            {
+                Account.DeleteTransaction(transaction);
+                AccountsContext.UpdateAccount(Account);
+                await Navigation.PushAsync(new AccountDetailsPage(Account));
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error(ex.Message, ex.StackTrace);
+        }
+    }
+
+    private async void On_TransactionOptions_Clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            var automationId = sender.GetType().GetProperty("AutomationId");
+            var transactionId = int.Parse(automationId.GetValue(sender).ToString());
+
+            // Display the manage account buttons popup
+            var pop = new ButtonsPopup(CreateEditTransactionButtonsPopupList());
+            this.ShowPopup(pop);
+
+            // Get result for clicked button
+            var action = await pop.ResultTask;
+
+            // Handle the action for the clicked button
+            switch (action)
+            {
+                case btn_editTransaction:
+                    On_btn_editTransaction_Clicked(sender, e, transactionId);
+                    break;
+                case btn_duplicate:
+                    On_btn_duplicateTransaction_Clicked(sender, e, transactionId);
+                    break;
+                case btn_deleteTransaction:
+                    On_btn_deleteTransaction_Clicked(sender, e, transactionId);
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error(ex.Message, ex.StackTrace);
+        }
+    }
+
+    private List<Transaction> SelectLatestTransactions()
+    {
+        if (Account.Transactions.Count < 1)
+        {
+            return [];
+        }
+
+        var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
+        var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
+        return transactionsForLatestDate;
+    }
+}

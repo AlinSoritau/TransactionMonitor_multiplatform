@@ -1,17 +1,14 @@
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Storage;
 using Serilog;
-using System.Resources;
 using System.Text;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
-using TransactionMonitorMP.Resources.Locale;
 
-namespace TransactionMonitorMP.UI.Pages;
+namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public partial class ExportAccountPage : ContentPage
 {
-	private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 	private Account Account { get; set; }
 	private string ExportFolder = null;
 	bool AppendDate = false;
@@ -58,7 +55,7 @@ public partial class ExportAccountPage : ContentPage
 			// Create file
 			var exportFilePath = Path.Combine(ExportFolder, fileName);
 			Log.Logger.Information($"Staring account data export for account: {Account.Name} at target file: {exportFilePath}");
-			var exportStartedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_exportStarted").Replace("<Account.Name>", Account.Name);
+			var exportStartedStr = ResxLogic.GetStringFromResxFile("toast_exportStarted").Replace("<Account.Name>", Account.Name);
 			await MakeToast(exportStartedStr);
 
 			// Start export
@@ -68,14 +65,14 @@ public partial class ExportAccountPage : ContentPage
 			// Notifiy export finished
 			exportTaskAwaiter.GetResult();
 			Log.Logger.Information($"Export for account: {Account.Name} finished.");
-			var exportFinishedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_exportFinished").Replace("<Account.Name>", Account.Name);
+			var exportFinishedStr = ResxLogic.GetStringFromResxFile("toast_exportFinished").Replace("<Account.Name>", Account.Name);
 			MakeToast(exportFinishedStr);
 
 		}
 		catch (Exception ex)
 		{
 			Log.Logger.Error($"Error exporting account: {Account.Name}: {ex.Message}", ex.StackTrace);
-			var exportErrorToast = ResxLogic.GetStringFromResxFile(resourceManager, "err_exportError");
+			var exportErrorToast = ResxLogic.GetStringFromResxFile("err_exportError");
 			MakeToast(exportErrorToast);
 		}
 	}
@@ -106,7 +103,6 @@ public partial class ExportAccountPage : ContentPage
 			transactionsCsvFormated.Add($"{transaction.ToCsvFormat()}");
         }
 
-		// TODO fix issue on Android where new lines are only \n nor \r\n
 		File.AppendAllLinesAsync(exportFilePath, transactionsCsvFormated);
     }
 

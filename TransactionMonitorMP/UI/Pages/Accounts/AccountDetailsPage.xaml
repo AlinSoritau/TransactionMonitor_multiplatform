@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
+             x:Class="TransactionMonitorMP.UI.Pages.Accounts.AccountDetailsPage"
+             Title="{x:Static locale:Localization.ttl_accountDetails}">
+    <Grid
+        Padding="10">
+
+        <VerticalStackLayout>
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Name}"
+                FontSize="20"
+                HorizontalOptions="Center" />
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Description}"
+                FontSize="16"
+                HorizontalOptions="Center" />
+            <Label 
+                Padding="5"
+                Text="{Binding Account.Total}"
+                FontSize="20"
+                HorizontalOptions="Center" />
+            <Label
+                x:Name="label_transactionCount"
+                HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+        <ScrollView
+            HeightRequest="250">
+            <ListView 
+                HorizontalOptions="Center"
+                x:Name="listView_transactions" >
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell
+                            Tapped="On_TransactionOptions_Clicked"
+                            AutomationId="{Binding Id}">
+                            <HorizontalStackLayout
+                                Spacing="5"
+                                Padding="10"
+                                HorizontalOptions="Center" >
+                                <Label Text="{Binding Category}" />
+                                <Label Text="{Binding Amount}" />
+                                <Label Text="{Binding Note}" />
+                                <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" />
+                                <!--<ImageButton
+                                    x:Name = "btn_transactionOptins"
+                                    AutomationId="{Binding Id}"
+                                    Clicked="On_TransactionOptions_Clicked"
+                                    HeightRequest="20"
+                                    WidthRequest="20"
+                                    Source="btn_three_dots.png"
+                                    IsVisible="False"/>-->
+                            </HorizontalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ScrollView>
+        
+        <HorizontalStackLayout
+            VerticalOptions="End"
+            HorizontalOptions="Center"
+            Padding="10"
+            Spacing="20">
+            
+            <ImageButton
+                x:Name="btn_add_transaction"
+                Clicked="On_btn_add_transaction_Clicked"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                HeightRequest="60"
+                WidthRequest="60" 
+                Source="btn_add.png" />
+            <ImageButton
+                x:Name="btn_manage_account"
+                Clicked="On_btn_manage_account_clicked"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                HeightRequest="60"
+                WidthRequest="60"
+                Source="btn_three_dots.png" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

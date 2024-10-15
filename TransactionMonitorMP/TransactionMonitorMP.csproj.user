@@ -2,16 +2,22 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <IsFirstTimeProjectOpen>False</IsFirstTimeProjectOpen>
-    <ActiveDebugFramework>net8.0-windows10.0.19041.0</ActiveDebugFramework>
-    <ActiveDebugProfile>Windows Machine</ActiveDebugProfile>
+    <ActiveDebugFramework>net8.0-android</ActiveDebugFramework>
+    <ActiveDebugProfile>Generic 10.0 x86 (Android 10.0 - API 29)</ActiveDebugProfile>
     <SelectedPlatformGroup>Emulator</SelectedPlatformGroup>
-    <DefaultDevice>genric_6_0</DefaultDevice>
+    <DefaultDevice>generic_10_0_x86</DefaultDevice>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-android|AnyCPU'">
     <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-android|AnyCPU'">
+    <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+  </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Update="Resources\Locale\Localization.en.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Locale\Localization.ro.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
@@ -19,25 +25,22 @@
     <MauiXaml Update="UI\ExtensionModels\ListPickComboPopup.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AccountDetailsPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\AccountDetailsPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AccountsListPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\AccountsListPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AddAccountPage.xaml">
+    <MauiXaml Update="UI\Pages\AppSettingsPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\AddTransactionPage.xaml">
-      <SubType>Designer</SubType>
-    </MauiXaml>
-    <MauiXaml Update="UI\Pages\ExportAccountPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\ExportAccountPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
     <MauiXaml Update="UI\Pages\FirstTimeSetupPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\ImportIntoAccountPage.xaml">
+    <MauiXaml Update="UI\Pages\Accounts\ImportIntoAccountPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
   </ItemGroup>

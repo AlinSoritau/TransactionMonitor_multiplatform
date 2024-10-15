@@ -13,22 +13,23 @@ public partial class AddTransactionPage : ContentPage
 	private Account Account { get; set; }
     private Transaction TransactionToAdd { get; set; }
     private bool positiveTransaction = false;
-    private readonly ResourceManager resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
+    private readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
-    public AddTransactionPage(Account account)
+    public AddTransactionPage(Account account)     
 	{
-        Log.Logger.Debug($"Initializing AddTransactionPage for account named: {account.Name}");
-        Account = account;
-        InitializeComponent();
-        transactionTypePicker.ItemsSource = ResxLogic.GetStringsFromResxFile(resourceManager, "txt_expense", "txt_income");
-        transactionTypePicker.SelectedItem = transactionTypePicker.Items.First();
-        TransactionToAdd = new Transaction { Amount = 0 };
-    }
-
-    // Date changed
-    private void On_dateChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        TransactionToAdd.Date = datePicker.Date;
+        try
+        {
+            Log.Logger.Debug($"Initializing AddTransactionPage for account named: {account.Name}");
+            Account = account;
+            InitializeComponent();
+            transactionTypePicker.ItemsSource = ResxLogic.GetStringsFromResxFile(resourceManager, "txt_expense", "txt_income");
+            transactionTypePicker.SelectedItem = transactionTypePicker.Items.First();
+            TransactionToAdd = new Transaction { Amount = 0 };
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error($"Error initializing AddTransactionPage: {ex.Message}", ex.StackTrace);
+        }
     }
 
     // Transaction type changed
@@ -88,6 +89,7 @@ public partial class AddTransactionPage : ContentPage
             {
                 TransactionToAdd.Category = categoryEntry.Text;
                 TransactionToAdd.Note = detailsEntry.Text;
+                TransactionToAdd.Date = datePicker.Date;
                 Account.AddTransaction(TransactionToAdd);
                 AccountsContext.UpdateAccount(Account);
                 Navigation.PushAsync(new AccountDetailsPage(Account));
@@ -119,5 +121,15 @@ public partial class AddTransactionPage : ContentPage
         }
 
         return validationResult;
+    }
+
+    private void categoryFocused(object sender, FocusEventArgs e)
+    {
+        On_changeCategoryClicked(sender, e);
+    }
+
+    private void noteFocused(object sender, FocusEventArgs e)
+    {
+        On_changeDetalisClicked(sender, e);
     }
 }

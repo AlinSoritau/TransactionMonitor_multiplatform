@@ -120,8 +120,26 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Add a new account</value>
   </data>
+  <data name="btn_cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirm</value>
+  </data>
+  <data name="btn_deleteAccount" xml:space="preserve">
+    <value>Delete Account</value>
+  </data>
+  <data name="btn_deleteTransaction" xml:space="preserve">
+    <value>Delete Transaction</value>
+  </data>
+  <data name="btn_duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="btn_editAccount" xml:space="preserve">
+    <value>Edit Account</value>
+  </data>
+  <data name="btn_editTransaction" xml:space="preserve">
+    <value>Edit Transaction</value>
   </data>
   <data name="btn_exportAccount" xml:space="preserve">
     <value>Export Account</value>
@@ -153,6 +171,9 @@
   <data name="toast_importFinished" xml:space="preserve">
     <value>Importing transactions operation is completed.</value>
   </data>
+  <data name="toast_settingsChanged" xml:space="preserve">
+    <value>The settings were changed. It is highly recommended to restart the application.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Accounts List</value>
   </data>
@@ -164,6 +185,18 @@
   </data>
   <data name="ttl_addTransaction" xml:space="preserve">
     <value>Add a transaction</value>
+  </data>
+  <data name="ttl_appSettings" xml:space="preserve">
+    <value>Application Settings</value>
+  </data>
+  <data name="ttl_deleteTransaction" xml:space="preserve">
+    <value>Delete Transaction</value>
+  </data>
+  <data name="ttl_editAcc" xml:space="preserve">
+    <value>Edit Account</value>
+  </data>
+  <data name="ttl_editTransaction" xml:space="preserve">
+    <value>Edit Transaction</value>
   </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>First Time Setup</value>
@@ -183,8 +216,14 @@
   <data name="txt_category" xml:space="preserve">
     <value>Transaction category</value>
   </data>
+  <data name="txt_confirmDeletion" xml:space="preserve">
+    <value>Confirm deletion? This acction cannot be undone.</value>
+  </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>The current location is:</value>
+  </data>
+  <data name="txt_currentLoggingLevel" xml:space="preserve">
+    <value>Current logging Level:</value>
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Expense</value>
@@ -237,10 +276,16 @@
   <data name="txt_welcome" xml:space="preserve">
     <value>Welcome to Transaction Monitor!</value>
   </data>
+  <data name="wrn_delete" xml:space="preserve">
+    <value>Confirm deletion? This action cannot be reversed.</value>
+  </data>
   <data name="wrn_fileIssue" xml:space="preserve">
     <value>The selected file is not valid. Please select another file.</value>
   </data>
   <data name="wrn_missingInformation" xml:space="preserve">
     <value>Some information is missing (marked with red). Please fill in all the required information.</value>
+  </data>
+  <data name="wrn_settingsChanged" xml:space="preserve">
+    <value>Some settings will only take effect after the application is restarted. It is recommended to restart as soon as possible.</value>
   </data>
 </root>

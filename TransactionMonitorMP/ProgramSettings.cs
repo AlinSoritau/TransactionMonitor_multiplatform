@@ -2,6 +2,7 @@
 using Serilog;
 using Serilog.Core;
 using System.Text;
+using TransactionMonitorMP.Enums;
 
 namespace TransactionMonitorMP
 {
@@ -25,11 +26,22 @@ namespace TransactionMonitorMP
         [JsonProperty("logsPath")]
         internal static string LogsPath { get; private set; }
 
+        [JsonProperty("loggingLevel")]
+        internal static LoggingLevel LoggingLevel { get; set; }
+
         private ProgramSettings()
         {
-            AppDataFolder = DefaultAppDataFolder;
-            AccountStorageLocation = DefaultAccountStorageLocation;
-            LogsPath = DefaultLogsPath;
+            #if ANDROID
+                var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
+                AppDataFolder = filesDir.AbsolutePath;
+                AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
+                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
+            
+            #else
+                AppDataFolder = DefaultAppDataFolder;
+                AccountStorageLocation = DefaultAccountStorageLocation;
+                LogsPath = DefaultLogsPath;
+            #endif
         }
 
         internal ProgramSettings(Logger initialLogger, string rootFolder)
@@ -47,11 +59,17 @@ namespace TransactionMonitorMP
             }
         }
 
-        private ProgramSettings(string rootFolder)
+        private ProgramSettings(string rootFolder, LoggingLevel? loggingLevel = null)
         {
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
             LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
+            LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
+        }
+
+        internal static ProgramSettings GetCurrentSettings()
+        {
+            return new ProgramSettings(AppDataFolder, LoggingLevel);
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
@@ -82,7 +100,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception e)
             {
-                initialLogger.Error($"Failed to create setting.json\n{e}");
+                initialLogger.Error($"Failed to create setting.json\n{e}", e.StackTrace);
             }
 
             initialLogger.Dispose();
@@ -99,7 +117,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception ex)
             {
-                initialLogger.Error($"Could not parse settings.json\n{ex}");
+                initialLogger.Error($"Could not parse settings.json\n{ex}", ex.StackTrace);
                 initialLogger.Dispose();
                 throw;
             }

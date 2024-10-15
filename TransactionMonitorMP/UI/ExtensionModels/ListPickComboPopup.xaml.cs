@@ -4,12 +4,11 @@ namespace TransactionMonitorMP.UI.ExtensionModels;
 
 public partial class ListPickComboPopup : Popup
 {
-    private TaskCompletionSource<string> _taskCompletionSource;
+    private readonly TaskCompletionSource<string> _taskCompletionSource;
     internal Task<string> _resultTask => _taskCompletionSource.Task;
     
-    private List<string> SearchList;
+    private readonly List<string> SearchList;
 
-    // TODO add logic to store transaction categories and notes
     public ListPickComboPopup(string searchPlaceholder, List<string> searchList)
 	{
         SearchList = searchList;
@@ -25,7 +24,6 @@ public partial class ListPickComboPopup : Popup
             _taskCompletionSource.SetResult(filter_searchbar.Text);
             Close();
         }
-
     }
 
     private void On_TextChanged(object sender, TextChangedEventArgs e)

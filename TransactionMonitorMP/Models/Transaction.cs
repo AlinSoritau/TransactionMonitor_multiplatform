@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Serilog;
+using System.Globalization;
 
 namespace TransactionMonitorMP.Models
 {
@@ -22,12 +23,26 @@ namespace TransactionMonitorMP.Models
 
         public string ToCsvFormat()
         {
-            return $"\"{Category}\",{Amount},\"{Note}\",{Date},{Id}";
+            var amountStr = Amount.ToString().Replace(",", ".");
+            return $"\"{Category}\",{amountStr},\"{Note}\",{Date},{Id}";
         }
 
         public Transaction() 
         {
 
+        }
+
+        /// <summary>
+        /// Constructor used to edit transactions. Creates a copy of the transaction being edited.
+        /// </summary>
+        /// <param name="transactionToEdit">The original transaction that needs to be edited.</param>
+        public Transaction(Transaction transactionToEdit)
+        {
+            Category = transactionToEdit.Category;
+            Amount = transactionToEdit.Amount;
+            Note = transactionToEdit.Note;
+            Date = transactionToEdit.Date;
+            Id = transactionToEdit.Id;
         }
 
         /// <summary>
@@ -62,7 +77,7 @@ namespace TransactionMonitorMP.Models
                 case "NOTE":
                     return value;
                 case "AMOUNT":
-                    return double.Parse(value);
+                    return double.Parse(value, new CultureInfo("en-uk"));
                 case "DATE":
                     return DateTime.Parse(value);
                 case "ID":

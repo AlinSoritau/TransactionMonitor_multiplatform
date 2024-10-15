@@ -70,11 +70,65 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        internal static string btn_cancel {
+            get {
+                return ResourceManager.GetString("btn_cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirm.
         /// </summary>
         internal static string btn_confirm {
             get {
                 return ResourceManager.GetString("btn_confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Account.
+        /// </summary>
+        internal static string btn_deleteAccount {
+            get {
+                return ResourceManager.GetString("btn_deleteAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Transaction.
+        /// </summary>
+        internal static string btn_deleteTransaction {
+            get {
+                return ResourceManager.GetString("btn_deleteTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate.
+        /// </summary>
+        internal static string btn_duplicate {
+            get {
+                return ResourceManager.GetString("btn_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Account.
+        /// </summary>
+        internal static string btn_editAccount {
+            get {
+                return ResourceManager.GetString("btn_editAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Transaction.
+        /// </summary>
+        internal static string btn_editTransaction {
+            get {
+                return ResourceManager.GetString("btn_editTransaction", resourceCulture);
             }
         }
         
@@ -169,6 +223,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings were changed. It is highly recommended to restart the application..
+        /// </summary>
+        internal static string toast_settingsChanged {
+            get {
+                return ResourceManager.GetString("toast_settingsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Accounts List.
         /// </summary>
         internal static string ttl_accList {
@@ -201,6 +264,42 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string ttl_addTransaction {
             get {
                 return ResourceManager.GetString("ttl_addTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Application Settings.
+        /// </summary>
+        internal static string ttl_appSettings {
+            get {
+                return ResourceManager.GetString("ttl_appSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Transaction.
+        /// </summary>
+        internal static string ttl_deleteTransaction {
+            get {
+                return ResourceManager.GetString("ttl_deleteTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Account.
+        /// </summary>
+        internal static string ttl_editAcc {
+            get {
+                return ResourceManager.GetString("ttl_editAcc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Transaction.
+        /// </summary>
+        internal static string ttl_editTransaction {
+            get {
+                return ResourceManager.GetString("ttl_editTransaction", resourceCulture);
             }
         }
         
@@ -259,11 +358,29 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Confirm deletion? This acction cannot be undone..
+        /// </summary>
+        internal static string txt_confirmDeletion {
+            get {
+                return ResourceManager.GetString("txt_confirmDeletion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The current location is:.
         /// </summary>
         internal static string txt_currentLocation {
             get {
                 return ResourceManager.GetString("txt_currentLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current logging Level:.
+        /// </summary>
+        internal static string txt_currentLoggingLevel {
+            get {
+                return ResourceManager.GetString("txt_currentLoggingLevel", resourceCulture);
             }
         }
         
@@ -421,6 +538,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Confirm deletion? This action cannot be reversed..
+        /// </summary>
+        internal static string wrn_delete {
+            get {
+                return ResourceManager.GetString("wrn_delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The selected file is not valid. Please select another file..
         /// </summary>
         internal static string wrn_fileIssue {
@@ -435,6 +561,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string wrn_missingInformation {
             get {
                 return ResourceManager.GetString("wrn_missingInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some settings will only take effect after the application is restarted. It is recommended to restart as soon as possible..
+        /// </summary>
+        internal static string wrn_settingsChanged {
+            get {
+                return ResourceManager.GetString("wrn_settingsChanged", resourceCulture);
             }
         }
     }

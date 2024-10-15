@@ -14,7 +14,7 @@ namespace TransactionMonitorMP.Context
             Accounts = ReadExistingAccounts();
         }
 
-        internal static void UpdateAccount(Account updatedAccount, bool sortTransactions = false)
+        internal static void UpdateAccount(Account updatedAccount, bool sortTransactions = false, bool changeFilename = false)
         {
             Log.Logger.Debug($"Update account starting. Acount name: {updatedAccount.Name}");
             updatedAccount.Id ??= GetNextAccountId();
@@ -39,13 +39,13 @@ namespace TransactionMonitorMP.Context
                 {
                     updatedAccount.Transactions = updatedAccount.Transactions.OrderBy(t => t.Date).ToList();
                 }
-                UpdateAccountFile(updatedAccount);
+                UpdateAccountFile(updatedAccount, changeFilename);
             }
         }
 
         private static void CreateAccountFile(Account account)
         {
-            account.Path = Path.Combine(ProgramSettings.AccountStorageLocation, $"{account.Name}.json");
+            account.Path = GenerateAccountPath(account.Name);
 
             try
             {
@@ -66,12 +66,28 @@ namespace TransactionMonitorMP.Context
             }
         }
 
-        private static void UpdateAccountFile(Account account)
+        private static void UpdateAccountFile(Account account, bool changeFilename = false)
         {
-            Log.Logger.Debug($"Updating account file JSON. Acount name: {account.Name}");
+            try
+            {
+                Log.Logger.Debug($"Updating account file JSON. Acount name: {account.Name}");
 
-            // Overwrite account details to file
-            File.WriteAllText(account.Path, account.ToJsonString());
+                // Overwrite account details to file
+                File.WriteAllText(account.Path, account.ToJsonString());
+
+                if (changeFilename)
+                {
+                    var originalPath = account.Path;
+                    account.Path = GenerateAccountPath(account.Name);
+                    File.Copy(originalPath, account.Path);
+                    File.Delete(originalPath);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Logger.Error($"Failed to update account file: {ex.Message}", ex.StackTrace);
+                throw;
+            }
         }
 
         private static int GetNextAccountId()
@@ -111,12 +127,22 @@ namespace TransactionMonitorMP.Context
                     }
                     catch (Exception e)
                     {
-                        Log.Error($"Could not parse file {filePath}.\n{e.ToString}");
+                        Log.Error($"Could not parse file {filePath}.\n{e.Message}", e.StackTrace);
                     }
                 }
             }
 
             return accounts;
+        }
+
+        /// <summary>
+        /// Combines the selected account storage location and the account name.
+        /// </summary>
+        /// <param name="accountName">The name of the account.</param>
+        /// <returns></returns>
+        private static string GenerateAccountPath(string accountName)
+        {
+            return Path.Combine(ProgramSettings.AccountStorageLocation, $"{accountName}.json");
         }
     }
 }

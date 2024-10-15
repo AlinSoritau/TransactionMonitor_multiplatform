@@ -120,8 +120,26 @@
   <data name="btn_addAccount" xml:space="preserve">
     <value>Adaugă un cont</value>
   </data>
+  <data name="btn_cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
   <data name="btn_confirm" xml:space="preserve">
     <value>Confirmați</value>
+  </data>
+  <data name="btn_deleteAccount" xml:space="preserve">
+    <value>Ștergeți contul</value>
+  </data>
+  <data name="btn_deleteTransaction" xml:space="preserve">
+    <value>Ștergeți tranzacția</value>
+  </data>
+  <data name="btn_duplicate" xml:space="preserve">
+    <value>Duplicați</value>
+  </data>
+  <data name="btn_editAccount" xml:space="preserve">
+    <value>Editați Contul</value>
+  </data>
+  <data name="btn_editTransaction" xml:space="preserve">
+    <value>Editați tranzacția</value>
   </data>
   <data name="btn_exportAccount" xml:space="preserve">
     <value>Exportați Contul</value>
@@ -153,6 +171,9 @@
   <data name="toast_importFinished" xml:space="preserve">
     <value>Operațiunea de import a tranzacțiilor a fost finalizată.</value>
   </data>
+  <data name="toast_settingsChanged" xml:space="preserve">
+    <value>Setările au fost modificate. Este recomandat să reporniți aplicația.</value>
+  </data>
   <data name="ttl_accList" xml:space="preserve">
     <value>Lista conturilor</value>
   </data>
@@ -164,6 +185,18 @@
   </data>
   <data name="ttl_addTransaction" xml:space="preserve">
     <value>Adăugați o tranzacție</value>
+  </data>
+  <data name="ttl_appSettings" xml:space="preserve">
+    <value>Setările Aplicației</value>
+  </data>
+  <data name="ttl_deleteTransaction" xml:space="preserve">
+    <value>Ștergeți tranzacția</value>
+  </data>
+  <data name="ttl_editAcc" xml:space="preserve">
+    <value>Editați Contul</value>
+  </data>
+  <data name="ttl_editTransaction" xml:space="preserve">
+    <value>Editați tranzacția</value>
   </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>Prima inițializare</value>
@@ -183,8 +216,14 @@
   <data name="txt_category" xml:space="preserve">
     <value>Categoria tranzacției</value>
   </data>
+  <data name="txt_confirmDeletion" xml:space="preserve">
+    <value>Confirmați ștergerea? Această acțiune este ireversibilă.</value>
+  </data>
   <data name="txt_currentLocation" xml:space="preserve">
     <value>Locația curentă este:</value>
+  </data>
+  <data name="txt_currentLoggingLevel" xml:space="preserve">
+    <value>Nivelul curent de logare:</value>
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Cheltuială</value>
@@ -237,10 +276,16 @@
   <data name="txt_welcome" xml:space="preserve">
     <value>Transaction Monitor! Bine v-am găsit!</value>
   </data>
+  <data name="wrn_delete" xml:space="preserve">
+    <value>Confirmați ștergerea? Această acțiune este ireversibilă.</value>
+  </data>
   <data name="wrn_fileIssue" xml:space="preserve">
     <value>Fișierul selectat nu este valid. Vă rugăm selectați alt fișier.</value>
   </data>
   <data name="wrn_missingInformation" xml:space="preserve">
     <value>Lipsesc informații (marcate cu roșu). Completați toate detaliile necesare.</value>
+  </data>
+  <data name="wrn_settingsChanged" xml:space="preserve">
+    <value>Unele setări vor intra în vigoare numai după repornirea aplicației. Se recomandă repornirea cât mai curând posibil.</value>
   </data>
 </root>
