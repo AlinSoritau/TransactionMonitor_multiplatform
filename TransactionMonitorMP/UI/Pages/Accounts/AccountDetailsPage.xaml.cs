@@ -1,5 +1,6 @@
 using CommunityToolkit.Maui.Views;
 using Serilog;
+using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.UI.ExtensionModels;
 using TransactionMonitorMP.UI.Pages.Transactions;
@@ -42,11 +43,9 @@ public partial class AccountDetailsPage : ContentPage
             Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
             BindingContext = this;
             InitializeComponent();
-            listView_transactions.BeginRefresh();
             listView_transactions.IsVisible = true;
             var source = SelectLatestTransactions();
             listView_transactions.ItemsSource = source;
-            listView_transactions.EndRefresh();
             label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
         }
         catch (Exception ex)
@@ -144,13 +143,39 @@ public partial class AccountDetailsPage : ContentPage
     private void On_btn_duplicateTransaction_Clicked(object sender, EventArgs e, int transactionId)
     {
         var transaction = Account.Transactions.Single(t => t.Id == transactionId);
-        throw new NotImplementedException();
+        var newTransaction = new Transaction(transaction);
+
+        Account.AddTransaction(newTransaction);
+        AccountsContext.UpdateAccount(Account);
+        Navigation.PushAsync(new AccountDetailsPage(Account));
     }
 
-    private void On_btn_deleteTransaction_Clicked(object sender, EventArgs e, int transactionId)
+    private async void On_btn_deleteTransaction_Clicked(object sender, EventArgs e, int transactionId)
     {
-        var transaction = Account.Transactions.Single(t => t.Id == transactionId);
-        throw new NotImplementedException();
+        try
+        {
+            var transaction = Account.Transactions.Single(t => t.Id == transactionId);
+
+            // Display the delete transaction warning popup
+            var pop = new WarningPopup(
+                title: ResxLogic.GetStringFromResxFile("ttl_deleteTransaction"),
+                warningText: ResxLogic.GetStringFromResxFile("wrn_delete"));
+            this.ShowPopup(pop);
+
+            // Get result for clicked button
+            var deletionConfirmed = await pop.ResultTask;
+
+            if (deletionConfirmed)
+            {
+                Account.DeleteTransaction(transaction);
+                AccountsContext.UpdateAccount(Account);
+                await Navigation.PushAsync(new AccountDetailsPage(Account));
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Logger.Error(ex.Message, ex.StackTrace);
+        }
     }
 
     private async void On_TransactionOptions_Clicked(object sender, EventArgs e)

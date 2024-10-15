@@ -277,6 +277,33 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete Transaction.
+        /// </summary>
+        internal static string ttl_deleteTransaction {
+            get {
+                return ResourceManager.GetString("ttl_deleteTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Account.
+        /// </summary>
+        internal static string ttl_editAcc {
+            get {
+                return ResourceManager.GetString("ttl_editAcc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Transaction.
+        /// </summary>
+        internal static string ttl_editTransaction {
+            get {
+                return ResourceManager.GetString("ttl_editTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to First Time Setup.
         /// </summary>
         internal static string ttl_firstStart {
@@ -507,6 +534,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_welcome {
             get {
                 return ResourceManager.GetString("txt_welcome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm deletion? This action cannot be reversed..
+        /// </summary>
+        internal static string wrn_delete {
+            get {
+                return ResourceManager.GetString("wrn_delete", resourceCulture);
             }
         }
         

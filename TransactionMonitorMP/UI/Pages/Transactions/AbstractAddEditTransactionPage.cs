@@ -1,9 +1,7 @@
 ﻿using CommunityToolkit.Maui.Views;
 using Serilog;
-using System.Resources;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
-using TransactionMonitorMP.Resources.Locale;
 using TransactionMonitorMP.UI.ExtensionModels;
 using TransactionMonitorMP.UI.Pages.Accounts;
 
@@ -26,7 +24,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         protected Account Account { get; set; }
         protected Transaction Transaction { get; set; }
         protected bool positiveTransaction = false;
-        protected readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
 
         public AbstractAddEditTransactionPage(Account account)
         {
@@ -35,7 +32,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 Log.Logger.Debug($"Initializing AddTransactionPage for account named: {account.Name}");
                 Account = account;
                 ConfigureElements();
-                transactionTypePicker.ItemsSource = ResxLogic.GetStringsFromResxFile(resourceManager, "txt_expense", "txt_income");
+                transactionTypePicker.ItemsSource = ResxLogic.GetStringsFromResxFile("txt_expense", "txt_income");
                 transactionTypePicker.SelectedItem = transactionTypePicker.Items.First();
                 Transaction = new Transaction { Amount = 0 };
             }
@@ -81,7 +78,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 categoryEntry = new Entry
                 {
-                    Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_category"),
+                    Placeholder = ResxLogic.GetStringFromResxFile("txt_category"),
                     BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
@@ -90,7 +87,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 btn_changeCategory = new Button
                 {
-                    Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_select")
+                    Text = ResxLogic.GetStringFromResxFile("btn_select")
                 };
                 btn_changeCategory.Clicked += On_changeCategoryClicked;
 
@@ -103,14 +100,14 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 MaximumWidthRequest = 150,
                 HorizontalTextAlignment = TextAlignment.Center,
-                Title = ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionType")
+                Title = ResxLogic.GetStringFromResxFile("txt_transactionType")
             };
             transactionTypePicker.SelectedIndexChanged += On_transactionTypeSelected;
 
             // Transaction amount Picker
             transactionAmount = new Entry
             {
-                Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_amount"),
+                Placeholder = ResxLogic.GetStringFromResxFile("txt_amount"),
                 VerticalOptions = LayoutOptions.Center,
                 HorizontalOptions = LayoutOptions.Center,
                 Keyboard = Keyboard.Numeric,
@@ -128,7 +125,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 noteEntry = new Entry
                 {
-                    Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionDetails"),
+                    Placeholder = ResxLogic.GetStringFromResxFile("txt_transactionDetails"),
                     BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
@@ -137,7 +134,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 btn_changeNote = new Button
                 {
-                    Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_select"),
+                    Text = ResxLogic.GetStringFromResxFile("btn_select"),
                 };
                 btn_changeNote.Clicked += On_changeNoteClicked;
 
@@ -168,7 +165,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 IsVisible = false,
                 TextColor = Colors.Red,
-                Text = ResxLogic.GetStringFromResxFile(resourceManager, "wrn_missingInformation")
+                Text = ResxLogic.GetStringFromResxFile("wrn_missingInformation")
             };
 
             btn_confirm = new Button
@@ -177,7 +174,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 WidthRequest = 160,
                 BackgroundColor = Colors.Aquamarine,
                 TextColor = Colors.DarkBlue,
-                Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_confirm")
+                Text = ResxLogic.GetStringFromResxFile("btn_confirm")
             };
 
             btn_cancel = new Button
@@ -186,7 +183,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 WidthRequest = 160,
                 BackgroundColor = Colors.Gray,
                 TextColor = Colors.DarkBlue,
-                Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_cancel")
+                Text = ResxLogic.GetStringFromResxFile("btn_cancel")
             };
             btn_cancel.Clicked += On_btn_cancelClicked;
 
@@ -201,7 +198,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         // Transaction type changed
         protected void On_transactionTypeSelected(object sender, EventArgs e)
         {
-            positiveTransaction = transactionTypePicker.SelectedItem.Equals(ResxLogic.GetStringFromResxFile(resourceManager, "txt_income"));
+            positiveTransaction = transactionTypePicker.SelectedItem.Equals(ResxLogic.GetStringFromResxFile("txt_income"));
         }
 
         // Amount entered
@@ -219,7 +216,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         // Category selected
         protected async void On_changeCategoryClicked(object sender, EventArgs e)
         {
-            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_category"), Account.Categories);
+            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile("txt_category"), Account.Categories);
             this.ShowPopup(pop);
             categoryEntry.Text = await pop._resultTask;
             categoryEntry.BackgroundColor = Colors.Aquamarine;
@@ -228,7 +225,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         // Note selected
         protected async void On_changeNoteClicked(object sender, EventArgs e)
         {
-            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile(resourceManager, "txt_transactionDetails"), Account.Notes);
+            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile("txt_transactionDetails"), Account.Notes);
             this.ShowPopup(pop);
             noteEntry.Text = await pop._resultTask;
         }

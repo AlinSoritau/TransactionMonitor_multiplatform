@@ -7,6 +7,7 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
     {
         public AddAccountPage() 
         {
+            Title = ResxLogic.GetStringFromResxFile("ttl_addAcc");
             btn_confirm.Clicked += btn_confirm_Clicked;
         }
 

@@ -189,6 +189,15 @@
   <data name="ttl_appSettings" xml:space="preserve">
     <value>Application Settings</value>
   </data>
+  <data name="ttl_deleteTransaction" xml:space="preserve">
+    <value>Delete Transaction</value>
+  </data>
+  <data name="ttl_editAcc" xml:space="preserve">
+    <value>Edit Account</value>
+  </data>
+  <data name="ttl_editTransaction" xml:space="preserve">
+    <value>Edit Transaction</value>
+  </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>First Time Setup</value>
   </data>
@@ -266,6 +275,9 @@
   </data>
   <data name="txt_welcome" xml:space="preserve">
     <value>Welcome to Transaction Monitor!</value>
+  </data>
+  <data name="wrn_delete" xml:space="preserve">
+    <value>Confirm deletion? This action cannot be reversed.</value>
   </data>
   <data name="wrn_fileIssue" xml:space="preserve">
     <value>The selected file is not valid. Please select another file.</value>

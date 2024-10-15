@@ -9,6 +9,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
     { 
         public EditTransactionPage(Account account, Transaction transactionToEdit) : base(account)
         {
+            Title = ResxLogic.GetStringFromResxFile("ttl_editTransaction");
             Transaction = new Transaction(transactionToEdit);
 
             datePicker.Date = Transaction.Date;

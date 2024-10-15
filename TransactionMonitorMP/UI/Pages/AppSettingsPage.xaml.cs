@@ -1,22 +1,18 @@
 using CommunityToolkit.Maui.Alerts;
 using Serilog;
-using System.Resources;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Enums;
-using TransactionMonitorMP.Resources.Locale;
 
 namespace TransactionMonitorMP.UI.Pages;
 
 public partial class AppSettingsPage : ContentPage
 {
     private readonly int? initialIndex;
-    private readonly ResourceManager resourceManager;
     private readonly ProgramSettings CurrentSettings;
     
 	public AppSettingsPage()
 	{
 		InitializeComponent();
-        resourceManager = new ResourceManager("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
         picker_logLevel.ItemsSource = Enum.GetValues(typeof (LoggingLevel)).Cast<LoggingLevel>().ToList();
         CurrentSettings = ProgramSettings.GetCurrentSettings();
         initialIndex = (int)ProgramSettings.LoggingLevel;
@@ -44,7 +40,7 @@ public partial class AppSettingsPage : ContentPage
         await WriteNewSettingsAsync();
 
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        var importFinishedStr = ResxLogic.GetStringFromResxFile(resourceManager, "toast_settingsChanged");
+        var importFinishedStr = ResxLogic.GetStringFromResxFile("toast_settingsChanged");
         var toast = Toast.Make(importFinishedStr, CommunityToolkit.Maui.Core.ToastDuration.Long);
         await toast.Show(cancellationTokenSource.Token);
 

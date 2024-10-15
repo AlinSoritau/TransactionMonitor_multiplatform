@@ -1,14 +1,11 @@
 ﻿using CommunityToolkit.Maui.Views;
-using System.Resources;
 using TransactionMonitorMP.Context;
-using TransactionMonitorMP.Resources.Locale;
 
 namespace TransactionMonitorMP.UI.ExtensionModels;
 
 public partial class ButtonsPopup : Popup
 {
     private readonly TaskCompletionSource<string> _taskCompletionSource;
-    private readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
     private readonly Dictionary<string, string> buttonsTextAndAction = [];
 
     internal Task<string> ResultTask => _taskCompletionSource.Task;
@@ -33,7 +30,7 @@ public partial class ButtonsPopup : Popup
 
         foreach (var buttonDetails in buttons)
         {
-            var buttonText = ResxLogic.GetStringFromResxFile(resourceManager, buttonDetails.ButtonAction);
+            var buttonText = ResxLogic.GetStringFromResxFile(buttonDetails.ButtonAction);
             var button = new Button
             {
                 Text = buttonText,
@@ -42,7 +39,6 @@ public partial class ButtonsPopup : Popup
                 BackgroundColor = buttonDetails.BackgroundColor,
                 TextColor = buttonDetails.TextColor
             };
-
             button.Clicked += OnButtonClicked;
 
             container_buttons.Children.Add(button);

@@ -20,7 +20,8 @@ public static class MauiProgram
 
 		builder.Services.AddTransientPopup<ListPickComboPopup, PopupViewModel>();
 		builder.Services.AddTransientPopup<ButtonsPopup, ButtonsPopupViewModel>();
+        builder.Services.AddTransientPopup<WarningPopup, WarningPopupViewModel>();
 
-		return builder.Build();
+        return builder.Build();
 	}
 }

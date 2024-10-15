@@ -189,6 +189,15 @@
   <data name="ttl_appSettings" xml:space="preserve">
     <value>Setările Aplicației</value>
   </data>
+  <data name="ttl_deleteTransaction" xml:space="preserve">
+    <value>Ștergeți tranzacția</value>
+  </data>
+  <data name="ttl_editAcc" xml:space="preserve">
+    <value>Editați Contul</value>
+  </data>
+  <data name="ttl_editTransaction" xml:space="preserve">
+    <value>Editați tranzacția</value>
+  </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>Prima inițializare</value>
   </data>
@@ -266,6 +275,9 @@
   </data>
   <data name="txt_welcome" xml:space="preserve">
     <value>Transaction Monitor! Bine v-am găsit!</value>
+  </data>
+  <data name="wrn_delete" xml:space="preserve">
+    <value>Confirmați ștergerea? Această acțiune este ireversibilă.</value>
   </data>
   <data name="wrn_fileIssue" xml:space="preserve">
     <value>Fișierul selectat nu este valid. Vă rugăm selectați alt fișier.</value>

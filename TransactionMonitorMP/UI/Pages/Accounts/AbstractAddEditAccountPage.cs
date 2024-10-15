@@ -1,13 +1,9 @@
-﻿using System.Resources;
-using TransactionMonitorMP.Context;
-using TransactionMonitorMP.Resources.Locale;
+﻿using TransactionMonitorMP.Context;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
 public abstract class AbstractAddEditAccountPage : ContentPage
 {
-    protected readonly ResourceManager resourceManager = new("TransactionMonitorMP.Resources.Locale.Localization", typeof(Localization).Assembly);
-
     protected VerticalStackLayout pageLayout;
     protected Label fillDetails;
     protected Entry accName;
@@ -38,7 +34,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
-            Text = ResxLogic.GetStringFromResxFile(resourceManager, "txt_plsFillDetails")
+            Text = ResxLogic.GetStringFromResxFile( "txt_plsFillDetails")
         };
 
         // Name field
@@ -46,7 +42,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
-            Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_addAccountName")
+            Placeholder = ResxLogic.GetStringFromResxFile("txt_addAccountName")
         };
 
         // Description field
@@ -54,7 +50,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
-            Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_addAccountDescription")
+            Placeholder = ResxLogic.GetStringFromResxFile("txt_addAccountDescription")
         };
 
         // Initial ammount field
@@ -62,14 +58,14 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
-            Placeholder = ResxLogic.GetStringFromResxFile(resourceManager, "txt_initialTotal"),
+            Placeholder = ResxLogic.GetStringFromResxFile("txt_initialTotal"),
             Keyboard = Keyboard.Numeric
         };
 
         // Confirm button
         btn_confirm = new Button
         {
-            Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_confirm"),
+            Text = ResxLogic.GetStringFromResxFile("btn_confirm"),
             TextTransform = TextTransform.None,
             TextColor = Colors.DarkBlue,
             FontSize = 32,
@@ -82,7 +78,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         // Cancel button
         btn_cancel = new Button
         {
-            Text = ResxLogic.GetStringFromResxFile(resourceManager, "btn_cancel"),
+            Text = ResxLogic.GetStringFromResxFile("btn_cancel"),
             TextTransform = TextTransform.None,
             TextColor = Colors.DarkBlue,
             FontSize = 32,
@@ -98,7 +94,7 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
-            Text = ResxLogic.GetStringFromResxFile(resourceManager, "wrn_missingInformation"),
+            Text = ResxLogic.GetStringFromResxFile("wrn_missingInformation"),
             TextColor = Colors.Red,
             IsVisible = false
         };

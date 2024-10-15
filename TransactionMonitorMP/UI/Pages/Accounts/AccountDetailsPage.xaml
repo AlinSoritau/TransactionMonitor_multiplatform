@@ -32,24 +32,28 @@
             HeightRequest="250">
             <ListView 
                 HorizontalOptions="Center"
-                x:Name="listView_transactions">
+                x:Name="listView_transactions" >
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <ViewCell>
+                        <ViewCell
+                            Tapped="On_TransactionOptions_Clicked"
+                            AutomationId="{Binding Id}">
                             <HorizontalStackLayout
                                 Spacing="5"
                                 Padding="10"
-                                HorizontalOptions="Center">
-                                <Label Text="{Binding Category}"/>
-                                <Label Text="{Binding Amount}"/>
+                                HorizontalOptions="Center" >
+                                <Label Text="{Binding Category}" />
+                                <Label Text="{Binding Amount}" />
                                 <Label Text="{Binding Note}" />
-                                <Label Text="{Binding Date}" />
-                                <ImageButton
+                                <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" />
+                                <!--<ImageButton
+                                    x:Name = "btn_transactionOptins"
                                     AutomationId="{Binding Id}"
                                     Clicked="On_TransactionOptions_Clicked"
                                     HeightRequest="20"
                                     WidthRequest="20"
-                                    Source="btn_three_dots.png" />
+                                    Source="btn_three_dots.png"
+                                    IsVisible="False"/>-->
                             </HorizontalStackLayout>
                         </ViewCell>
                     </DataTemplate>

@@ -68,7 +68,7 @@ namespace TransactionMonitorMP.Models
         /// <summary>
         /// Edits a transaction to the account. Aditionally, the Category and Note will be added to the list if they do not exist yet.
         /// </summary>
-        /// <param name="editedTransaction"></param>
+        /// <param name="editedTransaction">The modified transaction.</param>
         public void EditTransaction(Transaction editedTransaction)
         {
             if (string.IsNullOrWhiteSpace(editedTransaction.Category))
@@ -95,6 +95,17 @@ namespace TransactionMonitorMP.Models
 
             Total -= originalTransaction.Amount;
             Total += editedTransaction.Amount;
+        }
+
+
+        /// <summary>
+        /// Deletes a transaction.
+        /// </summary>
+        /// <param name="transactionToDelete">The transaction to be deleted.</param>
+        public void DeleteTransaction(Transaction transactionToDelete)
+        {
+            Transactions.Remove(transactionToDelete);
+            Total -= transactionToDelete.Amount;
         }
 
         /// <summary>

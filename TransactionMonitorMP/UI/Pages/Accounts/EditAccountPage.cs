@@ -10,6 +10,7 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
 
         public EditAccountPage(Account accountToEdit) 
         {
+            Title = ResxLogic.GetStringFromResxFile("ttl_addAcc");
             this.Account = accountToEdit;
             InitialName = Account.Name;
             
