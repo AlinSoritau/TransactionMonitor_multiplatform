@@ -3,7 +3,7 @@ using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts
 {
-    public class EditAccountPage : AddAccountPage
+    public class EditAccountPage : AbstractAddEditAccountPage
     {
         readonly Account Account;
         readonly string InitialName;
