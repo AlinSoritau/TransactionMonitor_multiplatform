@@ -18,7 +18,6 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-		builder.Services.AddTransientPopup<ListPickComboPopup, PopupViewModel>();
 		builder.Services.AddTransientPopup<ButtonsPopup, ButtonsPopupViewModel>();
         builder.Services.AddTransientPopup<WarningPopup, WarningPopupViewModel>();
 

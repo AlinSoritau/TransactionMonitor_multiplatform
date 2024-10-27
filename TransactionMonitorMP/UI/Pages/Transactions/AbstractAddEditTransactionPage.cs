@@ -1,8 +1,6 @@
-﻿using CommunityToolkit.Maui.Views;
-using Serilog;
+﻿using Serilog;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Models;
-using TransactionMonitorMP.UI.ExtensionModels;
 using TransactionMonitorMP.UI.Pages.Accounts;
 
 namespace TransactionMonitorMP.UI.Pages.Transactions
@@ -12,11 +10,11 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         // UI elements
         protected DatePicker datePicker;
         protected Entry categoryEntry;
-        protected Button btn_changeCategory;
+        protected ListView categoryResultsListView;
         protected Picker transactionTypePicker;
         protected Entry transactionAmount;
         protected Entry noteEntry;
-        protected Button btn_changeNote;
+        protected ListView noteResultsListView;
         protected Label label_infoRequired;
         protected Button btn_confirm;
         protected Button btn_cancel;
@@ -24,6 +22,8 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
         protected Account Account { get; set; }
         protected Transaction Transaction { get; set; }
         protected bool positiveTransaction = false;
+
+        protected List<string> SearchList = new List<string>();
 
         public AbstractAddEditTransactionPage(Account account)
         {
@@ -40,7 +40,8 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 Log.Logger.Error($"Error initializing AddTransactionPage: {ex.Message}", ex.StackTrace);
             }
-        }
+
+    }
 
         #region UI elements initialization
         protected void ConfigureElements()
@@ -69,7 +70,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             };
 
             // Transaction category Combo
-            var categoryCombo = new HorizontalStackLayout
+            var categoryCombo = new VerticalStackLayout
             {
                 HorizontalOptions = LayoutOptions.Center,
                 Spacing = 10
@@ -84,15 +85,17 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                     MinimumWidthRequest = 250
                 };
                 categoryEntry.Focused += CategoryFocused;
+                categoryEntry.Unfocused += CategoryUnfocused;
+                categoryEntry.TextChanged += CatergoryTextChanged;
 
-                btn_changeCategory = new Button
+                categoryResultsListView = new ListView
                 {
-                    Text = ResxLogic.GetStringFromResxFile("btn_select")
+                    IsVisible = false
                 };
-                btn_changeCategory.Clicked += On_changeCategoryClicked;
+                categoryResultsListView.ItemSelected += CategoryItemSelected;
 
                 categoryCombo.Children.Add(categoryEntry);
-                categoryCombo.Children.Add(btn_changeCategory);
+                categoryCombo.Children.Add(categoryResultsListView);
             }
 
             // Transaction type Picker (income/expense)
@@ -116,7 +119,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             transactionAmount.TextChanged += On_amountChanged;
 
             // Transaction note Combo
-            var noteCombo = new HorizontalStackLayout
+            var noteCombo = new VerticalStackLayout
             {
                 Spacing = 10,
                 HorizontalOptions = LayoutOptions.Center
@@ -131,15 +134,17 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                     MinimumWidthRequest = 250
                 };
                 noteEntry.Focused += NoteFocused;
+                noteEntry.Unfocused += NoteUnfocused;
+                noteEntry.TextChanged += NoteTextChanged;
 
-                btn_changeNote = new Button
+                noteResultsListView = new ListView
                 {
-                    Text = ResxLogic.GetStringFromResxFile("btn_select"),
+                    IsVisible = false
                 };
-                btn_changeNote.Clicked += On_changeNoteClicked;
+                noteResultsListView.ItemSelected += NoteItemSelected;
 
                 noteCombo.Children.Add(noteEntry);
-                noteCombo.Children.Add(btn_changeNote);
+                noteCombo.Children.Add(noteResultsListView);
             }
 
             // Add items to Top Vertical Stack
@@ -213,23 +218,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             transactionAmount.BackgroundColor = Colors.Transparent;
         }
 
-        // Category selected
-        protected async void On_changeCategoryClicked(object sender, EventArgs e)
-        {
-            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile("txt_category"), Account.Categories);
-            this.ShowPopup(pop);
-            categoryEntry.Text = await pop._resultTask;
-            categoryEntry.BackgroundColor = Colors.Aquamarine;
-        }
-
-        // Note selected
-        protected async void On_changeNoteClicked(object sender, EventArgs e)
-        {
-            var pop = new ListPickComboPopup(ResxLogic.GetStringFromResxFile("txt_transactionDetails"), Account.Notes);
-            this.ShowPopup(pop);
-            noteEntry.Text = await pop._resultTask;
-        }
-
         protected void SetTransactionDetails()
         {
             Transaction.Category = categoryEntry.Text;
@@ -275,14 +263,73 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             return validationResult;
         }
 
+        #region Category logic
         protected void CategoryFocused(object sender, FocusEventArgs e)
         {
-            On_changeCategoryClicked(sender, e);
+            SearchList = Account.Categories;
+            categoryResultsListView.IsVisible = true;
         }
 
+        protected void CategoryUnfocused(object sender, FocusEventArgs e)
+        {
+            categoryResultsListView.IsVisible = false;
+        }
+
+        protected void CatergoryTextChanged(object sender, TextChangedEventArgs e)
+        {
+            var toSearch = categoryEntry.Text;
+
+            UpdateListResults(categoryResultsListView, toSearch);
+        }
+
+        protected void CategoryItemSelected(object sender, SelectedItemChangedEventArgs e)
+        {
+            categoryEntry.Text = e.SelectedItem as string;
+            categoryResultsListView.IsVisible = false;
+        }
+        #endregion
+
+        #region Note logic
         protected void NoteFocused(object sender, FocusEventArgs e)
         {
-            On_changeNoteClicked(sender, e);
+            SearchList = Account.Notes;
+            noteResultsListView.IsVisible = true;
+        }
+
+        protected void NoteUnfocused(object sender, FocusEventArgs e)
+        {
+            noteResultsListView.IsVisible = false;
+        }
+
+        protected void NoteTextChanged(object sender, TextChangedEventArgs e)
+        {
+            var toSearch = noteEntry.Text;
+
+            UpdateListResults(noteResultsListView, toSearch);
+        }
+
+        protected void NoteItemSelected(object sender, SelectedItemChangedEventArgs e)
+        {
+            noteEntry.Text = e.SelectedItem as string;
+            noteResultsListView.IsVisible = false;
+        }
+        #endregion
+
+        private void UpdateListResults(ListView listView, string textToSearch)
+        {
+            if (textToSearch != string.Empty)
+            {
+                listView.IsVisible = true;
+                listView.ItemsSource = SearchItems(textToSearch);
+            }
+            else
+            {
+                listView.IsVisible = false;
+            }
+        }
+        protected List<string> SearchItems(string textPart)
+        {
+            return SearchList.Where(e => e.Contains(textPart, StringComparison.OrdinalIgnoreCase)).ToList();
         }
     }
 }
