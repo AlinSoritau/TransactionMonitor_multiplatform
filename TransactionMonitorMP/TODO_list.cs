@@ -5,6 +5,7 @@
 //TODO fix this piece of shit - no permission to create files/folders
 //TODO fix navigation when selecting Accounts List from navigation shell
 //TODO add a generic popup for displaying errors - implement at base class level - extend Content Page
+//TODO add account statistics (number of transactions, transactions per month, transactions per day etc.)
 
 #endregion
 
@@ -22,5 +23,13 @@
 
 #region Transactions
 
+
+#endregion
+
+#region Reporting
+//TODO add ability to view pie chart (or bars) report for a month or year
+#endregion
+
+#region Bugs
 
 #endregion

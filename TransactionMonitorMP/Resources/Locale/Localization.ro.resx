@@ -255,6 +255,9 @@
   <data name="txt_plsFillDetails" xml:space="preserve">
     <value>Vă rugăm să completați detaliile necesare</value>
   </data>
+  <data name="txt_selectedDate" xml:space="preserve">
+    <value>Data selectată:</value>
+  </data>
   <data name="txt_selectedFile" xml:space="preserve">
     <value>Fișierul selectat:</value>
   </data>

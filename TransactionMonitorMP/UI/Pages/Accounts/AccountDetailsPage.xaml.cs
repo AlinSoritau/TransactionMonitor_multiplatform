@@ -43,10 +43,10 @@ public partial class AccountDetailsPage : ContentPage
             Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
             BindingContext = this;
             InitializeComponent();
+            label_accountTotal.Text = Account.Total.ToString("F2");
             listView_transactions.IsVisible = true;
             var source = SelectLatestTransactions();
             listView_transactions.ItemsSource = source;
-            label_transactionCount.Text = $"Number of transactions: {Account.Transactions.Count}";
         }
         catch (Exception ex)
         {
@@ -212,6 +212,25 @@ public partial class AccountDetailsPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Handles listView_transactions.ItemsSource when a different date is selected
+    /// </summary>
+    private void On_dateChanged(object sender, DateChangedEventArgs e)
+    {
+        var transactionToDisplay = Account.Transactions.Where(t => t.Date.Equals(picker_selectedDate.Date)).OrderByDescending(t => t.Id).ToList();
+        listView_transactions.ItemsSource = transactionToDisplay;
+    }
+
+    private void On_btn_previous_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
+    private void On_btn_next_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
     private List<Transaction> SelectLatestTransactions()
     {
         if (Account.Transactions.Count < 1)
@@ -221,6 +240,10 @@ public partial class AccountDetailsPage : ContentPage
 
         var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
         var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
+
+        // Set latest transaction date to picker
+        picker_selectedDate.Date = lastTransaction.Date;
+
         return transactionsForLatestDate;
     }
 }

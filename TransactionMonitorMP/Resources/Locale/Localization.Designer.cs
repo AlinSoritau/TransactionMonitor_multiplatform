@@ -475,6 +475,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selected date:.
+        /// </summary>
+        internal static string txt_selectedDate {
+            get {
+                return ResourceManager.GetString("txt_selectedDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Selected File:.
         /// </summary>
         internal static string txt_selectedFile {

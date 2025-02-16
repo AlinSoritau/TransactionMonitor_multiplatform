@@ -255,6 +255,9 @@
   <data name="txt_plsFillDetails" xml:space="preserve">
     <value>Please fill in the required details</value>
   </data>
+  <data name="txt_selectedDate" xml:space="preserve">
+    <value>Selected date:</value>
+  </data>
   <data name="txt_selectedFile" xml:space="preserve">
     <value>Selected File:</value>
   </data>

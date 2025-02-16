@@ -25,9 +25,6 @@
     <MauiXaml Update="UI\Pages\Accounts\AccountDetailsPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
-    <MauiXaml Update="UI\Pages\Accounts\AccountsListPage.xaml">
-      <SubType>Designer</SubType>
-    </MauiXaml>
     <MauiXaml Update="UI\Pages\AppSettingsPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
