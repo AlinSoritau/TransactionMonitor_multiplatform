@@ -17,6 +17,9 @@
     <EmbeddedResource Update="Resources\Locale\Localization.en.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Locale\Localization.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Locale\Localization.ro.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

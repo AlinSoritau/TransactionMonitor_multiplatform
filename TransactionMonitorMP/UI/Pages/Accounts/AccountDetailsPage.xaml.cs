@@ -21,6 +21,8 @@ public partial class AccountDetailsPage : ContentPage
     private const string btn_editTransaction = "btn_editTransaction";
     private const string btn_duplicate = "btn_duplicate";
 
+    private List<DateTime> transactionDates;
+
     public Account Account { get; set; }
 
 	public AccountDetailsPage(Account account)
@@ -45,8 +47,9 @@ public partial class AccountDetailsPage : ContentPage
             InitializeComponent();
             label_accountTotal.Text = Account.Total.ToString("F2");
             listView_transactions.IsVisible = true;
-            var source = SelectLatestTransactions();
-            listView_transactions.ItemsSource = source;
+            transactionDates = GetDaysWithTransactions();
+            picker_selectedDate.Date = new DateTime();
+            picker_selectedDate.Date = transactionDates.Last();
         }
         catch (Exception ex)
         {
@@ -218,32 +221,61 @@ public partial class AccountDetailsPage : ContentPage
     private void On_dateChanged(object sender, DateChangedEventArgs e)
     {
         var transactionToDisplay = Account.Transactions.Where(t => t.Date.Equals(picker_selectedDate.Date)).OrderByDescending(t => t.Id).ToList();
+
+        double sum = 0;
+
+        foreach (var transaction in transactionToDisplay)
+        {
+            sum += transaction.Amount;
+        }
+
         listView_transactions.ItemsSource = transactionToDisplay;
+        label_spentDay.Text = sum.ToString("F2");
     }
 
     private void On_btn_previous_Clicked(object sender, EventArgs e)
     {
-
+        UpdateDateFromIndex(-1);
     }
 
     private void On_btn_next_Clicked(object sender, EventArgs e)
     {
-
+        UpdateDateFromIndex(1);
     }
 
-    private List<Transaction> SelectLatestTransactions()
+    private void UpdateDateFromIndex(int indexModifier)
+    {
+        var selectedDate = picker_selectedDate.Date;
+        var currentIndex = transactionDates.FindIndex(d => d.Equals(selectedDate));
+        var updatedIndex = currentIndex + indexModifier;
+        
+        if (updatedIndex >= 0 && updatedIndex < transactionDates.Count)
+        {
+            picker_selectedDate.Date = transactionDates[updatedIndex];
+        }
+    }
+
+    /// <summary>
+    /// Reads all dates for the transactions and sotrts the list from first to latest.
+    /// </summary>
+    /// <returns>A DateTime list with the days where transactions were logged or an empty list if no transactions are found.</returns>
+    private List<DateTime> GetDaysWithTransactions()
     {
         if (Account.Transactions.Count < 1)
         {
             return [];
         }
 
-        var lastTransaction = Account.Transactions.OrderByDescending(t => t.Date).FirstOrDefault();
-        var transactionsForLatestDate = Account.Transactions.Where(t => t.Date.Equals(lastTransaction.Date)).OrderByDescending(t => t.Id).ToList();
+        var transactionDates = new List<DateTime>();
 
-        // Set latest transaction date to picker
-        picker_selectedDate.Date = lastTransaction.Date;
+        foreach (var transaction in Account.Transactions)
+        {
+            if (!transactionDates.Contains(transaction.Date))
+            {
+                transactionDates.Add(transaction.Date);
+            }
+        }
 
-        return transactionsForLatestDate;
+        return transactionDates.OrderBy(t => t.Date).ToList();
     }
 }

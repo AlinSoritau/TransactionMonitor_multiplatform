@@ -511,6 +511,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Total spent on selected date:.
+        /// </summary>
+        internal static string txt_spentDay {
+            get {
+                return ResourceManager.GetString("txt_spentDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transaction Details.
         /// </summary>
         internal static string txt_transactionDetails {

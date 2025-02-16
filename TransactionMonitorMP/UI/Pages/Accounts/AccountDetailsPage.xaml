@@ -30,8 +30,8 @@
                 <ImageButton
                     x:Name="btn_previous"
                     Clicked="On_btn_previous_Clicked"
-                    HeightRequest="26"
-                    WidthRequest="26"
+                    HeightRequest="36"
+                    WidthRequest="36"
                     Source="btn_arr_previous.png" />
                 <Label 
                     Padding="5"
@@ -44,10 +44,22 @@
                 <ImageButton
                     x:Name="btn_next"
                     Clicked="On_btn_next_Clicked"
-                    HeightRequest="26"
-                    WidthRequest="26" 
+                    HeightRequest="36"
+                    WidthRequest="36" 
                     Source="btn_arr_next.png" />
-            </HorizontalStackLayout>    
+            </HorizontalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="CenterAndExpand"
+                Spacing="10">
+                    <Label 
+                        Padding="5"
+                        Text="{x:Static locale:Localization.txt_spentDay}"
+                        FontSize="16" />
+                    <Label 
+                        Padding="5"
+                        FontSize="16"
+                        x:Name="label_spentDay"/>
+            </HorizontalStackLayout>
 
         </VerticalStackLayout>
         <ScrollView

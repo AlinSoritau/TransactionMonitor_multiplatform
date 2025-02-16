@@ -18,6 +18,7 @@
 //TODO remove this label when implementing transaction view (transaction counter)
 //TODO add possibility to delete accounts
 //TODO add option to change account storage folder
+//TODO rework account logic - store transactions in a dictionary [date, transaction] - to help sorting and performance in AccountDetailsPage.xaml.cs, line: 24 private List<DateTime> transactionDates; - to be replaced
 
 #endregion
 
