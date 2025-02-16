@@ -53,7 +53,7 @@ namespace TransactionMonitorMP.UI.ExtensionModels
                 TextColor = Colors.DarkBlue,
                 AutomationId = "cancel"
             };
-            btn_confirm.Clicked += On_btn_clicked;
+            btn_cancel.Clicked += On_btn_clicked;
 
             containerLayout.Children.Add(titleLabel);
             containerLayout.Children.Add(warnLabel);

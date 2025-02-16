@@ -19,13 +19,47 @@
                 FontSize="16"
                 HorizontalOptions="Center" />
             <Label 
+                x:Name="label_accountTotal"
                 Padding="5"
                 Text="{Binding Account.Total}"
                 FontSize="20"
                 HorizontalOptions="Center" />
-            <Label
-                x:Name="label_transactionCount"
-                HorizontalOptions="Center"/>
+            <HorizontalStackLayout
+                HorizontalOptions="CenterAndExpand"
+                Spacing="10">
+                <ImageButton
+                    x:Name="btn_previous"
+                    Clicked="On_btn_previous_Clicked"
+                    HeightRequest="36"
+                    WidthRequest="36"
+                    Source="btn_arr_previous.png" />
+                <Label 
+                    Padding="5"
+                    Text="{x:Static locale:Localization.txt_selectedDate}"
+                    FontSize="20" />
+                <DatePicker
+                    x:Name="picker_selectedDate"
+                    DateSelected="On_dateChanged"
+                    />
+                <ImageButton
+                    x:Name="btn_next"
+                    Clicked="On_btn_next_Clicked"
+                    HeightRequest="36"
+                    WidthRequest="36" 
+                    Source="btn_arr_next.png" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="CenterAndExpand"
+                Spacing="10">
+                    <Label 
+                        Padding="5"
+                        Text="{x:Static locale:Localization.txt_spentDay}"
+                        FontSize="16" />
+                    <Label 
+                        Padding="5"
+                        FontSize="16"
+                        x:Name="label_spentDay"/>
+            </HorizontalStackLayout>
 
         </VerticalStackLayout>
         <ScrollView

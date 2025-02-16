@@ -255,6 +255,9 @@
   <data name="txt_plsFillDetails" xml:space="preserve">
     <value>Please fill in the required details</value>
   </data>
+  <data name="txt_selectedDate" xml:space="preserve">
+    <value>Selected date:</value>
+  </data>
   <data name="txt_selectedFile" xml:space="preserve">
     <value>Selected File:</value>
   </data>
@@ -263,6 +266,9 @@
   </data>
   <data name="txt_selectLocation" xml:space="preserve">
     <value>Please select the location for the file storage.</value>
+  </data>
+  <data name="txt_spentDay" xml:space="preserve">
+    <value>Total spent on selected date:</value>
   </data>
   <data name="txt_transactionDetails" xml:space="preserve">
     <value>Transaction Details</value>

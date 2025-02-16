@@ -17,15 +17,15 @@
     <EmbeddedResource Update="Resources\Locale\Localization.en.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Locale\Localization.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Locale\Localization.ro.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <MauiXaml Update="UI\Pages\Accounts\AccountDetailsPage.xaml">
-      <SubType>Designer</SubType>
-    </MauiXaml>
-    <MauiXaml Update="UI\Pages\Accounts\AccountsListPage.xaml">
       <SubType>Designer</SubType>
     </MauiXaml>
     <MauiXaml Update="UI\Pages\AppSettingsPage.xaml">
