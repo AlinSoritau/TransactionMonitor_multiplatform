@@ -46,14 +46,6 @@
                                 <Label Text="{Binding Amount}" />
                                 <Label Text="{Binding Note}" />
                                 <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" />
-                                <!--<ImageButton
-                                    x:Name = "btn_transactionOptins"
-                                    AutomationId="{Binding Id}"
-                                    Clicked="On_TransactionOptions_Clicked"
-                                    HeightRequest="20"
-                                    WidthRequest="20"
-                                    Source="btn_three_dots.png"
-                                    IsVisible="False"/>-->
                             </HorizontalStackLayout>
                         </ViewCell>
                     </DataTemplate>
