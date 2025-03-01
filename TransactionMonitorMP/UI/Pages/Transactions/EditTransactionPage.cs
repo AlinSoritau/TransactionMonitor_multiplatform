@@ -35,7 +35,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                     SetTransactionDetails();
                     Account.EditTransaction(Transaction);
                     AccountsContext.UpdateAccount(Account);
-                    Navigation.PushAsync(new AccountDetailsPage(Account));
+                    PushNewPage(new AccountDetailsPage(Account));
                     Log.Logger.Debug("Successfully added transaction.");
                 }
                 catch (Exception ex)

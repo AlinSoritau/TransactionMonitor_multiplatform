@@ -23,7 +23,7 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
                 };
 
                 AccountsContext.UpdateAccount(_account);
-                Navigation.PushAsync(new AccountsListPage());
+                PushNewPage(new AccountsListPage());
             }
         }
     }

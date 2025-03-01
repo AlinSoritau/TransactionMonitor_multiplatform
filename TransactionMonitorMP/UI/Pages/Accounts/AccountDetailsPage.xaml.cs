@@ -48,8 +48,7 @@ public partial class AccountDetailsPage : ContentPage
             label_accountTotal.Text = Account.Total.ToString("F2");
             listView_transactions.IsVisible = true;
             transactionDates = GetDaysWithTransactions();
-            picker_selectedDate.Date = new DateTime();
-            picker_selectedDate.Date = transactionDates.Last();
+            picker_selectedDate.Date = transactionDates.Count == 0 ? DateTime.Today : transactionDates.Last();
         }
         catch (Exception ex)
         {
@@ -83,7 +82,7 @@ public partial class AccountDetailsPage : ContentPage
                     On_btn_export_Clicked(sender, e);
                     break;
                 case btn_importIntoAccount:
-                    On_btn_export_Clicked(sender, e);
+                    On_btn_import_Clicked(sender, e);
                     break;
                 case btn_deleteAccount:
                     throw new NotImplementedException();
@@ -252,6 +251,21 @@ public partial class AccountDetailsPage : ContentPage
         if (updatedIndex >= 0 && updatedIndex < transactionDates.Count)
         {
             picker_selectedDate.Date = transactionDates[updatedIndex];
+        }
+        else if (updatedIndex == -2)
+        {
+            for (int i = transactionDates.Count - 1; i >= 0; i--)
+            {
+                if (selectedDate > transactionDates[i])
+                {
+                    picker_selectedDate.Date = transactionDates[i];
+                    break;
+                }
+            }
+        }
+        else if (updatedIndex > transactionDates.Count)
+        {
+            picker_selectedDate.Date = transactionDates.Last();
         }
     }
 

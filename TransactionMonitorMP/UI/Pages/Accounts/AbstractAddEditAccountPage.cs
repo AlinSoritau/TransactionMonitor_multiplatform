@@ -1,8 +1,9 @@
 ﻿using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
-public abstract class AbstractAddEditAccountPage : ContentPage
+public abstract class AbstractAddEditAccountPage : EnhancedContentPage
 {
     protected VerticalStackLayout pageLayout;
     protected Label fillDetails;

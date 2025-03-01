@@ -10,7 +10,7 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
 
         public EditAccountPage(Account accountToEdit) 
         {
-            Title = ResxLogic.GetStringFromResxFile("ttl_addAcc");
+            Title = ResxLogic.GetStringFromResxFile("ttl_editAcc");
             this.Account = accountToEdit;
             InitialName = Account.Name;
             
@@ -39,7 +39,7 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
                 }
             }
 
-            Navigation.PushAsync(new AccountDetailsPage(Account));
+            PushNewPage(new AccountDetailsPage(Account));
         }
     }
 }

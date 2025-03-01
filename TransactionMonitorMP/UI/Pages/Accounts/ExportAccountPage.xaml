@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<local:EnhancedContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TransactionMonitorMP.UI.Pages.Accounts.ExportAccountPage"
+             xmlns:local="clr-namespace:TransactionMonitorMP.ExtensionClasses"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
              Title="{x:Static locale:Localization.btn_exportAccount}">
     <VerticalStackLayout
@@ -53,4 +54,4 @@
             IsEnabled="False"
             Clicked="On_btn_confirmExport_Clicked"/>
     </VerticalStackLayout>
-</ContentPage>
+</local:EnhancedContentPage>

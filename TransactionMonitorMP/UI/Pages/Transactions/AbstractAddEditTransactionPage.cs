@@ -1,11 +1,12 @@
 ﻿using Serilog;
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.UI.Pages.Accounts;
 
 namespace TransactionMonitorMP.UI.Pages.Transactions
 {
-    public abstract class AbstractAddEditTransactionPage : ContentPage
+    public abstract class AbstractAddEditTransactionPage : EnhancedContentPage
     {
         // UI elements
         protected DatePicker datePicker;
@@ -239,7 +240,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
         protected void On_btn_cancelClicked(object sender, EventArgs e)
         {
-            Navigation.PushAsync(new AccountDetailsPage(Account));
+            PushNewPage(new AccountDetailsPage(Account));
         }
 
         protected bool ValidateEnteredData()

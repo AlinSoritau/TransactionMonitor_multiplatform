@@ -3,11 +3,12 @@ using CommunityToolkit.Maui.Storage;
 using Serilog;
 using System.Text;
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
-public partial class ExportAccountPage : ContentPage
+public partial class ExportAccountPage : EnhancedContentPage
 {
 	private Account Account { get; set; }
 	private string ExportFolder = null;
@@ -60,7 +61,8 @@ public partial class ExportAccountPage : ContentPage
 
 			// Start export
 			var exportTaskAwaiter = WriteTransactionsToFile(exportFilePath).GetAwaiter();
-			Navigation.PushAsync(new AccountDetailsPage(Account));
+			//Navigation.PopAsync();
+			await PushNewPage(new AccountDetailsPage(Account));
 
 			// Notifiy export finished
 			exportTaskAwaiter.GetResult();
