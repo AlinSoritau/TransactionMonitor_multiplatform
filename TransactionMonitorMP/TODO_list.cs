@@ -1,7 +1,6 @@
 ﻿#region General
 
 //TODO IMPORTANT change version based on commit id
-//TODO IMPORTANT extend ContentPage to add logic to remove current page from the navigation stack
 //TODO fix this piece of shit - no permission to create files/folders
 //TODO fix navigation when selecting Accounts List from navigation shell
 //TODO add a generic popup for displaying errors - implement at base class level - extend Content Page
