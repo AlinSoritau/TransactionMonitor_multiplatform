@@ -268,7 +268,7 @@
     <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>
   </data>
   <data name="txt_spentDay" xml:space="preserve">
-    <value>Cheltuieli toate pentru această zi:</value>
+    <value>Valoarea tranzacțiilor pentru această zi:</value>
   </data>
   <data name="txt_transactionDetails" xml:space="preserve">
     <value>Detaliile Tranzacției</value>

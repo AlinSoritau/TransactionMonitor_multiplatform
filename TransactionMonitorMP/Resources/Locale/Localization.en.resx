@@ -268,7 +268,7 @@
     <value>Please select the location for the file storage.</value>
   </data>
   <data name="txt_spentDay" xml:space="preserve">
-    <value>Total spent on selected date:</value>
+    <value>Total value of the transactions for the selected day:</value>
   </data>
   <data name="txt_transactionDetails" xml:space="preserve">
     <value>Transaction Details</value>
