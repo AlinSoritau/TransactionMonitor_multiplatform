@@ -6,6 +6,11 @@
         public Color BackgroundColor;
         public Color TextColor;
 
+        public ButtonDetails(string buttonAction)
+        {
+            ButtonAction = buttonAction;
+        }
+
         public ButtonDetails(string buttonAction, Color backgroundColor, Color textColor) 
         {
             ButtonAction = buttonAction;

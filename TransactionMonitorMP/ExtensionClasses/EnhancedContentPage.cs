@@ -15,5 +15,18 @@
             }
             await Navigation.PushAsync(page);
         }
+
+        /// <summary>
+        /// Discards the previous page (at index lengtg -1)
+        /// </summary>
+        protected void DiscardPreviousPage()
+        {
+            var stack = Navigation.NavigationStack;
+            var pageToRemove = Navigation.NavigationStack.Last();
+            if (pageToRemove != null)
+            {
+                Navigation.RemovePage(pageToRemove);
+            }
+        }
     }
 }

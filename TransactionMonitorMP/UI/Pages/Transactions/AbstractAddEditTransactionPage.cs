@@ -81,7 +81,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 categoryEntry = new Entry
                 {
                     Placeholder = ResxLogic.GetStringFromResxFile("txt_category"),
-                    BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
                 };
@@ -130,7 +129,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 noteEntry = new Entry
                 {
                     Placeholder = ResxLogic.GetStringFromResxFile("txt_transactionDetails"),
-                    BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
                 };
@@ -178,8 +176,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 HeightRequest = 40,
                 WidthRequest = 160,
-                BackgroundColor = Colors.Aquamarine,
-                TextColor = Colors.DarkBlue,
                 Text = ResxLogic.GetStringFromResxFile("btn_confirm")
             };
 
@@ -187,8 +183,9 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 HeightRequest = 40,
                 WidthRequest = 160,
-                BackgroundColor = Colors.Gray,
-                TextColor = Colors.DarkBlue,
+                //TODO - change colors based on theme, specific for cancel button
+                //BackgroundColor = Application.Current?.RequestedTheme == AppTheme.Dark ? Colors.Gray : Colors.Gray,
+                //TextColor = Application.Current?.RequestedTheme == AppTheme.Dark ? Colors.DarkRed : Colors.DarkBlue,
                 Text = ResxLogic.GetStringFromResxFile("btn_cancel")
             };
             btn_cancel.Clicked += On_btn_cancelClicked;

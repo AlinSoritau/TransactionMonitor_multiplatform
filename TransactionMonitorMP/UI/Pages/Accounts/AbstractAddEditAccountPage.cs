@@ -68,12 +68,10 @@ public abstract class AbstractAddEditAccountPage : EnhancedContentPage
         {
             Text = ResxLogic.GetStringFromResxFile("btn_confirm"),
             TextTransform = TextTransform.None,
-            TextColor = Colors.DarkBlue,
             FontSize = 32,
             FontAutoScalingEnabled = true,
             BorderWidth = 1,
-            Scale = 0.5,
-            BackgroundColor = Colors.Aquamarine
+            Scale = 0.5
         };
 
         // Cancel button
@@ -81,12 +79,10 @@ public abstract class AbstractAddEditAccountPage : EnhancedContentPage
         {
             Text = ResxLogic.GetStringFromResxFile("btn_cancel"),
             TextTransform = TextTransform.None,
-            TextColor = Colors.DarkBlue,
             FontSize = 32,
             FontAutoScalingEnabled = true,
             BorderWidth = 1,
-            Scale = 0.5,
-            BackgroundColor = Colors.Aquamarine
+            Scale = 0.5
         };
         btn_cancel.Clicked += btn_cancel_Clicked;
 

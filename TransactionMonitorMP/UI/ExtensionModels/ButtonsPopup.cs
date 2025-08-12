@@ -35,10 +35,18 @@ public partial class ButtonsPopup : Popup
             {
                 Text = buttonText,
                 FontSize = 24,
-                Padding = 5,
-                BackgroundColor = buttonDetails.BackgroundColor,
-                TextColor = buttonDetails.TextColor
+                Padding = 5
             };
+            // Change button colors, if specified
+            if (buttonDetails.BackgroundColor is not null)
+            {
+                button.BackgroundColor = buttonDetails.BackgroundColor;
+            }
+            if (buttonDetails.TextColor is not null)
+            {
+                button.TextColor = buttonDetails.TextColor;
+            }
+
             button.Clicked += OnButtonClicked;
 
             container_buttons.Children.Add(button);

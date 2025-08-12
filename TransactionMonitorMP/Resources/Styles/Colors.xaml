@@ -17,6 +17,19 @@
     <Color x:Key="Gray600">#404040</Color>
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
+    <Color x:Key="Aquamarine">#FF7FFFD4</Color>
+    <Color x:Key="PaleVioletRed">#FFD87093</Color>
+    <Color x:Key="DarkBlue">#FF00008B</Color>
+    <Color x:Key="RedAccent">#FF5252</Color>
+    <Color x:Key="GreenAccent">#4CAF50</Color>
+    <Color x:Key="OrangeAccent">#FF9800</Color>
+    <Color x:Key="LightBlueAccent">#03A9F4</Color>
+    <Color x:Key="PurpleAccent">#9C27B0</Color>
+    <Color x:Key="Error">#B00020</Color>
+    <Color x:Key="Success">#388E3C</Color>
+    <Color x:Key="Warning">#FFA000</Color>
+    <Color x:Key="Info">#1976D2</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
@@ -30,6 +43,15 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <SolidColorBrush x:Key="RedAccentBrush" Color="{StaticResource RedAccent}"/>
+    <SolidColorBrush x:Key="GreenAccentBrush" Color="{StaticResource GreenAccent}"/>
+    <SolidColorBrush x:Key="OrangeAccentBrush" Color="{StaticResource OrangeAccent}"/>
+    <SolidColorBrush x:Key="LightBlueAccentBrush" Color="{StaticResource LightBlueAccent}"/>
+    <SolidColorBrush x:Key="PurpleAccentBrush" Color="{StaticResource PurpleAccent}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource Error}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource Info}"/>
 
     <Color x:Key="Yellow100Accent">#F7B548</Color>
     <Color x:Key="Yellow200Accent">#FFD590</Color>

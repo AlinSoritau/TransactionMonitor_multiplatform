@@ -54,11 +54,8 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
             btn_addAccount = new Button
             {
                 Text = ResxLogic.GetStringFromResxFile("btn_addAccount"),
-                TextColor = Colors.DarkBlue,
                 TextTransform = TextTransform.None,
                 FontSize = 28,
-                BorderColor = Colors.PaleVioletRed,
-                BackgroundColor = Colors.Aquamarine,
                 FontAutoScalingEnabled = true,
                 Scale = 0.5
             };

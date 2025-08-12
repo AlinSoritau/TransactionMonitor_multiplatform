@@ -1,13 +1,14 @@
 using CommunityToolkit.Maui.Views;
 using Serilog;
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.UI.ExtensionModels;
 using TransactionMonitorMP.UI.Pages.Transactions;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
-public partial class AccountDetailsPage : ContentPage
+public partial class AccountDetailsPage : EnhancedContentPage
 {
     // Account buttons
     private const string btn_editAccount = "btn_editAccount";
@@ -98,9 +99,9 @@ public partial class AccountDetailsPage : ContentPage
     {
         var buttonsList = new List<ButtonDetails>();
         {
-            buttonsList.Add(new(btn_editAccount, Colors.Aquamarine, Colors.DarkBlue));
-            buttonsList.Add(new(btn_exportAccount, Colors.Aquamarine, Colors.DarkBlue));
-            buttonsList.Add(new(btn_importIntoAccount, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_editAccount));
+            buttonsList.Add(new(btn_exportAccount));
+            buttonsList.Add(new(btn_importIntoAccount));
             buttonsList.Add(new(btn_deleteAccount, Colors.PaleVioletRed, Colors.DarkBlue));
             buttonsList.Add(new(btn_cancel, Colors.Gray, Colors.DarkBlue));
         };
@@ -112,8 +113,8 @@ public partial class AccountDetailsPage : ContentPage
     {
         var buttonsList = new List<ButtonDetails>();
         {
-            buttonsList.Add(new(btn_editTransaction, Colors.Aquamarine, Colors.DarkBlue));
-            buttonsList.Add(new(btn_duplicate, Colors.Aquamarine, Colors.DarkBlue));
+            buttonsList.Add(new(btn_editTransaction));
+            buttonsList.Add(new(btn_duplicate));
             buttonsList.Add(new(btn_deleteTransaction, Colors.PaleVioletRed, Colors.DarkBlue));
             buttonsList.Add(new(btn_cancel, Colors.Gray, Colors.DarkBlue));
         };
@@ -171,7 +172,8 @@ public partial class AccountDetailsPage : ContentPage
             {
                 Account.DeleteTransaction(transaction);
                 AccountsContext.UpdateAccount(Account);
-                await Navigation.PushAsync(new AccountDetailsPage(Account));
+                DiscardPreviousPage();
+                Navigation.PushAsync(new AccountDetailsPage(Account));
             }
         }
         catch (Exception ex)
