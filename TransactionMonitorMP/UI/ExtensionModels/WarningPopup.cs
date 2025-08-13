@@ -49,8 +49,7 @@ namespace TransactionMonitorMP.UI.ExtensionModels
                 Text = ResxLogic.GetStringFromResxFile("btn_cancel"),
                 FontSize = 24,
                 Padding = 5,
-                BackgroundColor = Colors.Gray,
-                TextColor = Colors.DarkBlue,
+                Style = Application.Current?.Resources["CancelButtonStyle"] as Style,
                 AutomationId = "cancel"
             };
             btn_cancel.Clicked += On_btn_clicked;

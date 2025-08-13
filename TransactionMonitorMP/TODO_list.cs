@@ -1,18 +1,20 @@
 ﻿#region General
-
 //TODO IMPORTANT change version based on commit id
 //TODO fix this piece of shit - no permission to create files/folders
 //TODO add in Settings page the ability to change the location where accounts are created
-//TODO add thematic colors for cancel buttons
+//TODO add account statistics (number of transactions, transactions per month, transactions per day etc.)
+#endregion
+
+#region UI
+//TODO create style for Popup type
+//TODO create style for delete button
 //TODO test themes (light and dark)
 //TODO fix navigation when selecting Accounts List from navigation shell
 //TODO add a generic popup for displaying errors - implement at base class level - extend Content Page
-//TODO add account statistics (number of transactions, transactions per month, transactions per day etc.)
-
+//TODO UI - AccountDetailsPage.xaml - fix index resetting to 0 after a selecting a date without transactions
 #endregion
 
 #region Accounts
-
 //TODO add logic to manage categories
 //TODO add logic to manage notes
 //TODO add sorting order, for example by Name, Id, Date last modified etc.
@@ -22,7 +24,6 @@
 //TODO add option to change account storage folder
 //TODO rework account logic - store transactions in a dictionary [date, transaction] - to help sorting and performance in AccountDetailsPage.xaml.cs, line: 24 private List<DateTime> transactionDates; - to be replaced
 //TODO add possibility for cloud storage (OneDrive)
-
 #endregion
 
 #region Transactions
@@ -40,5 +41,5 @@
 #endregion
 
 #region Bugs
-//TODO UI - AccountDetailsPage.xaml - fix index resetting to 0 after a selecting a date without transactions
+
 #endregion

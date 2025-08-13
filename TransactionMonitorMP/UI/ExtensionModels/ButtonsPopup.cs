@@ -46,6 +46,10 @@ public partial class ButtonsPopup : Popup
             {
                 button.TextColor = buttonDetails.TextColor;
             }
+            if (buttonDetails.ButtonStyle is not null)
+            {
+                button.Style = buttonDetails.ButtonStyle;
+            }
 
             button.Clicked += OnButtonClicked;
 

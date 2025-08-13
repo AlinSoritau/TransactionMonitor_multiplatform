@@ -183,9 +183,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 HeightRequest = 40,
                 WidthRequest = 160,
-                //TODO - change colors based on theme, specific for cancel button
-                //BackgroundColor = Application.Current?.RequestedTheme == AppTheme.Dark ? Colors.Gray : Colors.Gray,
-                //TextColor = Application.Current?.RequestedTheme == AppTheme.Dark ? Colors.DarkRed : Colors.DarkBlue,
+                Style = Application.Current?.Resources["CancelButtonStyle"] as Style,
                 Text = ResxLogic.GetStringFromResxFile("btn_cancel")
             };
             btn_cancel.Clicked += On_btn_cancelClicked;

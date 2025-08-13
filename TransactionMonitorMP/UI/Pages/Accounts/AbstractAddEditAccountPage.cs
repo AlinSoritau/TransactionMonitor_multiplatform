@@ -78,6 +78,7 @@ public abstract class AbstractAddEditAccountPage : EnhancedContentPage
         btn_cancel = new Button
         {
             Text = ResxLogic.GetStringFromResxFile("btn_cancel"),
+            Style = Application.Current?.Resources["CancelButtonStyle"] as Style,
             TextTransform = TextTransform.None,
             FontSize = 32,
             FontAutoScalingEnabled = true,
