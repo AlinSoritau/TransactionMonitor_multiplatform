@@ -105,7 +105,7 @@ namespace TransactionMonitorMP.Context
 
         private static List<Account> ReadExistingAccounts()
         {
-            Log.Debug($"Reading existing accounts form {ProgramSettings.AccountStorageLocation}");
+            Log.Debug($"Reading existing accounts from {ProgramSettings.AccountStorageLocation}");
             var accounts = new List<Account>();
 
             var files = Directory.GetFiles(ProgramSettings.AccountStorageLocation);

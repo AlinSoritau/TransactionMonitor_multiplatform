@@ -1,9 +1,8 @@
-﻿using CommunityToolkit.Maui.Views;
-using TransactionMonitorMP.Context;
+﻿using TransactionMonitorMP.Context;
 
 namespace TransactionMonitorMP.UI.ExtensionModels
 {
-    public class WarningPopup : Popup
+    public class WarningPopup : AbstractPopup
     {
         private readonly TaskCompletionSource<bool> _taskCompletionSource;
 

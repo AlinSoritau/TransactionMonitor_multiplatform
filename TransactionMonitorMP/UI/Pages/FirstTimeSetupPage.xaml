@@ -11,14 +11,14 @@
             <Label
                 x:Name="label_welcome"
                 Text="{x:Static locale:Localization.txt_welcome}"
-                TextColor="Green"
+                TextColor="LimeGreen"
                 SemanticProperties.HeadingLevel="Level1"
                 FontSize="24"
                 HorizontalTextAlignment="Center" />
             <Label
                 x:Name="label_title"
                 Text="{x:Static locale:Localization.ttl_firstStart}"
-                TextColor="Green"
+                TextColor="LimeGreen"
                 SemanticProperties.HeadingLevel="Level1"
                 FontSize="24"
                 HorizontalOptions="Center" />
@@ -38,8 +38,7 @@
                         HorizontalOptions="Center" />
                 </StackLayout>
             </Frame>
-            <Frame 
-                BackgroundColor="AntiqueWhite">
+            <Frame>
                 <StackLayout>
                 <Button
                     x:Name="btn_useDefaults"  

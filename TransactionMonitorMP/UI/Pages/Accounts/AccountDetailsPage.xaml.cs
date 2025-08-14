@@ -102,7 +102,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
             buttonsList.Add(new(btn_editAccount));
             buttonsList.Add(new(btn_exportAccount));
             buttonsList.Add(new(btn_importIntoAccount));
-            buttonsList.Add(new(btn_deleteAccount, Colors.PaleVioletRed, Colors.DarkBlue));
+            buttonsList.Add(new(btn_deleteAccount, Application.Current?.Resources["DeleteButtonStyle"] as Style));
             buttonsList.Add(new(btn_cancel, Application.Current?.Resources["CancelButtonStyle"] as Style));
         }
 
@@ -115,7 +115,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         {
             buttonsList.Add(new(btn_editTransaction));
             buttonsList.Add(new(btn_duplicate));
-            buttonsList.Add(new(btn_deleteTransaction, Colors.PaleVioletRed, Colors.DarkBlue));
+            buttonsList.Add(new(btn_deleteTransaction, Application.Current?.Resources["DeleteButtonStyle"] as Style));
             buttonsList.Add(new(btn_cancel, Application.Current?.Resources["CancelButtonStyle"] as Style));
         }
 

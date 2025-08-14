@@ -1,17 +1,15 @@
 ﻿#region General
 //TODO IMPORTANT change version based on commit id
-//TODO fix this piece of shit - no permission to create files/folders
+//TODO fix this piece of shit - no permission to create files/folders - works on Android 15
 //TODO add in Settings page the ability to change the location where accounts are created
 //TODO add account statistics (number of transactions, transactions per month, transactions per day etc.)
 #endregion
 
 #region UI
-//TODO create style for Popup type
-//TODO create style for delete button
-//TODO test themes (light and dark)
 //TODO fix navigation when selecting Accounts List from navigation shell
 //TODO add a generic popup for displaying errors - implement at base class level - extend Content Page
 //TODO UI - AccountDetailsPage.xaml - fix index resetting to 0 after a selecting a date without transactions
+//TODO UI - Fix spacing for elements in Account Details View in horizontal mode
 #endregion
 
 #region Accounts

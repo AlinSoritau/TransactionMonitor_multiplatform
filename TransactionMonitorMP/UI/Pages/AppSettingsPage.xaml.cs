@@ -53,7 +53,7 @@ public partial class AppSettingsPage : ContentPage
         {
             Log.Logger.Information("Writing the new settings.");
             var app = (App)Application.Current;
-            ProgramSettings.WriteSettingsJson(app.GetSettingsPath(), CurrentSettings, Path.Combine(ProgramSettings.LogsPath, "TransactionMonitor.log"));
+            ProgramSettings.WriteSettingsJson(app.GetSettingsPath(), CurrentSettings, Path.Combine(ProgramSettings.LogsPath, "TransactionMonitor.txt"));
             Log.Logger.Information("New settings were changed successfully.");
         }
         catch (Exception ex)

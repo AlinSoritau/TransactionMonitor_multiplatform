@@ -7,12 +7,12 @@ namespace TransactionMonitorMP;
 public partial class App : Application
 {
     private readonly string settingsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.json");
-    private readonly string initialLogLocation = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.log");
+    private readonly string initialLogLocation = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.txt");
 
     public App()
 	{
         InitializeComponent();
-        var initialLogger = new LoggerConfiguration().WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.log")).MinimumLevel.Debug().CreateLogger();
+        var initialLogger = new LoggerConfiguration().WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.txt")).MinimumLevel.Debug().CreateLogger();
         {
             var settingsExist = File.Exists(settingsPath);
 

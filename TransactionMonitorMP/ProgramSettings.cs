@@ -15,7 +15,7 @@ namespace TransactionMonitorMP
         private static readonly string DefaultAccountStorageLocation = Path.Combine(DefaultAppDataFolder, "Accounts");
 
         [JsonIgnore]
-        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs", "TransactionMonitor.log");
+        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs", "TransactionMonitor.txt");
         
         [JsonProperty("appDataFolder")]
         internal static string AppDataFolder { get; private set; }
@@ -35,7 +35,7 @@ namespace TransactionMonitorMP
                 var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
                 AppDataFolder = filesDir.AbsolutePath;
                 AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
-                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
+                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.txt");
             
             #else
                 AppDataFolder = DefaultAppDataFolder;
@@ -63,7 +63,7 @@ namespace TransactionMonitorMP
         {
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
-            LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
+            LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.txt");
             LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
         }
 
