@@ -35,7 +35,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error($"Error when trying to create AccountDetailsPage for: {account.Name}, {ex}", ex.StackTrace);
+            LogErrorAndShowErrorPopup($"Error when trying to create AccountDetailsPage for: {account.Name}", ex);
         }
 	}
 
@@ -53,7 +53,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error($"Error when trying to display account details for: {Account.Name}, {ex.Message}", ex.StackTrace);
+            LogErrorAndShowErrorPopup($"Error when trying to display account details for: {Account.Name}", ex);
         }
     }
 
@@ -91,7 +91,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error(ex.Message, ex.StackTrace);
+            LogErrorAndShowErrorPopup("Error when trying to display manage account popup", ex);
         }
     }
 
@@ -148,9 +148,16 @@ public partial class AccountDetailsPage : EnhancedContentPage
         var transaction = Account.Transactions.Single(t => t.Id == transactionId);
         var newTransaction = new Transaction(transaction);
 
-        Account.AddTransaction(newTransaction);
-        AccountsContext.UpdateAccount(Account);
-        Navigation.PushAsync(new AccountDetailsPage(Account));
+        try
+        {
+            Account.AddTransaction(newTransaction);
+            AccountsContext.UpdateAccount(Account);
+            Navigation.PushAsync(new AccountDetailsPage(Account));
+        }
+        catch (Exception ex)
+        {
+            LogErrorAndShowErrorPopup($"Error when trying to duplicate transaction: {transactionId} for account: {Account.Name}", ex);
+        }
     }
 
     private async void On_btn_deleteTransaction_Clicked(object sender, EventArgs e, int transactionId)
@@ -178,7 +185,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error(ex.Message, ex.StackTrace);
+            LogErrorAndShowErrorPopup($"Error when trying to delete transaction: {transactionId} for account: {Account.Name}", ex);
         }
     }
 
@@ -212,7 +219,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error(ex.Message, ex.StackTrace);
+            LogErrorAndShowErrorPopup($"Error when trying to display transaction opetions", ex);
         }
     }
 

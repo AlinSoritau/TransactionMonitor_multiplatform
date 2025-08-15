@@ -100,7 +100,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception e)
             {
-                initialLogger.Error($"Failed to create setting.json\n{e}", e.StackTrace);
+                initialLogger.Error($"Failed to create setting.json\n{e}\n{e.StackTrace}");
             }
 
             initialLogger.Dispose();
@@ -117,7 +117,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception ex)
             {
-                initialLogger.Error($"Could not parse settings.json\n{ex}", ex.StackTrace);
+                initialLogger.Error($"Could not parse settings.json\n{ex.Message}\n{ex.StackTrace}");
                 initialLogger.Dispose();
                 throw;
             }

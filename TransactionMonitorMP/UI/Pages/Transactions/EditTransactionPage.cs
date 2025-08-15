@@ -42,7 +42,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 }
                 catch (Exception ex)
                 {
-                    Log.Logger.Error($"Error while adding transaction: {ex.Message}", ex.StackTrace);
+                    LogErrorAndShowErrorPopup("Error while adding transaction", ex);
                 }
             }
         }

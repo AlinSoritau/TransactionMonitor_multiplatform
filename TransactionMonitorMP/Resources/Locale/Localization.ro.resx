@@ -159,6 +159,9 @@
   <data name="err_exportError" xml:space="preserve">
     <value>Eroare la exportarea contului. Mai multe detalii pot fi găsite în loguri.</value>
   </data>
+  <data name="err_fileValidation" xml:space="preserve">
+    <value>Fișierul selectat nu poate fi validat.</value>
+  </data>
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Nu a fost selectată locția</value>
   </data>
@@ -197,6 +200,9 @@
   </data>
   <data name="ttl_editTransaction" xml:space="preserve">
     <value>Editați tranzacția</value>
+  </data>
+  <data name="ttl_error" xml:space="preserve">
+    <value>Aplicația a întâmpinat o eroare</value>
   </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>Prima inițializare</value>

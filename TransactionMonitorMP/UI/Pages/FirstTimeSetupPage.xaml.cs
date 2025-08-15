@@ -1,10 +1,17 @@
 using CommunityToolkit.Maui.Storage;
+using CommunityToolkit.Maui.Views;
 using Serilog;
 using Serilog.Core;
+using TransactionMonitorMP.ExtensionClasses;
+using TransactionMonitorMP.UI.ExtensionModels;
 
 namespace TransactionMonitorMP.UI.Pages;
 
-public partial class FirstTimeSetupPage : ContentPage
+/// <summary>
+/// FirstTimeSetupPage is the initial setup page for the application.
+/// Inherited LogErrorAndShowErrorPopup does not work here, as the log file is not yet created.
+/// </summary>
+public partial class FirstTimeSetupPage : EnhancedContentPage
 {
     private string RootPath {  get; set; }
     readonly Logger initialLogger;
@@ -46,19 +53,32 @@ public partial class FirstTimeSetupPage : ContentPage
         catch (Exception ex)
         {
             initialLogger.Error($"Could not select folder: \n {ex}");
+            var pop = new ErrorPopup(ex.Message, ex.StackTrace, "Could not select folder");
+            this.ShowPopup(pop);
         }
     }
 
     private void On_btn_confirm_Clicked(object sender, EventArgs e)
     {
         initialLogger.Debug("btn_confirm Clicked");
-        var app = (App)Application.Current;
+        try
+        {
+            var app = (App)Application.Current;
+            Directory.CreateDirectory(RootPath);
 
-        ProgramSettings.WriteSettingsJson(app.GetSettingsPath(), CurrentSettings, app.GetInitialLogLocation());
+            ProgramSettings.WriteSettingsJson(app.GetSettingsPath(), CurrentSettings, app.GetInitialLogLocation());
+            Directory.CreateDirectory(ProgramSettings.AccountStorageLocation);
 
-        initialLogger.Information("Redirecting to main page. Logging will now be done in the specified folder.");
-        initialLogger.Dispose();
-        app.SetMainPage();
+            initialLogger.Information("Redirecting to main page. Logging will now be done in the specified folder.");
+            initialLogger.Dispose();
+            app.SetMainPage();
+        }
+        catch (Exception ex)
+        {
+            initialLogger.Error($"Error when writing settings: {ex.Message}\n{ex.StackTrace}");
+            var pop = new ErrorPopup(ex.Message, ex.StackTrace, "Error when writing settings");
+            this.ShowPopup(pop);
+        }
     }
 
     private void AppendLocationTo_label_currentLocation()

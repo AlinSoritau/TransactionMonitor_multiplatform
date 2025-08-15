@@ -61,7 +61,6 @@ public partial class ExportAccountPage : EnhancedContentPage
 
 			// Start export
 			var exportTaskAwaiter = WriteTransactionsToFile(exportFilePath).GetAwaiter();
-			//Navigation.PopAsync();
 			await PushNewPage(new AccountDetailsPage(Account));
 
 			// Notifiy export finished
@@ -73,11 +72,9 @@ public partial class ExportAccountPage : EnhancedContentPage
 		}
 		catch (Exception ex)
 		{
-			Log.Logger.Error($"Error exporting account: {Account.Name}: {ex.Message}", ex.StackTrace);
-			var exportErrorToast = ResxLogic.GetStringFromResxFile("err_exportError");
-			MakeToast(exportErrorToast);
+			LogErrorAndShowErrorPopup($"Error exporting account: {Account.Name}", ex);
 		}
-	}
+    }
 
 	/// <summary>
 	/// Converts and writes all transactions to the export CSV file

@@ -39,10 +39,9 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Error initializing AddTransactionPage: {ex.Message}", ex.StackTrace);
+                LogErrorAndShowErrorPopup("Error initializing AddTransactionPage", ex);
             }
-
-    }
+        }
 
         #region UI elements initialization
         protected void ConfigureElements()

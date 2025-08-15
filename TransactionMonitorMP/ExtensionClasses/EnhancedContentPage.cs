@@ -1,4 +1,7 @@
-﻿namespace TransactionMonitorMP.ExtensionClasses
+﻿using CommunityToolkit.Maui.Views;
+using Serilog;
+
+namespace TransactionMonitorMP.ExtensionClasses
 {
     public partial class EnhancedContentPage : ContentPage
     {
@@ -27,6 +30,16 @@
             {
                 Navigation.RemovePage(pageToRemove);
             }
+        }
+
+        /// <summary>
+        /// Display the thrown exception in a popup.
+        /// 
+        protected void LogErrorAndShowErrorPopup(string errorExplanation, Exception ex, string localizedExplanantion = null)
+        {
+            Log.Logger.Error($"{errorExplanation}: {ex.Message}\n{ex.StackTrace}");
+            var errorPopup = new UI.ExtensionModels.ErrorPopup(ex.Message, ex.StackTrace, localizedExplanantion);
+            this.ShowPopup(errorPopup);
         }
     }
 }

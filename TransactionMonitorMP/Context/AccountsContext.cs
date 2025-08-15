@@ -61,7 +61,7 @@ namespace TransactionMonitorMP.Context
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Could not create account file: {ex.Message}", ex.StackTrace);
+                Log.Logger.Error($"Could not create account file: {ex.Message}\n{ ex.StackTrace}");
                 throw;
             }
         }
@@ -85,7 +85,7 @@ namespace TransactionMonitorMP.Context
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Failed to update account file: {ex.Message}", ex.StackTrace);
+                Log.Logger.Error($"Failed to update account file: {ex.Message}\n{ex.StackTrace}");
                 throw;
             }
         }

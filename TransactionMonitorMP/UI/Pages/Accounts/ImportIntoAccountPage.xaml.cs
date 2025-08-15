@@ -1,5 +1,4 @@
 using CommunityToolkit.Maui.Alerts;
-using Serilog;
 using System.Text.RegularExpressions;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.ExtensionClasses;
@@ -45,7 +44,7 @@ public partial class ImportIntoAccountPage : EnhancedContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error($"Could not validate selected file: {ex.Message}", ex.StackTrace);
+            LogErrorAndShowErrorPopup("Could not validate selected file.", ex, ResxLogic.GetStringFromResxFile("err_fileValidation"));
         }
     }
 

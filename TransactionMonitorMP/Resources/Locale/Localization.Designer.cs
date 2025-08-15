@@ -187,6 +187,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Could not validate selected file..
+        /// </summary>
+        internal static string err_fileValidation {
+            get {
+                return ResourceManager.GetString("err_fileValidation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location is not selected..
         /// </summary>
         internal static string err_locationNotSelected {
@@ -300,6 +309,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string ttl_editTransaction {
             get {
                 return ResourceManager.GetString("ttl_editTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An error occured.
+        /// </summary>
+        internal static string ttl_error {
+            get {
+                return ResourceManager.GetString("ttl_error", resourceCulture);
             }
         }
         

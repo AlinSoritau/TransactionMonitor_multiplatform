@@ -11,30 +11,37 @@ public partial class App : Application
 
     public App()
 	{
-        InitializeComponent();
-        var initialLogger = new LoggerConfiguration().WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.txt")).MinimumLevel.Debug().CreateLogger();
+        try
         {
-            var settingsExist = File.Exists(settingsPath);
-
-            // First time setup if settings.json does not exist
-            if (!settingsExist)
+            InitializeComponent();
+            var initialLogger = new LoggerConfiguration().WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TransactionMontiorStartupLog.txt")).MinimumLevel.Debug().CreateLogger();
             {
-                initialLogger.Information("settings.json was not found. Starting FirstTimeSetup");
-                MainPage = new FirstTimeSetupPage(initialLogLocation);
-            }
-            else
-            {
-                initialLogger.Information("settings.json was found. Starting application in normal mode.");
-                initialLogger.Debug("Reading program settings");
-                var settingsJson = File.ReadAllText(settingsPath);
-                ProgramSettings.ReadProgramSettings(settingsJson, initialLogLocation);
+                var settingsExist = File.Exists(settingsPath);
 
-                initialLogger.Information("Starting main page. Logging will now be done in the location specified in settings.json");
-                SetMainPage();
+                // First time setup if settings.json does not exist
+                if (!settingsExist)
+                {
+                    initialLogger.Information("settings.json was not found. Starting FirstTimeSetup");
+                    MainPage = new FirstTimeSetupPage(initialLogLocation);
+                }
+                else
+                {
+                    initialLogger.Information("settings.json was found. Starting application in normal mode.");
+                    initialLogger.Debug("Reading program settings");
+                    var settingsJson = File.ReadAllText(settingsPath);
+                    ProgramSettings.ReadProgramSettings(settingsJson, initialLogLocation);
+
+                    initialLogger.Information("Starting main page. Logging will now be done in the location specified in settings.json");
+                    SetMainPage();
+                }
             }
+
+            initialLogger.Dispose();
         }
-
-        initialLogger.Dispose();
+        catch (Exception ex)
+        {
+            Log.Error($"Error during application startup: {ex.Message}\n{ex.StackTrace}");
+        }
     }
 
     public async void SetMainPage()

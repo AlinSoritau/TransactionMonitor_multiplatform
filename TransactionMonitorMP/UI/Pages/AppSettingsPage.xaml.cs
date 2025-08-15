@@ -2,10 +2,11 @@ using CommunityToolkit.Maui.Alerts;
 using Serilog;
 using TransactionMonitorMP.Context;
 using TransactionMonitorMP.Enums;
+using TransactionMonitorMP.ExtensionClasses;
 
 namespace TransactionMonitorMP.UI.Pages;
 
-public partial class AppSettingsPage : ContentPage
+public partial class AppSettingsPage : EnhancedContentPage
 {
     private readonly int? initialIndex;
     private readonly ProgramSettings CurrentSettings;
@@ -58,7 +59,7 @@ public partial class AppSettingsPage : ContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error("Failed to write the new settings.", ex.Message, ex.StackTrace);
+            LogErrorAndShowErrorPopup("Failed to write the new settings.", ex);
         }
     }
 }

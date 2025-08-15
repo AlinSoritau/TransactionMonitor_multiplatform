@@ -3,6 +3,7 @@
 //TODO fix this piece of shit - no permission to create files/folders - works on Android 15
 //TODO add in Settings page the ability to change the location where accounts are created
 //TODO add account statistics (number of transactions, transactions per month, transactions per day etc.)
+//TODO add localization for errors displayed in popups
 #endregion
 
 #region UI

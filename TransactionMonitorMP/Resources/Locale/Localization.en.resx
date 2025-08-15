@@ -159,6 +159,9 @@
   <data name="err_exportError" xml:space="preserve">
     <value>Error exporting account. See application logs for more details.</value>
   </data>
+  <data name="err_fileValidation" xml:space="preserve">
+    <value>Could not validate selected file.</value>
+  </data>
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Location is not selected.</value>
   </data>
@@ -197,6 +200,9 @@
   </data>
   <data name="ttl_editTransaction" xml:space="preserve">
     <value>Edit Transaction</value>
+  </data>
+  <data name="ttl_error" xml:space="preserve">
+    <value>An error occured</value>
   </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>First Time Setup</value>
