@@ -231,6 +231,9 @@
   <data name="txt_currentLoggingLevel" xml:space="preserve">
     <value>Current logging Level:</value>
   </data>
+  <data name="txt_currentStorageLocation" xml:space="preserve">
+    <value>Current storage location (AppData folder):</value>
+  </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Expense</value>
   </data>

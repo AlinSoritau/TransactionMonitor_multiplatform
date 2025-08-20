@@ -89,7 +89,18 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 categoryResultsListView = new ListView
                 {
-                    IsVisible = false
+                    IsVisible = false,
+                    HorizontalOptions = LayoutOptions.Center,
+                    ItemTemplate = new DataTemplate(() =>
+                    {
+                        var label = new Label
+                        {
+                            FontSize = 16,
+                            HorizontalOptions = LayoutOptions.Center
+                        };
+                        label.SetBinding(Label.TextProperty, ".");
+                        return new ViewCell { View = label };
+                    })
                 };
                 categoryResultsListView.ItemSelected += CategoryItemSelected;
 
@@ -113,7 +124,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 VerticalOptions = LayoutOptions.Center,
                 HorizontalOptions = LayoutOptions.Center,
                 Keyboard = Keyboard.Numeric,
-                HorizontalTextAlignment = TextAlignment.Center
+                HorizontalTextAlignment = TextAlignment.End,
             };
             transactionAmount.TextChanged += On_amountChanged;
 
@@ -137,7 +148,18 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 noteResultsListView = new ListView
                 {
-                    IsVisible = false
+                    IsVisible = false,
+                    HorizontalOptions = LayoutOptions.Center,
+                    ItemTemplate = new DataTemplate(() =>
+                    {
+                        var label = new Label
+                        {
+                            FontSize = 16,
+                            HorizontalOptions = LayoutOptions.Center
+                        };
+                        label.SetBinding(Label.TextProperty, ".");
+                        return new ViewCell { View = label };
+                    })
                 };
                 noteResultsListView.ItemSelected += NoteItemSelected;
 
@@ -160,7 +182,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             var bottomVerticalStack = new VerticalStackLayout
             {
                 VerticalOptions = LayoutOptions.End,
-                Spacing = 20,
+                Spacing = 10,
                 Padding = 10
             };
 
@@ -322,6 +344,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 listView.IsVisible = false;
             }
         }
+
         protected List<string> SearchItems(string textPart)
         {
             return SearchList.Where(e => e.Contains(textPart, StringComparison.OrdinalIgnoreCase)).ToList();

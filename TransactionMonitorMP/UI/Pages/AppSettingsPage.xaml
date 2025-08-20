@@ -8,22 +8,45 @@
              Title="{x:Static locale:Localization.ttl_appSettings}">
     <Grid
         Padding="10">
-        <VerticalStackLayout>
-            <HorizontalStackLayout
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                Spacing="10"
-                Padding="10">
-                <Label
-                    Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
-                    FontSize="20"/>
-                <Picker
-                    SelectedIndexChanged="on_logLevelChanged"
-                    x:Name="picker_logLevel">
-                </Picker>
-            </HorizontalStackLayout>
-        
-        
+        <VerticalStackLayout
+            Spacing="5">
+            <Frame
+                Padding="2">
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="5"
+                    Padding="2">
+                    <Label
+                        Text="{x:Static locale:Localization.txt_currentLoggingLevel}"
+                        FontSize="18"/>
+                    <Picker
+                        SelectedIndexChanged="on_logLevelChanged"
+                        x:Name="picker_logLevel">
+                    </Picker>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Frame
+                Padding="2">
+                <VerticalStackLayout
+                    Spacing="5"
+                    Padding="20">
+                    <Label
+                        Text="Current storage location (AppData folder):"
+                        FontSize="16"
+                        x:Name="lbl_location"/>
+                    <Label
+                        Text="location" 
+                        FontSize="16"
+                        x:Name="lbl_locationPath"/>
+                    <Button
+                        x:Name="btn_pickFolder"
+                        Text="{x:Static locale:Localization.btn_selectLocation}"
+                        Clicked="On_btn_pickFolder_Clicked"
+                        />
+                </VerticalStackLayout>
+            </Frame>
             <Label
                 x:Name="label_logLevelChangedWarn"
                 Text="{x:Static locale:Localization.wrn_settingsChanged}"
@@ -31,7 +54,6 @@
                 TextColor="PaleVioletRed"
                 IsVisible="False"/>
 
-            
         </VerticalStackLayout>
         <HorizontalStackLayout
             Spacing="20"

@@ -72,6 +72,17 @@ namespace TransactionMonitorMP
             return new ProgramSettings(AppDataFolder, LoggingLevel);
         }
 
+        internal static void ChangeSettings(string appDataFolder = null, LoggingLevel? loggingLevel = null)
+        {
+            if (!string.IsNullOrEmpty(appDataFolder))
+            {
+                AppDataFolder = appDataFolder;
+                AccountStorageLocation = Path.Combine(appDataFolder, "Accounts");
+                LogsPath = Path.Combine(appDataFolder, "Logs", "TransactionMonitor.txt");
+            }
+            LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
+        }
+
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
         {
             var initialLogger = new LoggerConfiguration().WriteTo.File(loggerPath).MinimumLevel.Information().CreateLogger();

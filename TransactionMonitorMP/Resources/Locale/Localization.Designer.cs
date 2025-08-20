@@ -403,6 +403,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Current storage location (AppData folder):.
+        /// </summary>
+        internal static string txt_currentStorageLocation {
+            get {
+                return ResourceManager.GetString("txt_currentStorageLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expense.
         /// </summary>
         internal static string txt_expense {

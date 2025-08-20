@@ -231,6 +231,9 @@
   <data name="txt_currentLoggingLevel" xml:space="preserve">
     <value>Nivelul curent de logare:</value>
   </data>
+  <data name="txt_currentStorageLocation" xml:space="preserve">
+    <value>Locația curentă de stocare (AppData folder)</value>
+  </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Cheltuială</value>
   </data>
