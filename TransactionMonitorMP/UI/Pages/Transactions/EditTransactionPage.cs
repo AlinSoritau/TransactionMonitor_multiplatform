@@ -14,9 +14,10 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
             datePicker.Date = Transaction.Date;
             categoryEntry.Text = Transaction.Category;
-            transactionAmount.Text = Transaction.Amount.ToString();
 
             transactionTypePicker.SelectedItem = Transaction.Amount < 0 ? transactionTypePicker.Items[0] : transactionTypePicker.Items[1];
+            transactionAmount.Text = Math.Abs(Transaction.Amount).ToString();
+
             noteEntry.Text = Transaction.Note;
 
             btn_confirm.Clicked += On_btn_editClicked;
@@ -33,14 +34,15 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 try
                 {
                     SetTransactionDetails();
+                    Transaction.Amount = GetActualTransactionAmount(Convert.ToDouble(transactionAmount.Text));
                     Account.EditTransaction(Transaction);
                     AccountsContext.UpdateAccount(Account);
-                    Navigation.PushAsync(new AccountDetailsPage(Account));
+                    PushNewPage(new AccountDetailsPage(Account));
                     Log.Logger.Debug("Successfully added transaction.");
                 }
                 catch (Exception ex)
                 {
-                    Log.Logger.Error($"Error while adding transaction: {ex.Message}", ex.StackTrace);
+                    LogErrorAndShowErrorPopup("Error while adding transaction", ex);
                 }
             }
         }

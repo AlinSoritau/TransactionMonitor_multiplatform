@@ -1,13 +1,13 @@
 using CommunityToolkit.Maui.Alerts;
-using Serilog;
 using System.Text.RegularExpressions;
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 using TransactionMonitorMP.Mappers;
 using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
-public partial class ImportIntoAccountPage : ContentPage
+public partial class ImportIntoAccountPage : EnhancedContentPage
 {
     private Account Account { get; set; }
 	private string FilePath {  get; set; }
@@ -44,7 +44,7 @@ public partial class ImportIntoAccountPage : ContentPage
         }
         catch (Exception ex)
         {
-            Log.Logger.Error($"Could not validate selected file: {ex.Message}", ex.StackTrace);
+            LogErrorAndShowErrorPopup("Could not validate selected file.", ex, ResxLogic.GetStringFromResxFile("err_fileValidation"));
         }
     }
 
@@ -58,7 +58,7 @@ public partial class ImportIntoAccountPage : ContentPage
         Thread.Sleep(1000);
 
         AccountsContext.UpdateAccount(Account, true);
-        Navigation.PushAsync(new AccountDetailsPage(Account));
+        PushNewPage(new AccountDetailsPage(Account));
     }
 
     private bool ValidateFile()

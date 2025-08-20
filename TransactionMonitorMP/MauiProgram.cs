@@ -20,6 +20,7 @@ public static class MauiProgram
 
 		builder.Services.AddTransientPopup<ButtonsPopup, ButtonsPopupViewModel>();
         builder.Services.AddTransientPopup<WarningPopup, WarningPopupViewModel>();
+        builder.Services.AddTransientPopup<ErrorPopup, ErrorPopupViewModel>();
 
         return builder.Build();
 	}

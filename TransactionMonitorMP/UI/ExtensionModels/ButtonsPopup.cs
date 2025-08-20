@@ -1,9 +1,8 @@
-﻿using CommunityToolkit.Maui.Views;
-using TransactionMonitorMP.Context;
+﻿using TransactionMonitorMP.Context;
 
 namespace TransactionMonitorMP.UI.ExtensionModels;
 
-public partial class ButtonsPopup : Popup
+public partial class ButtonsPopup : AbstractPopup
 {
     private readonly TaskCompletionSource<string> _taskCompletionSource;
     private readonly Dictionary<string, string> buttonsTextAndAction = [];
@@ -35,10 +34,14 @@ public partial class ButtonsPopup : Popup
             {
                 Text = buttonText,
                 FontSize = 24,
-                Padding = 5,
-                BackgroundColor = buttonDetails.BackgroundColor,
-                TextColor = buttonDetails.TextColor
+                Padding = 5
             };
+            // Change button style, if specified
+            if (buttonDetails.ButtonStyle is not null)
+            {
+                button.Style = buttonDetails.ButtonStyle;
+            }
+
             button.Clicked += OnButtonClicked;
 
             container_buttons.Children.Add(button);

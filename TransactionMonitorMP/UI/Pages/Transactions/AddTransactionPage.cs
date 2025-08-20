@@ -36,12 +36,12 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                     SetTransactionDetails();
                     Account.AddTransaction(Transaction);
                     AccountsContext.UpdateAccount(Account);
-                    Navigation.PushAsync(new AccountDetailsPage(Account));
+                    PushNewPage(new AccountDetailsPage(Account));
                     Log.Logger.Debug("Successfully added transaction.");
                 }
                 catch (Exception ex)
                 {
-                    Log.Logger.Error($"Error while adding transaction: {ex.Message}", ex.StackTrace);
+                    LogErrorAndShowErrorPopup("Could not add transaction.", ex);
                 }
             }
         }

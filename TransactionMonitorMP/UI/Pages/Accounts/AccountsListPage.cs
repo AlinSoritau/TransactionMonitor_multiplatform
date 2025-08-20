@@ -4,7 +4,7 @@ using TransactionMonitorMP.Models;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts
 {
-    public class AccountsListPage : ContentPage
+    public class AccountsListPage : EnhancedContentPage
     {
         protected VerticalStackLayout pageLayout;
         protected Label noAccounts_label;
@@ -12,6 +12,11 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
         protected ListView accountsList;
 
         public AccountsListPage()
+        {
+
+        }
+
+        protected override void OnAppearing()
         {
             Title = ResxLogic.GetStringFromResxFile("ttl_accList");
             pageLayout = new VerticalStackLayout
@@ -49,11 +54,8 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
             btn_addAccount = new Button
             {
                 Text = ResxLogic.GetStringFromResxFile("btn_addAccount"),
-                TextColor = Colors.DarkBlue,
                 TextTransform = TextTransform.None,
                 FontSize = 28,
-                BorderColor = Colors.PaleVioletRed,
-                BackgroundColor = Colors.Aquamarine,
                 FontAutoScalingEnabled = true,
                 Scale = 0.5
             };
@@ -121,12 +123,12 @@ namespace TransactionMonitorMP.UI.Pages.Accounts
 
         private void btn_addAccount_Clicked(object sender, EventArgs e)
         {
-            Navigation.PushAsync(new AddAccountPage());
+            PushNewPage(new AddAccountPage());
         }
 
         private void loadAccountDetailsPage(object sender, ItemTappedEventArgs e)
         {
-            Navigation.PushAsync(new AccountDetailsPage(e.Item as Account));
+            PushNewPage(new AccountDetailsPage(e.Item as Account));
         }
     }
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<local:EnhancedContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TransactionMonitorMP.ExtensionClasses"
              xmlns:locale="clr-namespace:TransactionMonitorMP.Resources.Locale"
              x:Class="TransactionMonitorMP.UI.Pages.Accounts.AccountDetailsPage"
              Title="{x:Static locale:Localization.ttl_accountDetails}">
@@ -25,7 +26,7 @@
                 FontSize="20"
                 HorizontalOptions="Center" />
             <HorizontalStackLayout
-                HorizontalOptions="CenterAndExpand"
+                HorizontalOptions="Center"
                 Spacing="10">
                 <ImageButton
                     x:Name="btn_previous"
@@ -49,7 +50,7 @@
                     Source="btn_arr_next.png" />
             </HorizontalStackLayout>
             <HorizontalStackLayout
-                HorizontalOptions="CenterAndExpand"
+                HorizontalOptions="Center"
                 Spacing="10">
                     <Label 
                         Padding="5"
@@ -111,4 +112,4 @@
                 Source="btn_three_dots.png" />
         </HorizontalStackLayout>
     </Grid>
-</ContentPage>
+</local:EnhancedContentPage>

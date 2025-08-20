@@ -1,11 +1,12 @@
 ﻿using Serilog;
 using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 using TransactionMonitorMP.Models;
 using TransactionMonitorMP.UI.Pages.Accounts;
 
 namespace TransactionMonitorMP.UI.Pages.Transactions
 {
-    public abstract class AbstractAddEditTransactionPage : ContentPage
+    public abstract class AbstractAddEditTransactionPage : EnhancedContentPage
     {
         // UI elements
         protected DatePicker datePicker;
@@ -38,10 +39,9 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Error initializing AddTransactionPage: {ex.Message}", ex.StackTrace);
+                LogErrorAndShowErrorPopup("Error initializing AddTransactionPage", ex);
             }
-
-    }
+        }
 
         #region UI elements initialization
         protected void ConfigureElements()
@@ -80,7 +80,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 categoryEntry = new Entry
                 {
                     Placeholder = ResxLogic.GetStringFromResxFile("txt_category"),
-                    BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
                 };
@@ -90,7 +89,18 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 categoryResultsListView = new ListView
                 {
-                    IsVisible = false
+                    IsVisible = false,
+                    HorizontalOptions = LayoutOptions.Center,
+                    ItemTemplate = new DataTemplate(() =>
+                    {
+                        var label = new Label
+                        {
+                            FontSize = 16,
+                            HorizontalOptions = LayoutOptions.Center
+                        };
+                        label.SetBinding(Label.TextProperty, ".");
+                        return new ViewCell { View = label };
+                    })
                 };
                 categoryResultsListView.ItemSelected += CategoryItemSelected;
 
@@ -114,7 +124,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 VerticalOptions = LayoutOptions.Center,
                 HorizontalOptions = LayoutOptions.Center,
                 Keyboard = Keyboard.Numeric,
-                HorizontalTextAlignment = TextAlignment.Center
+                HorizontalTextAlignment = TextAlignment.End,
             };
             transactionAmount.TextChanged += On_amountChanged;
 
@@ -129,7 +139,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 noteEntry = new Entry
                 {
                     Placeholder = ResxLogic.GetStringFromResxFile("txt_transactionDetails"),
-                    BackgroundColor = Colors.Aquamarine,
                     MaximumWidthRequest = 250,
                     MinimumWidthRequest = 250
                 };
@@ -139,7 +148,18 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
                 noteResultsListView = new ListView
                 {
-                    IsVisible = false
+                    IsVisible = false,
+                    HorizontalOptions = LayoutOptions.Center,
+                    ItemTemplate = new DataTemplate(() =>
+                    {
+                        var label = new Label
+                        {
+                            FontSize = 16,
+                            HorizontalOptions = LayoutOptions.Center
+                        };
+                        label.SetBinding(Label.TextProperty, ".");
+                        return new ViewCell { View = label };
+                    })
                 };
                 noteResultsListView.ItemSelected += NoteItemSelected;
 
@@ -162,7 +182,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             var bottomVerticalStack = new VerticalStackLayout
             {
                 VerticalOptions = LayoutOptions.End,
-                Spacing = 20,
+                Spacing = 10,
                 Padding = 10
             };
 
@@ -177,8 +197,6 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 HeightRequest = 40,
                 WidthRequest = 160,
-                BackgroundColor = Colors.Aquamarine,
-                TextColor = Colors.DarkBlue,
                 Text = ResxLogic.GetStringFromResxFile("btn_confirm")
             };
 
@@ -186,8 +204,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
             {
                 HeightRequest = 40,
                 WidthRequest = 160,
-                BackgroundColor = Colors.Gray,
-                TextColor = Colors.DarkBlue,
+                Style = Application.Current?.Resources["CancelButtonStyle"] as Style,
                 Text = ResxLogic.GetStringFromResxFile("btn_cancel")
             };
             btn_cancel.Clicked += On_btn_cancelClicked;
@@ -239,7 +256,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
 
         protected void On_btn_cancelClicked(object sender, EventArgs e)
         {
-            Navigation.PushAsync(new AccountDetailsPage(Account));
+            PushNewPage(new AccountDetailsPage(Account));
         }
 
         protected bool ValidateEnteredData()
@@ -327,6 +344,7 @@ namespace TransactionMonitorMP.UI.Pages.Transactions
                 listView.IsVisible = false;
             }
         }
+
         protected List<string> SearchItems(string textPart)
         {
             return SearchList.Where(e => e.Contains(textPart, StringComparison.OrdinalIgnoreCase)).ToList();

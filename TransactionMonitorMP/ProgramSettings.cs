@@ -15,7 +15,7 @@ namespace TransactionMonitorMP
         private static readonly string DefaultAccountStorageLocation = Path.Combine(DefaultAppDataFolder, "Accounts");
 
         [JsonIgnore]
-        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs", "TransactionMonitor.log");
+        private static readonly string DefaultLogsPath = Path.Combine(DefaultAppDataFolder, "Logs", "TransactionMonitor.txt");
         
         [JsonProperty("appDataFolder")]
         internal static string AppDataFolder { get; private set; }
@@ -35,7 +35,7 @@ namespace TransactionMonitorMP
                 var filesDir = Android.App.Application.Context.GetExternalFilesDir("AppData");
                 AppDataFolder = filesDir.AbsolutePath;
                 AccountStorageLocation = Path.Combine(filesDir.AbsolutePath, "Accounts");
-                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.log");
+                LogsPath = Path.Combine(filesDir.AbsolutePath,"Logs", "TransactionMonitor.txt");
             
             #else
                 AppDataFolder = DefaultAppDataFolder;
@@ -63,13 +63,24 @@ namespace TransactionMonitorMP
         {
             AppDataFolder = rootFolder;
             AccountStorageLocation = Path.Combine(rootFolder, "Accounts");
-            LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.log");
+            LogsPath = Path.Combine(rootFolder, "Logs", "TransactionMonitor.txt");
             LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
         }
 
         internal static ProgramSettings GetCurrentSettings()
         {
             return new ProgramSettings(AppDataFolder, LoggingLevel);
+        }
+
+        internal static void ChangeSettings(string appDataFolder = null, LoggingLevel? loggingLevel = null)
+        {
+            if (!string.IsNullOrEmpty(appDataFolder))
+            {
+                AppDataFolder = appDataFolder;
+                AccountStorageLocation = Path.Combine(appDataFolder, "Accounts");
+                LogsPath = Path.Combine(appDataFolder, "Logs", "TransactionMonitor.txt");
+            }
+            LoggingLevel = loggingLevel ?? LoggingLevel.Warning;
         }
 
         internal static void WriteSettingsJson(string settingsFilePath, ProgramSettings programSettings, string loggerPath)
@@ -100,7 +111,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception e)
             {
-                initialLogger.Error($"Failed to create setting.json\n{e}", e.StackTrace);
+                initialLogger.Error($"Failed to create setting.json\n{e}\n{e.StackTrace}");
             }
 
             initialLogger.Dispose();
@@ -117,7 +128,7 @@ namespace TransactionMonitorMP
             }
             catch (Exception ex)
             {
-                initialLogger.Error($"Could not parse settings.json\n{ex}", ex.StackTrace);
+                initialLogger.Error($"Could not parse settings.json\n{ex.Message}\n{ex.StackTrace}");
                 initialLogger.Dispose();
                 throw;
             }

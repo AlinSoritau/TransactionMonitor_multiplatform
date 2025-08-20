@@ -1,8 +1,9 @@
 ﻿using TransactionMonitorMP.Context;
+using TransactionMonitorMP.ExtensionClasses;
 
 namespace TransactionMonitorMP.UI.Pages.Accounts;
 
-public abstract class AbstractAddEditAccountPage : ContentPage
+public abstract class AbstractAddEditAccountPage : EnhancedContentPage
 {
     protected VerticalStackLayout pageLayout;
     protected Label fillDetails;
@@ -67,25 +68,22 @@ public abstract class AbstractAddEditAccountPage : ContentPage
         {
             Text = ResxLogic.GetStringFromResxFile("btn_confirm"),
             TextTransform = TextTransform.None,
-            TextColor = Colors.DarkBlue,
             FontSize = 32,
             FontAutoScalingEnabled = true,
             BorderWidth = 1,
-            Scale = 0.5,
-            BackgroundColor = Colors.Aquamarine
+            Scale = 0.5
         };
 
         // Cancel button
         btn_cancel = new Button
         {
             Text = ResxLogic.GetStringFromResxFile("btn_cancel"),
+            Style = Application.Current?.Resources["CancelButtonStyle"] as Style,
             TextTransform = TextTransform.None,
-            TextColor = Colors.DarkBlue,
             FontSize = 32,
             FontAutoScalingEnabled = true,
             BorderWidth = 1,
-            Scale = 0.5,
-            BackgroundColor = Colors.Aquamarine
+            Scale = 0.5
         };
         btn_cancel.Clicked += btn_cancel_Clicked;
 

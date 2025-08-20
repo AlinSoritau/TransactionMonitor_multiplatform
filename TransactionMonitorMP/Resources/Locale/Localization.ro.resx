@@ -159,6 +159,9 @@
   <data name="err_exportError" xml:space="preserve">
     <value>Eroare la exportarea contului. Mai multe detalii pot fi găsite în loguri.</value>
   </data>
+  <data name="err_fileValidation" xml:space="preserve">
+    <value>Fișierul selectat nu poate fi validat.</value>
+  </data>
   <data name="err_locationNotSelected" xml:space="preserve">
     <value>Nu a fost selectată locția</value>
   </data>
@@ -198,6 +201,9 @@
   <data name="ttl_editTransaction" xml:space="preserve">
     <value>Editați tranzacția</value>
   </data>
+  <data name="ttl_error" xml:space="preserve">
+    <value>Aplicația a întâmpinat o eroare</value>
+  </data>
   <data name="ttl_firstStart" xml:space="preserve">
     <value>Prima inițializare</value>
   </data>
@@ -224,6 +230,9 @@
   </data>
   <data name="txt_currentLoggingLevel" xml:space="preserve">
     <value>Nivelul curent de logare:</value>
+  </data>
+  <data name="txt_currentStorageLocation" xml:space="preserve">
+    <value>Locația curentă de stocare (AppData folder)</value>
   </data>
   <data name="txt_expense" xml:space="preserve">
     <value>Cheltuială</value>
@@ -268,7 +277,7 @@
     <value>Vă rugăm să selectați locația de stocare a fișierelor.</value>
   </data>
   <data name="txt_spentDay" xml:space="preserve">
-    <value>Cheltuieli toate pentru această zi:</value>
+    <value>Valoarea tranzacțiilor pentru această zi:</value>
   </data>
   <data name="txt_transactionDetails" xml:space="preserve">
     <value>Detaliile Tranzacției</value>

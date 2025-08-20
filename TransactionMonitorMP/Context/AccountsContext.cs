@@ -61,7 +61,7 @@ namespace TransactionMonitorMP.Context
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Could not create account file: {ex.Message}", ex.StackTrace);
+                Log.Logger.Error($"Could not create account file: {ex.Message}\n{ ex.StackTrace}");
                 throw;
             }
         }
@@ -85,7 +85,7 @@ namespace TransactionMonitorMP.Context
             }
             catch (Exception ex)
             {
-                Log.Logger.Error($"Failed to update account file: {ex.Message}", ex.StackTrace);
+                Log.Logger.Error($"Failed to update account file: {ex.Message}\n{ex.StackTrace}");
                 throw;
             }
         }
@@ -105,7 +105,7 @@ namespace TransactionMonitorMP.Context
 
         private static List<Account> ReadExistingAccounts()
         {
-            Log.Debug($"Reading existing accounts form {ProgramSettings.AccountStorageLocation}");
+            Log.Debug($"Reading existing accounts from {ProgramSettings.AccountStorageLocation}");
             var accounts = new List<Account>();
 
             var files = Directory.GetFiles(ProgramSettings.AccountStorageLocation);

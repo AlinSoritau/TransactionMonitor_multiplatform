@@ -19,10 +19,6 @@
             Title="{x:Static locale:Localization.ttl_appSettings}"
             ContentTemplate="{DataTemplate local:AppSettingsPage}"
             Route="AppSettingsPage" />
-        <ShellContent
-            Title="MainPage"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
     </FlyoutItem>
     
 </Shell>

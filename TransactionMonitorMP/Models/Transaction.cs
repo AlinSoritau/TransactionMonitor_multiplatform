@@ -64,7 +64,7 @@ namespace TransactionMonitorMP.Models
                 }
                 catch (Exception ex)
                 {
-                    Log.Logger.Error($"Failed to add value for property '{hv}'\n{ex}");
+                    Log.Logger.Error($"Failed to add value for property '{hv}'\n{ex.Message}\n{ex.StackTrace}");
                 }
             }
         }

@@ -187,6 +187,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Could not validate selected file..
+        /// </summary>
+        internal static string err_fileValidation {
+            get {
+                return ResourceManager.GetString("err_fileValidation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location is not selected..
         /// </summary>
         internal static string err_locationNotSelected {
@@ -304,6 +313,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An error occured.
+        /// </summary>
+        internal static string ttl_error {
+            get {
+                return ResourceManager.GetString("ttl_error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to First Time Setup.
         /// </summary>
         internal static string ttl_firstStart {
@@ -381,6 +399,15 @@ namespace TransactionMonitorMP.Resources.Locale {
         internal static string txt_currentLoggingLevel {
             get {
                 return ResourceManager.GetString("txt_currentLoggingLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current storage location (AppData folder):.
+        /// </summary>
+        internal static string txt_currentStorageLocation {
+            get {
+                return ResourceManager.GetString("txt_currentStorageLocation", resourceCulture);
             }
         }
         
@@ -511,7 +538,7 @@ namespace TransactionMonitorMP.Resources.Locale {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Total spent on selected date:.
+        ///   Looks up a localized string similar to Total value of the transactions for the selected day:.
         /// </summary>
         internal static string txt_spentDay {
             get {
