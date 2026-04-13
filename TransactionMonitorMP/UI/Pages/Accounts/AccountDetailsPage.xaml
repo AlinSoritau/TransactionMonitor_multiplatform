@@ -49,18 +49,16 @@
                     WidthRequest="36" 
                     Source="btn_arr_next.png" />
             </HorizontalStackLayout>
-            <HorizontalStackLayout
-                HorizontalOptions="Center"
-                Spacing="10">
-                    <Label 
-                        Padding="5"
-                        Text="{x:Static locale:Localization.txt_spentDay}"
-                        FontSize="16" />
-                    <Label 
-                        Padding="5"
-                        FontSize="16"
-                        x:Name="label_spentDay"/>
-            </HorizontalStackLayout>
+            <Label 
+                Padding="5"
+                Text="{x:Static locale:Localization.txt_spentDay}"
+                HorizontalTextAlignment="Center"
+                FontSize="16" />
+            <Label 
+                Padding="5"
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                x:Name="label_spentDay"/>
 
         </VerticalStackLayout>
         <ScrollView

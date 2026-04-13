@@ -32,6 +32,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
         {
             Log.Logger.Debug($"Creating AccountDetailsPage for account named: {account.Name}");
             Account = account;
+            InitializeComponent();
         }
         catch (Exception ex)
         {
@@ -45,11 +46,11 @@ public partial class AccountDetailsPage : EnhancedContentPage
         {
             Log.Logger.Debug($"Initializing AccountDetailsPage for account named: {Account.Name}");
             BindingContext = this;
-            InitializeComponent();
             label_accountTotal.Text = Account.Total.ToString("F2");
             listView_transactions.IsVisible = true;
             transactionDates = GetDaysWithTransactions();
             picker_selectedDate.Date = transactionDates.Count == 0 ? DateTime.Today : transactionDates.Last();
+            UpdateListViewItemSource();
         }
         catch (Exception ex)
         {
@@ -228,17 +229,7 @@ public partial class AccountDetailsPage : EnhancedContentPage
     /// </summary>
     private void On_dateChanged(object sender, DateChangedEventArgs e)
     {
-        var transactionToDisplay = Account.Transactions.Where(t => t.Date.Equals(picker_selectedDate.Date)).OrderByDescending(t => t.Id).ToList();
-
-        double sum = 0;
-
-        foreach (var transaction in transactionToDisplay)
-        {
-            sum += transaction.Amount;
-        }
-
-        listView_transactions.ItemsSource = transactionToDisplay;
-        label_spentDay.Text = sum.ToString("F2");
+        UpdateListViewItemSource();
     }
 
     private void On_btn_previous_Clicked(object sender, EventArgs e)
@@ -251,30 +242,76 @@ public partial class AccountDetailsPage : EnhancedContentPage
         UpdateDateFromIndex(1);
     }
 
+    private void UpdateListViewItemSource()
+    {
+        var transactionsToDisplay = Account.Transactions.Where(t => t.Date.Equals(picker_selectedDate.Date)).OrderByDescending(t => t.Id).ToList();
+
+        double sum = 0;
+
+        foreach (var transaction in transactionsToDisplay)
+        {
+            sum += transaction.Amount;
+        }
+
+        listView_transactions.ItemsSource = transactionsToDisplay;
+        label_spentDay.Text = sum.ToString("F2");
+    }
+
     private void UpdateDateFromIndex(int indexModifier)
     {
         var selectedDate = picker_selectedDate.Date;
         var currentIndex = transactionDates.FindIndex(d => d.Equals(selectedDate));
-        var updatedIndex = currentIndex + indexModifier;
-        
-        if (updatedIndex >= 0 && updatedIndex < transactionDates.Count)
+
+        if (currentIndex < 0)
         {
-            picker_selectedDate.Date = transactionDates[updatedIndex];
+            picker_selectedDate.Date = FindNeareastDate(selectedDate, indexModifier > 0);
         }
-        else if (updatedIndex == -2)
+        else
         {
-            for (int i = transactionDates.Count - 1; i >= 0; i--)
+            var updatedIndex = currentIndex + indexModifier;
+            if (updatedIndex < 0 || updatedIndex >= transactionDates.Count)
             {
-                if (selectedDate > transactionDates[i])
-                {
-                    picker_selectedDate.Date = transactionDates[i];
-                    break;
-                }
+                picker_selectedDate.Date = FindNeareastDate(selectedDate, indexModifier > 0);
+            }
+            else
+            {
+                picker_selectedDate.Date = transactionDates[updatedIndex];
             }
         }
-        else if (updatedIndex > transactionDates.Count)
+    }
+
+    /// <summary>
+    /// Finds the nearest date with transactions, based on the selected date. If future is true, it finds the nearest future date, otherwise it finds the nearest past date. If no such date is found, it returns the first or last date in the list.
+    /// </summary>
+    /// <param name="selectedDate"></param>
+    /// <param name="future"></param>
+    /// <returns></returns>
+    private DateTime FindNeareastDate(DateTime selectedDate, bool future)
+    {
+        if (future)
         {
-            picker_selectedDate.Date = transactionDates.Last();
+            foreach (var date in transactionDates)
+            {
+                if (date > selectedDate)
+                {
+                    return date;
+                }
+            }
+
+            return transactionDates.First();
+        }
+        else
+        {
+            var reversedDates = transactionDates.AsEnumerable().Reverse();
+            foreach (var date in reversedDates)
+            {
+                if (date < selectedDate)
+                {
+                    return date;
+                }
+            }
+
+            return transactionDates.Last();
         }
     }
 
