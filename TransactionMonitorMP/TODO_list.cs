@@ -40,5 +40,6 @@
 #endregion
 
 #region Bugs
+//TODO fix bug where transactions with hour different than 00:00:00 are not displayed - to reproduce, add via CSV file a transaction with a date like: 25/08/2026 01:00:00
 
 #endregion
